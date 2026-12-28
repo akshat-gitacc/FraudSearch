@@ -59,30 +59,31 @@ def parse_versioned_url(url: str) -> tuple[str, str]:
     return f"https://github.com/{owner}/{repository}.git", commit
 
 def clone_repository(repository_url: str, destination: str) -> str:
-    Repo.clone_from(repository_url, destination)
+    repo = Repo.clone_from(repository_url, destination)
+    repo.close()
     return destination
 
 def get_repository_metadata(repository_path: str, repository_url: str,) -> dict:
 
-    repo = Repo(repository_path)
+    with Repo(repository_path) as repo:
 
-    commit = repo.head.commit
+        commit = repo.head.commit
 
-    branch = (
-        repo.active_branch.name
-        if not repo.head.is_detached
-        else None
-    )
+        branch = (
+            repo.active_branch.name
+            if not repo.head.is_detached
+            else None
+        )
 
-    return {
-        "repository_url": repository_url,
-        "repository_name": Path(repository_path).name,
-        "branch": branch,
-        "commit_hash": commit.hexsha,
-        "commit_message": commit.message.strip(),
-        "commit_date": commit.committed_datetime.isoformat(),
-        "extraction_date": datetime.now(timezone.utc).isoformat(),
-    }
+        return {
+            "repository_url": repository_url,
+            "repository_name": Path(urlparse(repository_url).path).name.removesuffix(".git"),
+            "branch": branch,
+            "commit_hash": commit.hexsha,
+            "commit_message": commit.message.strip(),
+            "commit_date": commit.committed_datetime.isoformat(),
+            "extraction_date": datetime.now(timezone.utc).isoformat(),
+        }
 
 def should_exclude_directory(name: str) -> bool:
 
@@ -230,7 +231,8 @@ def load_github_repository(versioned_url: str,) -> dict:
     repository_url, commit = parse_versioned_url(versioned_url)
 
     with tempfile.TemporaryDirectory(
-        prefix="fraudsearch_git_"
+        prefix="fraudsearch_git_",
+        ignore_cleanup_errors=True,
     ) as temporary_directory:
 
         repository_path = str(
@@ -242,7 +244,8 @@ def load_github_repository(versioned_url: str,) -> dict:
             destination=repository_path,
         )
 
-        Repo(repository_path).git.checkout(commit)
+        with Repo(repository_path) as repo:
+            repo.git.checkout(commit)
 
         metadata = get_repository_metadata(
             repository_path,
