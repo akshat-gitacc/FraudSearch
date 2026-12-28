@@ -3,7 +3,13 @@ import json
 
 from pathlib import Path
 
-PARSER_VERSION = "1.3"
+PARSER_VERSION = "1.4"
+
+VERBOSE_CATEGORIES = {
+    "variable_references",
+    "attributes",
+    "statements",
+}
 
 
 def get_source(node, source):
@@ -101,8 +107,9 @@ def get_parameters(arguments, source):
 
 class PythonExtractionVisitor(ast.NodeVisitor):
 
-    def __init__(self, source):
+    def __init__(self, source, include_verbose=False):
         self.source = source
+        self.include_verbose = include_verbose
         self.scope = []
         self.skipped_constants = set()
         self.extracted = {
@@ -111,8 +118,6 @@ class PythonExtractionVisitor(ast.NodeVisitor):
             "decorators": [],
             "imports": [],
             "assignments": [],
-            "variable_references": [],
-            "attributes": [],
             "subscripts": [],
             "literal_values": [],
             "numerical_literals": [],
@@ -129,8 +134,10 @@ class PythonExtractionVisitor(ast.NodeVisitor):
             "awaits": [],
             "match_statements": [],
             "scope_declarations": [],
-            "statements": [],
         }
+        if include_verbose:
+            for category in sorted(VERBOSE_CATEGORIES):
+                self.extracted[category] = []
 
     def text(self, node):
         return get_source(node, self.source)
@@ -138,14 +145,18 @@ class PythonExtractionVisitor(ast.NodeVisitor):
     def current_scope(self):
         return list(self.scope)
 
-    def add_record(self, category, node, **extra):
-        self.extracted[category].append({
+    def add_record(self, category, node, include_source=True, **extra):
+        if category not in self.extracted:
+            return
+        record = {
             "node_type": get_node_type(node),
             "scope": self.current_scope(),
             "location": get_location(node),
-            "source": self.text(node),
             **extra,
-        })
+        }
+        if include_source:
+            record["source"] = self.text(node)
+        self.extracted[category].append(record)
 
     def literal_record(self, node, value):
         return {
@@ -191,8 +202,10 @@ class PythonExtractionVisitor(ast.NodeVisitor):
         self.add_record(
             "functions",
             node,
+            include_source=self.include_verbose,
             name=node.name,
             is_async=is_async,
+            docstring=ast.get_docstring(node),
             parameters=get_parameters(node.args, self.source),
             return_annotation=self.text(node.returns),
             return_annotation_structure=annotation_structure(node.returns, self.source),
@@ -208,7 +221,9 @@ class PythonExtractionVisitor(ast.NodeVisitor):
         self.add_record(
             "classes",
             node,
+            include_source=self.include_verbose,
             name=node.name,
+            docstring=ast.get_docstring(node),
             bases=[self.text(base) for base in node.bases],
             keywords=[
                 {"name": keyword.arg, "value": self.text(keyword.value)}
@@ -608,13 +623,14 @@ class PythonExtractionVisitor(ast.NodeVisitor):
         self.generic_visit(node)
 
 
-def extract_file(file_data):
+def extract_file(file_data, include_verbose=False):
     result = {
         "relative_path": file_data.get("relative_path"),
         "module_name": file_data.get("module_name"),
         "is_package": file_data.get("is_package"),
         "read_successfully": file_data.get("read_successfully", False),
         "extraction_successfully": False,
+        "docstring": None,
         "error": None,
         "extracted_data": None,
     }
@@ -635,7 +651,8 @@ def extract_file(file_data):
             filename=file_data.get("relative_path", "<unknown>"),
             type_comments=True,
         )
-        visitor = PythonExtractionVisitor(source)
+        result["docstring"] = ast.get_docstring(tree)
+        visitor = PythonExtractionVisitor(source, include_verbose=include_verbose)
         visitor.visit(tree)
         result["extraction_successfully"] = True
         result["extracted_data"] = visitor.extracted
@@ -657,9 +674,13 @@ def extract_file(file_data):
     return result
 
 
-def parse_repository(intermediate):
+def parse_repository(intermediate, include_verbose=False):
     source_files = intermediate.get("source_files", [])
-    parsed_files = [extract_file(file_data) for file_data in source_files]
+    config_files = intermediate.get("config_files", [])
+    parsed_files = [
+        extract_file(file_data, include_verbose=include_verbose)
+        for file_data in source_files
+    ]
 
     successful_files = sum(file["extraction_successfully"] for file in parsed_files)
 
@@ -670,12 +691,19 @@ def parse_repository(intermediate):
             "total_files": len(parsed_files),
             "successfully_parsed": successful_files,
             "failed_files": len(parsed_files) - successful_files,
+            "total_config_files": len(config_files),
         },
         "files": parsed_files,
+        "config_files": config_files,
     }
 
 
-def parse_intermediate_file(intermediate_path, output_path=None):
+def parse_intermediate_file(
+    intermediate_path,
+    output_path=None,
+    include_verbose=False,
+    pretty=False,
+):
     input_path = Path(intermediate_path)
 
     if not input_path.exists():
@@ -684,7 +712,7 @@ def parse_intermediate_file(intermediate_path, output_path=None):
     with input_path.open("r", encoding="utf-8") as file:
         intermediate = json.load(file)
 
-    parsed_data = parse_repository(intermediate)
+    parsed_data = parse_repository(intermediate, include_verbose=include_verbose)
 
     if output_path is None:
         output_path = str(input_path.with_name("repository_parsed.json"))
@@ -695,7 +723,10 @@ def parse_intermediate_file(intermediate_path, output_path=None):
     temporary_file = output_file.with_suffix(".tmp")
 
     with temporary_file.open("w", encoding="utf-8") as file:
-        json.dump(parsed_data, file, indent=2, ensure_ascii=False)
+        if pretty:
+            json.dump(parsed_data, file, indent=2, ensure_ascii=False)
+        else:
+            json.dump(parsed_data, file, separators=(",", ":"), ensure_ascii=False)
 
     temporary_file.replace(output_file)
 

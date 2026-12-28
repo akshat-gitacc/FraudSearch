@@ -26,7 +26,25 @@ EXCLUDED_DIRECTORIES = {
     "vendors",
 }
 
+CONFIG_EXTENSIONS = {
+    ".sh",
+    ".yaml",
+    ".yml",
+    ".json",
+    ".toml",
+    ".cfg",
+    ".ini",
+}
+
+CONFIG_FILENAMES = {
+    "requirements.txt",
+    "readme.md",
+    "pyproject.toml",
+    "setup.cfg",
+}
+
 MAX_FILE_SIZE_MB = 100
+MAX_CONFIG_FILE_SIZE_MB = 5
 
 OUTPUT_DIRECTORY = (
     Path(__file__).resolve().parents[1]
@@ -92,10 +110,18 @@ def should_exclude_directory(name: str) -> bool:
         or name.startswith(".")
     )
 
-def scan_repository(repository_path: str) -> list[Path]:
+def is_config_file(filename: str) -> bool:
+    lower_name = filename.lower()
+    return (
+        lower_name in CONFIG_FILENAMES
+        or Path(lower_name).suffix in CONFIG_EXTENSIONS
+    )
+
+def scan_repository(repository_path: str) -> tuple[list[Path], list[Path]]:
     root = Path(repository_path)
 
     python_files = []
+    config_files = []
 
     for current_root, directories, filenames in os.walk(root):
 
@@ -107,14 +133,14 @@ def scan_repository(repository_path: str) -> list[Path]:
 
         for filename in sorted(filenames):
 
-            if not filename.endswith(".py"):
-                continue
-
             file_path = Path(current_root) / filename
 
-            python_files.append(file_path)
+            if filename.endswith(".py"):
+                python_files.append(file_path)
+            elif is_config_file(filename):
+                config_files.append(file_path)
 
-    return sorted(python_files)
+    return sorted(python_files), sorted(config_files)
 
 def resolve_module(file_path: Path, repository_path: str,) -> dict:
 
@@ -135,24 +161,24 @@ def resolve_module(file_path: Path, repository_path: str,) -> dict:
         "is_package": is_package,
     }
 
-def read_python_file(file_path: Path) -> dict:
+def read_text_file(file_path: Path, max_size_mb: int = MAX_FILE_SIZE_MB) -> dict:
     try:
 
         size_mb = file_path.stat().st_size / (1024 * 1024)
 
-        if size_mb > MAX_FILE_SIZE_MB:
+        if size_mb > max_size_mb:
             return {
-                "source_code": None,
+                "content": None,
                 "read_successfully": False,
                 "error": "File exceeds maximum size limit.",
             }
 
-        source = file_path.read_text(
+        content = file_path.read_text(
             encoding="utf-8-sig"
         )
 
         return {
-            "source_code": source,
+            "content": content,
             "read_successfully": True,
             "error": None,
         }
@@ -160,10 +186,34 @@ def read_python_file(file_path: Path) -> dict:
     except (OSError, UnicodeDecodeError) as error:
 
         return {
-            "source_code": None,
+            "content": None,
             "read_successfully": False,
             "error": str(error),
         }
+
+def read_python_file(file_path: Path) -> dict:
+    result = read_text_file(file_path, MAX_FILE_SIZE_MB)
+    return {
+        "source_code": result["content"],
+        "read_successfully": result["read_successfully"],
+        "error": result["error"],
+    }
+
+def extract_config_files(config_files: list[Path], repository_path: str) -> list[dict]:
+    root = Path(repository_path)
+    extracted_configs = []
+
+    for file_path in config_files:
+        relative_path = file_path.relative_to(root)
+        file_info = read_text_file(file_path, MAX_CONFIG_FILE_SIZE_MB)
+
+        extracted_configs.append({
+            "relative_path": relative_path.as_posix(),
+            "file_type": file_path.suffix.lower().lstrip(".") or file_path.name.lower(),
+            **file_info,
+        })
+
+    return extracted_configs
 
 def extract_python_files(python_files: list[Path],repository_path: str,) -> list[dict]:
 
@@ -252,7 +302,7 @@ def load_github_repository(versioned_url: str,) -> dict:
             repository_url,
         )
 
-        python_files = scan_repository(
+        python_files, config_files = scan_repository(
             repository_path
         )
 
@@ -261,9 +311,19 @@ def load_github_repository(versioned_url: str,) -> dict:
             repository_path,
         )
 
+        extracted_configs = extract_config_files(
+            config_files,
+            repository_path,
+        )
+
         successful_files = sum(
             file["read_successfully"]
             for file in extracted_files
+        )
+
+        successful_configs = sum(
+            file["read_successfully"]
+            for file in extracted_configs
         )
 
         intermediate = {
@@ -275,9 +335,15 @@ def load_github_repository(versioned_url: str,) -> dict:
                 "failed_files": (
                     len(extracted_files) - successful_files
                 ),
+                "total_config_files": len(extracted_configs),
+                "configs_read": successful_configs,
+                "failed_configs": (
+                    len(extracted_configs) - successful_configs
+                ),
             },
 
             "source_files": extracted_files,
+            "config_files": extracted_configs,
         }
 
         intermediate_path = save_intermediate(
