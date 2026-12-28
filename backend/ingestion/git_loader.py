@@ -24,6 +24,11 @@ EXCLUDED_DIRECTORIES = {
     "build",
     "vendor",
     "vendors",
+    "data",
+    "datasets",
+    "checkpoints",
+    "logs",
+    "outputs",
 }
 
 CONFIG_EXTENSIONS = {

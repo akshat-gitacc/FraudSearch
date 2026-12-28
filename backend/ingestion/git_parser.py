@@ -3,12 +3,18 @@ import json
 
 from pathlib import Path
 
-PARSER_VERSION = "1.4"
+try:
+    from .config_parser import parse_config_file
+except ImportError:
+    from config_parser import parse_config_file
+
+PARSER_VERSION = "1.5"
 
 VERBOSE_CATEGORIES = {
     "variable_references",
     "attributes",
     "statements",
+    "literal_values",
 }
 
 
@@ -119,7 +125,6 @@ class PythonExtractionVisitor(ast.NodeVisitor):
             "imports": [],
             "assignments": [],
             "subscripts": [],
-            "literal_values": [],
             "numerical_literals": [],
             "function_calls": [],
             "return_statements": [],
@@ -145,7 +150,7 @@ class PythonExtractionVisitor(ast.NodeVisitor):
     def current_scope(self):
         return list(self.scope)
 
-    def add_record(self, category, node, include_source=True, **extra):
+    def add_record(self, category, node, **extra):
         if category not in self.extracted:
             return
         record = {
@@ -154,19 +159,21 @@ class PythonExtractionVisitor(ast.NodeVisitor):
             "location": get_location(node),
             **extra,
         }
-        if include_source:
+        if self.include_verbose:
             record["source"] = self.text(node)
         self.extracted[category].append(record)
 
     def literal_record(self, node, value):
-        return {
+        record = {
             "node_type": get_node_type(node),
             "scope": self.current_scope(),
             "location": get_location(node),
-            "source": self.text(node),
             "value": repr(value),
             "value_type": type(value).__name__,
         }
+        if self.include_verbose:
+            record["source"] = self.text(node)
+        return record
 
     @staticmethod
     def is_number(value):
@@ -202,7 +209,6 @@ class PythonExtractionVisitor(ast.NodeVisitor):
         self.add_record(
             "functions",
             node,
-            include_source=self.include_verbose,
             name=node.name,
             is_async=is_async,
             docstring=ast.get_docstring(node),
@@ -221,7 +227,6 @@ class PythonExtractionVisitor(ast.NodeVisitor):
         self.add_record(
             "classes",
             node,
-            include_source=self.include_verbose,
             name=node.name,
             docstring=ast.get_docstring(node),
             bases=[self.text(base) for base in node.bases],
@@ -334,7 +339,8 @@ class PythonExtractionVisitor(ast.NodeVisitor):
             return
 
         record = self.literal_record(node, node.value)
-        self.extracted["literal_values"].append(record)
+        if "literal_values" in self.extracted:
+            self.extracted["literal_values"].append(record)
 
         if self.is_number(node.value):
             self.extracted["numerical_literals"].append(dict(record))
@@ -359,7 +365,8 @@ class PythonExtractionVisitor(ast.NodeVisitor):
                 else node.operand.value
             )
             record = self.literal_record(node, value)
-            self.extracted["literal_values"].append(record)
+            if "literal_values" in self.extracted:
+                self.extracted["literal_values"].append(record)
             self.extracted["numerical_literals"].append(dict(record))
             self.skipped_constants.add(id(node.operand))
 
@@ -681,8 +688,13 @@ def parse_repository(intermediate, include_verbose=False):
         extract_file(file_data, include_verbose=include_verbose)
         for file_data in source_files
     ]
+    parsed_configs = [
+        parse_config_file(config_data)
+        for config_data in config_files
+    ]
 
     successful_files = sum(file["extraction_successfully"] for file in parsed_files)
+    successful_configs = sum(config["extraction_successfully"] for config in parsed_configs)
 
     return {
         "parser_version": PARSER_VERSION,
@@ -691,10 +703,12 @@ def parse_repository(intermediate, include_verbose=False):
             "total_files": len(parsed_files),
             "successfully_parsed": successful_files,
             "failed_files": len(parsed_files) - successful_files,
-            "total_config_files": len(config_files),
+            "total_config_files": len(parsed_configs),
+            "configs_parsed": successful_configs,
+            "failed_configs": len(parsed_configs) - successful_configs,
         },
         "files": parsed_files,
-        "config_files": config_files,
+        "config_files": parsed_configs,
     }
 
 
