@@ -1,0 +1,8 @@
+
+services:
+  grobid:
+    image: grobid/grobid:0.9.1-crf
+    container_name: fraudsearch-grobid
+    ports:
+      - "8070:8070"
+    restart: unless-stopped

@@ -1,4 +1,33 @@
-.env
-.venv/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Test/cache artifacts
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Generated PDF extraction data
+data/raw_papers/*
+data/parsed_papers/*
+
+# Preserve directory structure
+!data/raw_papers/.gitkeep
+!data/parsed_papers/.gitkeep
+
+# Temporary files
+*.tmp
+temp.py
+sample.tei.xml
+
+# macOS
+.DS_Store
