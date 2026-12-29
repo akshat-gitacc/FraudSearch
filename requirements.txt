@@ -2,3 +2,5 @@ docling==2.159.2
 requests==2.34.2
 lxml==6.2.1
 pypdf==7.4.2
+gitpython
+pyyaml
