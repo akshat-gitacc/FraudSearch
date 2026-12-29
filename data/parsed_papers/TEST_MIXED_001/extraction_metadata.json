@@ -1,0 +1,51 @@
+{
+    "document_id": "TEST_MIXED_001",
+    "source": {
+        "file_name": "mixed.pdf",
+        "file_path": "/Users/manasvisharma/FraudSearch/data/raw_papers/test_fixtures/mixed.pdf",
+        "file_size_bytes": 433320,
+        "page_count": 4,
+        "sha256": "fd8d685a7119484bd6ac9fe5d9895b2dc7588c8f6db0436dc055a4ed307060bc"
+    },
+    "processing": {
+        "started_at": "2026-12-28T13:47:08.890336+00:00",
+        "completed_at": "2026-12-28T13:47:27.950441+00:00",
+        "overall_status": "success"
+    },
+    "extractors": {
+        "grobid": {
+            "status": "success",
+            "output_path": "grobid/TEST_MIXED_001.tei.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "TEI",
+                "character_count": 3060,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-28T13:47:08.895344+00:00",
+            "completed_at": "2026-12-28T13:47:11.702483+00:00"
+        },
+        "docling": {
+            "status": "success",
+            "output_path": "docling/TEST_MIXED_001.doclang.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "doclang",
+                "character_count": 7816,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-28T13:47:11.702540+00:00",
+            "completed_at": "2026-12-28T13:47:27.950394+00:00"
+        }
+    },
+    "tool_versions": {
+        "grobid_service_url": "http://127.0.0.1:8070",
+        "docling": "2.159.2",
+        "pypdf": "7.4.2"
+    },
+    "updated_at": "2026-12-28T13:47:27.950483+00:00"
+}

@@ -1,0 +1,81 @@
+{
+    "classification": {
+        "status": "success",
+        "classification": "digital",
+        "page_count": 19,
+        "pages_with_text": 19,
+        "pages_without_text": 0,
+        "page_char_counts": [
+            3205,
+            4544,
+            1988,
+            4018,
+            3893,
+            4322,
+            3776,
+            2929,
+            3665,
+            4022,
+            4346,
+            4576,
+            752,
+            3133,
+            3296,
+            2693,
+            2534,
+            3478,
+            300
+        ],
+        "min_text_chars_per_page": 20,
+        "error": null
+    },
+    "document_id": "SAMPLE_2",
+    "source": {
+        "file_name": "sample_2.pdf",
+        "file_path": "/Users/manasvisharma/FraudSearch/data/raw_papers/sample_2.pdf",
+        "file_size_bytes": 561688,
+        "page_count": 19,
+        "sha256": "b7834da323d61c175546b5309fa132879a43aa162012e76e7d3d81d6ee86e17e"
+    },
+    "processing": {
+        "started_at": "2026-12-29T13:47:19.464979+00:00",
+        "completed_at": "2026-12-29T13:48:17.078607+00:00",
+        "overall_status": "success"
+    },
+    "extractors": {
+        "grobid": {
+            "status": "success",
+            "output_path": "grobid/SAMPLE_2.tei.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "TEI",
+                "character_count": 149576,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-29T13:47:19.668411+00:00",
+            "completed_at": "2026-12-29T13:47:44.527657+00:00"
+        },
+        "docling": {
+            "status": "success",
+            "output_path": "docling/SAMPLE_2.doclang.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "doclang",
+                "character_count": 114525,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-29T13:47:44.528172+00:00",
+            "completed_at": "2026-12-29T13:48:17.078182+00:00"
+        }
+    },
+    "tool_versions": {
+        "grobid_service_url": "http://127.0.0.1:8070",
+        "docling": "2.159.2",
+        "pypdf": "7.4.2"
+    },
+    "updated_at": "2026-12-29T13:48:17.078672+00:00"
+}

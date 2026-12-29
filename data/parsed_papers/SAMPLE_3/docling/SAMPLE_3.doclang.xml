@@ -1,0 +1,3378 @@
+<doclang version="0.11">
+  <page_header>
+    <layer value="furniture"/>
+    <location value="16"/>
+    <location value="134"/>
+    <location value="30"/>
+    <location value="362"/>
+    arXiv:1711.10703v1 [cs.CV] 29 Nov 2017
+  </page_header>
+  <heading level="2">
+    <location value="63"/>
+    <location value="69"/>
+    <location value="435"/>
+    <location value="78"/>
+    FSRNet: End-to-End Learning Face Super-Resolution with Facial Priors
+  </heading>
+  <text>
+    <location value="96"/>
+    <location value="94"/>
+    <location value="395"/>
+    <location value="120"/>
+    Yu Chen1∗ Ying Tai2∗ Xiaoming Liu3 Chunhua Shen4 Jian Yang1 1Nanjing University of Science and Technology 2Youtu Lab, Tencent 3Michigan State University 4University of Adelaide
+  </text>
+  <picture>
+    <location value="42"/>
+    <location value="135"/>
+    <location value="454"/>
+    <location value="182"/>
+    <caption>
+      <location value="59"/>
+      <location value="185"/>
+      <location value="80"/>
+      <location value="190"/>
+      Target
+    </caption>
+  </picture>
+  <text>
+    <location value="105"/>
+    <location value="185"/>
+    <location value="156"/>
+    <location value="190"/>
+    Input (Bicubic)
+  </text>
+  <text>
+    <location value="179"/>
+    <location value="185"/>
+    <location value="202"/>
+    <location value="190"/>
+    VDSR
+  </text>
+  <text>
+    <location value="233"/>
+    <location value="185"/>
+    <location value="263"/>
+    <location value="190"/>
+    URDGN
+  </text>
+  <text>
+    <location value="290"/>
+    <location value="185"/>
+    <location value="452"/>
+    <location value="190"/>
+    SRResNet FSRNet (Ours) FSRGAN (Ours)
+  </text>
+  <text>
+    <location value="129"/>
+    <location value="196"/>
+    <location value="369"/>
+    <location value="202"/>
+    Figure 1: Visual results of different super-resolution methods on scale factor 8.
+  </text>
+  <heading level="2">
+    <location value="122"/>
+    <location value="210"/>
+    <location value="159"/>
+    <location value="217"/>
+    Abstract
+  </heading>
+  <heading level="2">
+    <location value="258"/>
+    <location value="210"/>
+    <location value="323"/>
+    <location value="217"/>
+    1. Introduction
+  </heading>
+  <text>
+    <location value="258"/>
+    <location value="224"/>
+    <location value="456"/>
+    <location value="275"/>
+    Face Super-Resolution (SR), a.k.a. face hallucination, aims to generate a High-Resolution (HR) face image from a Low-Resolution (LR) input. It is a fundamental problem in face analysis, which can greatly facilitate face-related tasks, e.g., face alignment [16, 36], face parsing [23], and face recognition [34, 40], since most existing techniques would degrade substantially when given very LR face images.
+  </text>
+  <text>
+    <location value="249"/>
+    <location value="278"/>
+    <location value="456"/>
+    <location value="345"/>
+    Target As a special case of general image SR, there exists facespecific prior knowledge in face images, which can be pivotal for face SR and is unavailable for general image SR [22, 32, 33]. For example, facial correspondence field could help recover accurate face shape [45], and facial components reveal rich facial details [31,39]. However, as compared in Tab. 1, the previous face SR methods that utilize facial priors all adopt multi-stage, rather than end-to-end, training strategies, which is inconvenient and complicated.
+  </text>
+  <text>
+    <location value="241"/>
+    <location value="347"/>
+    <location value="456"/>
+    <location value="461"/>
+    PSNR/SSIM Based on deep Convolutional Neural Network (CNN), in this work, we propose a novel end-to-end trainable Face Super-Resolution Network (FSRNet), which estimates facial landmark heatmaps and parsing maps during training, and then uses these prior information to better super-resolve very LR face images. It is a consensus that end-to-end training is desirable for CNN [16], which has been validated in many areas, e.g., speech recognition [8] and image recognition [20]. Unlike previous Face SR methods that estimate local solutions in separate stages, our end-to-end framework learns the global solution directly, which is more convenient and elegant. To be specific, since it is non-trivial to estimate facial landmarks and parsing maps directly from LR inputs, we first construct a coarse SR network to recover a coarse HR image. Then, the coarse HR image is sent to a fine SR
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="230"/>
+    <location value="327"/>
+    <location value="421"/>
+    23.47/0.6267 24.16/0.6670 25.33/0.7196 26.58/0.7659 Bicubic CoarseSR SRResNet FineSR Bicubic/CoarseSR SRResNet/FineSR 14.9/0.55/1.24 PSNR/SSIM 15.5/0.58/1.38 15.9/0.58/1.18 17.0/0.60/0.95 Face Super-Resolution (SR) is a domain-specific superresolution problem. The specific facial prior knowledge could be leveraged for better super-resolving face images. We present a novel deep end-to-end trainable Face SuperResolution Network (FSRNet), which makes full use of the geometry prior, i.e., facial landmark heatmaps and parsing maps, to super-resolve very low-resolution (LR) face images without well-aligned requirement. Specifically, we first construct a coarse SR network to recover a coarse high-resolution (HR) image. Then, the coarse HR image is sent to two branches: a fine SR encoder and a prior information estimation network, which extracts the image features, and estimates landmark heatmaps/parsing maps respectively. Both image features and prior information are sent to a fine SR decoder to recover the HR image. To further generate realistic faces, we propose the Face SuperResolution Generative Adversarial Network (FSRGAN) to incorporate the adversarial loss into FSRNet. Moreover, we introduce two related tasks, face alignment and parsing, as the new evaluation metrics for face SR, which address the inconsistency of classic metrics w.r.t. visual perception. Extensive benchmark experiments show that FSRNet and FSRGAN significantly outperforms state of the arts for very LR face SR, both quantitatively and qualitatively. Code will be made available upon publication.
+  </text>
+  <footnote>
+    <location value="42"/>
+    <location value="449"/>
+    <location value="240"/>
+    <location value="461"/>
+    ∗ indicates equal contributions. This work was partially done when Yu Chen was visiting University of Adelaide.
+  </footnote>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    1
+  </page_footer>
+  <page_break/>
+  <table>
+    <location value="42"/>
+    <location value="46"/>
+    <location value="455"/>
+    <location value="83"/>
+    <caption>
+      <location value="42"/>
+      <location value="90"/>
+      <location value="456"/>
+      <location value="103"/>
+      Table 1: Comparisons with previous state-of-the-art super-resolution methods, where VDSR and SRResNet are generic image SR methods, and StructuredFH, CBN, URDGN, AttentionFH and LCGE are face SR methods.
+    </caption>
+    <ched/>
+    Method
+    <ched/>
+    <![CDATA[VDSR [17] (CVPR'16)]]>
+    <ched/>
+    <![CDATA[SRResNet [22] (CVPR'17)]]>
+    <ched/>
+    <![CDATA[StructuredFH [39] (CVPR'13)]]>
+    <ched/>
+    <![CDATA[CBN [45] (ECCV'16)]]>
+    <ched/>
+    <![CDATA[URDGN [41] (ECCV'16)]]>
+    <ched/>
+    <![CDATA[AttentionFH [2] (CVPR'17)]]>
+    <ched/>
+    <![CDATA[LCGE [31] (IJCAI'17)]]>
+    <ched/>
+    FSRNet (ours)
+    <nl/>
+    <rhed/>
+    Facial Prior KNWL
+    <fcel/>
+    × √
+    <fcel/>
+    × √
+    <fcel/>
+    Components
+    <fcel/>
+    Dense corres. field √
+    <fcel/>
+    × √
+    <fcel/>
+    × √
+    <fcel/>
+    Components √
+    <fcel/>
+    Landmark/parsing maps √
+    <nl/>
+    <rhed/>
+    Deep Model
+    <fcel/>
+    √
+    <fcel/>
+    √
+    <fcel/>
+    ×
+    <ecel/>
+    <fcel/>
+    √
+    <fcel/>
+    √
+    <ecel/>
+    <fcel/>
+    √
+    <nl/>
+    <rhed/>
+    End-to-End
+    <fcel/>
+    √
+    <fcel/>
+    √
+    <fcel/>
+    ×
+    <fcel/>
+    × √
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    ×
+    <fcel/>
+    √
+    <nl/>
+    <rhed/>
+    Unaligned
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    ×
+    <ecel/>
+    <fcel/>
+    ×
+    <fcel/>
+    ×
+    <fcel/>
+    ×
+    <ecel/>
+    <nl/>
+    <rhed/>
+    Scale Factor
+    <fcel/>
+    2/3/4
+    <fcel/>
+    2/4
+    <fcel/>
+    4
+    <fcel/>
+    2/3/4
+    <fcel/>
+    8
+    <fcel/>
+    4/8
+    <fcel/>
+    4
+    <fcel/>
+    8
+    <nl/>
+  </table>
+  <text>
+    <location value="42"/>
+    <location value="119"/>
+    <location value="240"/>
+    <location value="233"/>
+    network, where a fine SR encoder and a prior estimation network share the coarse HR image as the input, followed by a fine SR decoder. The fine SR encoder extracts the image features, while the prior estimation network estimates landmark heatmaps and parsing maps jointly, via multi-task learning. After that, the image features and facial prior knowledge are fed into a fine SR decoder to recover the final HR face. The coarse and fine SR networks constitute our basic FSRNet, which already significantly outperforms the state of the arts (Fig. 1). To further generate realistic HR faces, Face Super-Resolution Generative Adversarial Network (FSRGAN) is introduced to incorporate the adversarial loss into the basic FSRNet. As in Fig. 1, FSRGAN recovers more realistic textures than FSRNet, and clearly shows superiority over the others.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="236"/>
+    <location value="240"/>
+    <location value="342"/>
+    <![CDATA[It's a consensus that Generative Adversarial Network (GAN)-based models recover visually plausible images but may suffer from low Peak Signal-to-Noise Ratio (PSNR), Structural SIMilarity (SSIM) or other quantitative metrics, while Mean Squared Error (MSE)-based deep models recover smooth images but with high PSNR/SSIM. To quantitatively show the superiority of GAN-based model, in [22], the authors asked 26 users to conduct a mean opinion score testing. However, such a testing is not objective and difficult to follow for fair comparison. To address this problem, we introduce two related face analysis tasks, face alignment and parsing, as the new evaluation metrics for face SR, which are demonstrated to be suitable for both MSE and GAN-based models.]]>
+  </text>
+  <text>
+    <location value="52"/>
+    <location value="344"/>
+    <location value="240"/>
+    <location value="350"/>
+    In summary, the main contributions of this work include:
+  </text>
+  <list>
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="353"/>
+    <location value="240"/>
+    <location value="374"/>
+    To the best of our knowledge, this is the first deep face super-resolution network utilizing facial geometry prior in a convenient and elegant end-to-end training manner.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="377"/>
+    <location value="240"/>
+    <location value="390"/>
+    Two kinds of facial geometry priors: facial landmark heatmaps and parsing maps are introduced simultaneously.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="393"/>
+    <location value="240"/>
+    <location value="429"/>
+    The proposed FSRNet achieves state-of-the-art performance when hallucinating unaligned and very lowresolution (16 × 16 pixels) face images by an upscaling factor of 8, and the extended FSRGAN further generates more realistic face images.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="432"/>
+    <location value="240"/>
+    <location value="461"/>
+    Face alignment and parsing are adopted as the novel evaluation metrics for face super-resolution, which are further demonstrated to resolve the inconsistency of classic metrics w.r.t. the visual perception.
+  </list>
+  <heading level="2">
+    <location value="258"/>
+    <location value="118"/>
+    <location value="328"/>
+    <location value="125"/>
+    2. Related Work
+  </heading>
+  <text>
+    <location value="258"/>
+    <location value="133"/>
+    <location value="456"/>
+    <location value="146"/>
+    We review the prior works from two perspectives, and contrast with the most relevant papers in Tab. 1.
+  </text>
+  <text>
+    <location value="258"/>
+    <location value="149"/>
+    <location value="456"/>
+    <location value="263"/>
+    Facial Prior Knowledge There are many face SR methods that use facial prior knowledge to better super-resolve LR faces. Early techniques assume that faces are in a controlled setting with small variations. Baker and Kanade [1] proposed to learn a prior on the spatial distribution of the image gradient for frontal face images. Wang et al. [37] implemented the mapping between LR and HR faces by an eigen transformation. Kolouri et al. [18] learnt a nonlinear Lagrangian model for HR face images, and enhanced the degraded image by finding the model parameters that could best fit the given LR data. Yang et al. [39] incorporated the face priors by using the mapping between specific facial components. However, the matchings between components are based on the landmark detection results that are difficult to estimate when the down-sampling factor is large.
+  </text>
+  <text>
+    <location value="258"/>
+    <location value="267"/>
+    <location value="456"/>
+    <location value="358"/>
+    Recently, deep convolutional neural networks have been successfully applied to the face SR task. Zhu et al. [45] super-resolved very LR and unaligned faces in a taskalternating cascaded framework. In their framework, face hallucination and dense correspondence field estimation are optimized alternatively. Besides, Song et al. [31] proposed a two-stage method, which first generated facial components by CNNs and then synthesized fine-grained facial structures through a component enhancement method. Different from the above methods that conduct face SR in multiple steps, our FSRNet fully leverages facial landmark heatmaps and parsing maps in an end-to-end training manner.
+  </text>
+  <text>
+    <location value="258"/>
+    <location value="361"/>
+    <location value="456"/>
+    <location value="452"/>
+    End-to-end Training End-to-end training is widely used in general image SR. Tai et al. [32] proposed Deep Recursive Residual Network (DRRN) to address the problems of model parameters and accuracy, which recursively learns the residual unit in a multi-path model. The authors also proposed a deep end-to-end persistent memory network to address the long-term dependency problem in CNN for image restoration [33]. Moreover, Ledig et al. [22] proposed Super-Resolution Generative Adversarial Network (SRGAN) for photo-realistic image SR using a perceptual loss function that consists of an adversarial loss and a content loss.
+  </text>
+  <text>
+    <thread thread_id="1"/>
+    <location value="268"/>
+    <location value="455"/>
+    <location value="456"/>
+    <location value="461"/>
+    There are also many face SR methods adopting the endt
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    2
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="1"/>
+    <location value="42"/>
+    <location value="206"/>
+    <location value="240"/>
+    <location value="304"/>
+    -end training strategy. Yu et al. [41] investigated GAN [7] to create perceptually realistic HR face images. The authors further proposed transformative discriminative autoencoder to super-resolve unaligned, noisy and tiny LR face images [42]. More recently, Cao et al. [2] proposed an attention-aware face hallucination framework, which resorts to deep reinforcement learning for sequentially discovering attended patches and then performing the facial part enhancement by fully exploiting the global image interdependency. Different from the above methods that only rely on the power of deep models, our FSRNet is not only an end-to-end trainable Neural Network, but also combines the rich information from the facial prior knowledge.
+  </text>
+  <picture>
+    <location value="44"/>
+    <location value="47"/>
+    <location value="454"/>
+    <location value="169"/>
+    <caption>
+      <location value="42"/>
+      <location value="178"/>
+      <location value="456"/>
+      <location value="197"/>
+      <![CDATA[Figure 2: Network structure of the proposed FSRNet. 'Conv-BN-ReLU' indicates a convolutional layer, followed by Batch Normalization (BN) [12] and ReLU [26]. 'k3n64s1' indicates the kernel size to be 3 × 3, the feature map number to be 64 and the stride to be 1. We estimate a landmark by a heatmap , but for convenience of display, we show all landmarks in one heatmap here.]]>
+    </caption>
+    <text>
+      <location value="79"/>
+      <location value="95"/>
+      <location value="103"/>
+      <location value="97"/>
+      Conv-BN-ReLU
+    </text>
+    <text>
+      <location value="79"/>
+      <location value="98"/>
+      <location value="94"/>
+      <location value="100"/>
+      (k3n64s1)
+    </text>
+    <text>
+      <location value="101"/>
+      <location value="107"/>
+      <location value="140"/>
+      <location value="111"/>
+      Coarse SR Network
+    </text>
+    <text>
+      <location value="107"/>
+      <location value="94"/>
+      <location value="133"/>
+      <location value="97"/>
+      Residual Block × 3
+    </text>
+    <text>
+      <location value="107"/>
+      <location value="98"/>
+      <location value="121"/>
+      <location value="100"/>
+      (k3n64s1)
+    </text>
+    <text>
+      <location value="117"/>
+      <location value="75"/>
+      <location value="123"/>
+      <location value="80"/>
+      …
+    </text>
+    <text>
+      <location value="233"/>
+      <location value="75"/>
+      <location value="239"/>
+      <location value="80"/>
+      …
+    </text>
+    <text>
+      <location value="377"/>
+      <location value="74"/>
+      <location value="383"/>
+      <location value="80"/>
+      …
+    </text>
+    <text>
+      <location value="142"/>
+      <location value="95"/>
+      <location value="150"/>
+      <location value="97"/>
+      Conv
+    </text>
+    <text>
+      <location value="142"/>
+      <location value="98"/>
+      <location value="154"/>
+      <location value="100"/>
+      (k3n3s1)
+    </text>
+    <text>
+      <location value="201"/>
+      <location value="92"/>
+      <location value="224"/>
+      <location value="94"/>
+      Conv-BN-ReLU
+    </text>
+    <text>
+      <location value="201"/>
+      <location value="95"/>
+      <location value="215"/>
+      <location value="97"/>
+      (k3n64s2)
+    </text>
+    <text>
+      <location value="225"/>
+      <location value="92"/>
+      <location value="254"/>
+      <location value="94"/>
+      Residual Block × 12
+    </text>
+    <text>
+      <location value="225"/>
+      <location value="95"/>
+      <location value="239"/>
+      <location value="97"/>
+      (k3n64s1)
+    </text>
+    <text>
+      <location value="255"/>
+      <location value="92"/>
+      <location value="278"/>
+      <location value="94"/>
+      Conv-BN-ReLU
+    </text>
+    <text>
+      <location value="255"/>
+      <location value="95"/>
+      <location value="269"/>
+      <location value="97"/>
+      (k3n64s1)
+    </text>
+    <text>
+      <location value="222"/>
+      <location value="107"/>
+      <location value="256"/>
+      <location value="111"/>
+      Fine SR Encoder
+    </text>
+    <text>
+      <location value="336"/>
+      <location value="96"/>
+      <location value="363"/>
+      <location value="98"/>
+      Deconv-BN-ReLU
+    </text>
+    <text>
+      <location value="336"/>
+      <location value="99"/>
+      <location value="350"/>
+      <location value="102"/>
+      (k3n64s2)
+    </text>
+    <text>
+      <location value="366"/>
+      <location value="96"/>
+      <location value="393"/>
+      <location value="98"/>
+      Residual Block × 3
+    </text>
+    <text>
+      <location value="366"/>
+      <location value="99"/>
+      <location value="380"/>
+      <location value="102"/>
+      (k3n64s1)
+    </text>
+    <text>
+      <location value="404"/>
+      <location value="96"/>
+      <location value="412"/>
+      <location value="98"/>
+      Conv
+    </text>
+    <text>
+      <location value="404"/>
+      <location value="99"/>
+      <location value="417"/>
+      <location value="101"/>
+      (k3n3s1)
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="88"/>
+      <location value="347"/>
+      <location value="90"/>
+      Conv-BN-ReLU
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="91"/>
+      <location value="338"/>
+      <location value="94"/>
+      (k3n64s1)
+    </text>
+    <text>
+      <location value="353"/>
+      <location value="107"/>
+      <location value="388"/>
+      <location value="111"/>
+      Fine SR Decoder
+    </text>
+    <text>
+      <location value="336"/>
+      <location value="135"/>
+      <location value="360"/>
+      <location value="138"/>
+      Conv (k1n128s1)
+    </text>
+    <text>
+      <location value="230"/>
+      <location value="130"/>
+      <location value="236"/>
+      <location value="135"/>
+      …
+    </text>
+    <text>
+      <location value="199"/>
+      <location value="147"/>
+      <location value="222"/>
+      <location value="149"/>
+      Conv-BN-ReLU
+    </text>
+    <text>
+      <location value="199"/>
+      <location value="150"/>
+      <location value="213"/>
+      <location value="153"/>
+      (k7n64s2)
+    </text>
+    <text>
+      <location value="223"/>
+      <location value="147"/>
+      <location value="250"/>
+      <location value="149"/>
+      Residual Block × 3
+    </text>
+    <text>
+      <location value="223"/>
+      <location value="150"/>
+      <location value="239"/>
+      <location value="153"/>
+      (k3n128s1)
+    </text>
+    <text>
+      <location value="223"/>
+      <location value="154"/>
+      <location value="250"/>
+      <location value="156"/>
+      Pre-Process for HG
+    </text>
+    <text>
+      <location value="256"/>
+      <location value="147"/>
+      <location value="276"/>
+      <location value="149"/>
+      HG Block × 2
+    </text>
+    <text>
+      <location value="213"/>
+      <location value="163"/>
+      <location value="265"/>
+      <location value="166"/>
+      Prior Estimation Network
+    </text>
+    <text>
+      <location value="285"/>
+      <location value="64"/>
+      <location value="308"/>
+      <location value="66"/>
+      Concatenation
+    </text>
+    <text>
+      <location value="294"/>
+      <location value="53"/>
+      <location value="328"/>
+      <location value="56"/>
+      Fine SR Network
+    </text>
+    <text>
+      <location value="290"/>
+      <location value="79"/>
+      <location value="297"/>
+      <location value="85"/>
+      …
+    </text>
+    <text>
+      <location value="281"/>
+      <location value="96"/>
+      <location value="288"/>
+      <location value="102"/>
+      …
+    </text>
+  </picture>
+  <heading level="2">
+    <location value="42"/>
+    <location value="313"/>
+    <location value="188"/>
+    <location value="320"/>
+    3. Face Super-Resolution Network
+  </heading>
+  <heading level="2">
+    <location value="42"/>
+    <location value="326"/>
+    <location value="139"/>
+    <location value="332"/>
+    3.1. Overview of FSRNet
+  </heading>
+  <text>
+    <location value="42"/>
+    <location value="338"/>
+    <location value="240"/>
+    <location value="374"/>
+    Our basic FSRNet F consists of four parts: coarse SR network, fine SR encoder, prior estimation network and finally a fine SR decoder. Denote x as the low-resolution input image, y and p as the recovered high-resolution image and estimated prior information by FSRNet.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="377"/>
+    <location value="240"/>
+    <location value="398"/>
+    Since the very low-resolution input image may be too indistinct for prior estimation, we first construct the coarse SR network to recover a coarse SR image,
+  </text>
+  <formula>
+    <location value="122"/>
+    <location value="405"/>
+    <location value="240"/>
+    <location value="411"/>
+  </formula>
+  <text>
+    <location value="42"/>
+    <location value="419"/>
+    <location value="240"/>
+    <location value="448"/>
+    where C denotes the mapping from a LR image x to a coarse SR image yc by the coarse SR network. Then, yc is sent to the prior estimation network P and fine SR encoder F respectively,
+  </text>
+  <formula>
+    <location value="99"/>
+    <location value="455"/>
+    <location value="240"/>
+    <location value="461"/>
+  </formula>
+  <text>
+    <location value="258"/>
+    <location value="206"/>
+    <location value="456"/>
+    <location value="227"/>
+    where f is the features extracted by F. After encoding, the SR decoder D is utilized to recover the SR image by concatenating the image feature f and prior information p,
+  </text>
+  <formula>
+    <location value="335"/>
+    <location value="235"/>
+    <location value="456"/>
+    <location value="241"/>
+  </formula>
+  <text>
+    <location value="258"/>
+    <location value="248"/>
+    <location value="456"/>
+    <location value="286"/>
+    Given a training set {x(i) , ˜y(i) , ˜p(i)}Ni=1 , where N is the number of training images, ˜y(i) is the ground-truth highresolution image of the low-resolution image x(i) and ˜p(i) is the corresponding ground-truth prior information, the loss function of our FSRNet is
+  </text>
+  <formula>
+    <location value="279"/>
+    <location value="291"/>
+    <location value="456"/>
+    <location value="318"/>
+  </formula>
+  <text>
+    <location value="258"/>
+    <location value="324"/>
+    <location value="456"/>
+    <location value="346"/>
+    where Θ denotes the parameter set, λ is the weight of prior loss, and y(i) , p(i) are the recovered HR image and estimated prior information of the i-th image respectively.
+  </text>
+  <heading level="2">
+    <location value="258"/>
+    <location value="352"/>
+    <location value="360"/>
+    <location value="359"/>
+    3.2. Details inside FSRNet
+  </heading>
+  <text>
+    <location value="258"/>
+    <location value="364"/>
+    <location value="456"/>
+    <location value="393"/>
+    We now present the details of our FSRNet, which consists of a coarse and a fine SR network, where the fine SR network contains three parts: a prior estimation network, a fine SR encoder and a fine SR decoder.
+  </text>
+  <heading level="2">
+    <location value="258"/>
+    <location value="404"/>
+    <location value="353"/>
+    <location value="410"/>
+    3.2.1 Coarse SR network
+  </heading>
+  <text>
+    <location value="258"/>
+    <location value="417"/>
+    <location value="456"/>
+    <location value="461"/>
+    First, we use a coarse SR network to roughly recover a coarse HR image. The motivation is that it is non-trivial to estimate facial landmark positions and parsing maps directly from a LR input image. Using the coarse SR network may help to ease the difficulties for estimating the priors. The architecture of the coarse SR network is shown in
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    3
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="42"/>
+    <location value="49"/>
+    <location value="240"/>
+    <location value="70"/>
+    Fig. 2. It starts with a 3×3 convolution followed by 3 residual blocks [10]. Then another 3 × 3 convolutional layer is used to reconstruct the coarse HR image.
+  </text>
+  <heading level="2">
+    <location value="42"/>
+    <location value="84"/>
+    <location value="128"/>
+    <location value="90"/>
+    3.2.2 Fine SR Network
+  </heading>
+  <text>
+    <location value="42"/>
+    <location value="98"/>
+    <location value="240"/>
+    <location value="134"/>
+    In the following fine SR network, the coarse HR image is sent to two branches, prior estimation network and fine encoder network, to estimate facial priors and extract features, respectively. Then the decoder jointly uses results of both branches to recover the fine HR image.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="137"/>
+    <location value="240"/>
+    <location value="243"/>
+    Prior Estimation Network Any real-world object has distinct distributions in its shape and texture, including face. Comparing facial shape with texture, we choose to model and leverage the shape prior for two considerations. First, when reducing the resolution from high to low, the shape information is better preserved compared to the texture, and hence is more likely to be extracted to facilitate superresolution. Second, it is much easier to represent shape prior than texture prior. For example, face parsing estimates the segmentations of different face components, and landmarks provide the accurate locations of facial keypoints. Both represent facial shapes, while parsing carries more granularity. In contrast, it is not clear how to represent the higherdimensional texture prior for a specific face.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="246"/>
+    <location value="240"/>
+    <location value="359"/>
+    Inspired by the recent success of stacked heatmap regression in human pose estimation [3, 27], we adopt the HourGlass (HG) structure to estimate facial landmark heatmaps and parsing maps in our prior estimation network. Since both priors represent the 2D face shape, in our prior estimation network, the features are all shared between these two tasks, except the last layer. The detailed structure of prior estimation network is shown in Fig. 2. To effectively consolidate features across scales and preserve spatial information in different scales, the hourglass block uses a skip connection mechanism between symmetrical layers. An 1 × 1 convolution layer follows to post-process the obtained features. Finally, the shared hourglass feature is connected to two separate 1 × 1 convolution layers to generate the landmark heatmaps and the parsing maps.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="362"/>
+    <location value="240"/>
+    <location value="422"/>
+    Fine SR Encoder For fine SR encoder, inspired by the success of ResNet [10] in SR [22, 32], we utilize the residual blocks for feature extraction. Considering the computation cost, the size of our prior features is down-sampled to 64 × 64. To make the feature size consistent, the fine SR encoder starts with a 3 × 3 convolutional layer of stride 2 to down-sample the feature map to 64 × 64. Then the ResNet structure is utilized to extract image features.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="424"/>
+    <location value="240"/>
+    <location value="461"/>
+    Fine SR Decoder The fine SR decoder jointly uses the features and priors to recover the final fine HR image. First, the prior feature p and image feature f are concatenated as the input of the decoder. Then a 3 × 3 convolutional layer reduces the number of feature maps to 64. A 4 × 4
+  </text>
+  <picture>
+    <location value="258"/>
+    <location value="47"/>
+    <location value="455"/>
+    <location value="93"/>
+    <caption>
+      <location value="258"/>
+      <location value="100"/>
+      <location value="456"/>
+      <location value="126"/>
+      <![CDATA[Figure 3: Structure of "upper-bound" model. The ground-truth priors are directly concatenated with image features. Removing priors in the red box and increasing the number of image features by the number of channels in prior induce to the baseline model.]]>
+    </caption>
+    <text>
+      <location value="266"/>
+      <location value="60"/>
+      <location value="288"/>
+      <location value="63"/>
+      Coarse SR
+    </text>
+    <text>
+      <location value="267"/>
+      <location value="65"/>
+      <location value="285"/>
+      <location value="68"/>
+      Network
+    </text>
+    <text>
+      <location value="318"/>
+      <location value="60"/>
+      <location value="335"/>
+      <location value="63"/>
+      Fine SR
+    </text>
+    <text>
+      <location value="317"/>
+      <location value="65"/>
+      <location value="335"/>
+      <location value="68"/>
+      Encoder
+    </text>
+    <text>
+      <location value="429"/>
+      <location value="60"/>
+      <location value="446"/>
+      <location value="63"/>
+      Fine SR
+    </text>
+    <text>
+      <location value="428"/>
+      <location value="65"/>
+      <location value="446"/>
+      <location value="68"/>
+      Decoder
+    </text>
+    <text>
+      <location value="356"/>
+      <location value="89"/>
+      <location value="399"/>
+      <location value="93"/>
+      Ground-Truth Prior
+    </text>
+    <text>
+      <location value="361"/>
+      <location value="48"/>
+      <location value="393"/>
+      <location value="52"/>
+      Image features
+    </text>
+  </picture>
+  <text>
+    <location value="258"/>
+    <location value="135"/>
+    <location value="456"/>
+    <location value="163"/>
+    deconvolutional layer is utilized to up-sample the feature map to size 128 × 128. Then 3 residual blocks are used to decode the features. Finally, a 3 × 3 convolutional layer is used to recover the fine HR image.
+  </text>
+  <heading level="2">
+    <location value="258"/>
+    <location value="170"/>
+    <location value="312"/>
+    <location value="176"/>
+    3.3. FSRGAN
+  </heading>
+  <text>
+    <location value="258"/>
+    <location value="182"/>
+    <location value="456"/>
+    <location value="234"/>
+    As we know, GAN has shown great power in superresolution [22], which can generate photo-realistic images with superior visual effect than MSE-based deep models. The key idea is to use a discriminative network to distinguish the super-resolved images and the real high-resolution images, and to train the SR network to deceive the discriminator.
+  </text>
+  <text>
+    <location value="258"/>
+    <location value="236"/>
+    <location value="456"/>
+    <location value="257"/>
+    To generate realistic high-resolution faces, our model utilizes GAN in the conditional manner [13]. The objective function of the adversarial network C is expressed as:
+  </text>
+  <formula>
+    <location value="263"/>
+    <location value="265"/>
+    <location value="456"/>
+    <location value="271"/>
+  </formula>
+  <text>
+    <location value="258"/>
+    <location value="279"/>
+    <location value="456"/>
+    <location value="323"/>
+    <![CDATA[where C outputs the probability of the input been real and E is the expectation of the probability distribution. Apart from the adversarial loss LC, we further introduce a perceptual loss [15] using high-level feature maps (i.e., features from 'relu5 3' layer) of the pre-trained VGG-16 network [30] to help assess perceptually relevant characteristics,]]>
+  </text>
+  <formula>
+    <location value="317"/>
+    <location value="329"/>
+    <location value="456"/>
+    <location value="337"/>
+  </formula>
+  <text>
+    <location value="258"/>
+    <location value="344"/>
+    <location value="456"/>
+    <location value="366"/>
+    where φ denotes the fixed pre-trained VGG model, and maps the images y/˜y to the feature space. In this way, the final objective function of FSRGAN is:
+  </text>
+  <formula>
+    <location value="272"/>
+    <location value="373"/>
+    <location value="456"/>
+    <location value="383"/>
+  </formula>
+  <text>
+    <location value="258"/>
+    <location value="389"/>
+    <location value="456"/>
+    <location value="403"/>
+    where γC and γP are the weights of GAN and perceptual loss, respectively.
+  </text>
+  <heading level="2">
+    <location value="258"/>
+    <location value="411"/>
+    <location value="455"/>
+    <location value="418"/>
+    4. Prior Knowledge for Face Super-Resolution
+  </heading>
+  <text>
+    <location value="258"/>
+    <location value="425"/>
+    <location value="456"/>
+    <location value="461"/>
+    In this section, we would like to answer two questions: (1) Is facial prior knowledge really useful for face super-resolution? (2) How much improvement does different facial prior knowledge bring? To answer these questions, we conduct several tests on the 2, 330-image Helen
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    4
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="173"/>
+    <location value="46"/>
+    <location value="180"/>
+    <location value="51"/>
+    26
+  </text>
+  <picture>
+    <location value="46"/>
+    <location value="47"/>
+    <location value="233"/>
+    <location value="115"/>
+    <caption>
+      <location value="42"/>
+      <location value="119"/>
+      <location value="240"/>
+      <location value="153"/>
+      Figure 4: Effects of facial prior knowledge. (a) Comparisons between baselines and models with ground truth priors. The upper bound performance of landmark priors with different numbers of landmarks (b), and parsing priors with different types of parsing maps (c).
+    </caption>
+    <text>
+      <location value="203"/>
+      <location value="78"/>
+      <location value="210"/>
+      <location value="82"/>
+      (b)
+    </text>
+    <text>
+      <location value="202"/>
+      <location value="111"/>
+      <location value="209"/>
+      <location value="115"/>
+      (c)
+    </text>
+    <text>
+      <location value="108"/>
+      <location value="111"/>
+      <location value="115"/>
+      <location value="115"/>
+      (a)
+    </text>
+    <text>
+      <location value="72"/>
+      <location value="105"/>
+      <location value="148"/>
+      <location value="109"/>
+      Parsing Landmark Both
+    </text>
+    <text>
+      <location value="58"/>
+      <location value="48"/>
+      <location value="66"/>
+      <location value="53"/>
+      27
+    </text>
+    <text>
+      <location value="164"/>
+      <location value="51"/>
+      <location value="171"/>
+      <location value="59"/>
+      (dB)
+    </text>
+    <text>
+      <location value="77"/>
+      <location value="53"/>
+      <location value="94"/>
+      <location value="57"/>
+      Baselines
+    </text>
+    <text>
+      <location value="76"/>
+      <location value="57"/>
+      <location value="132"/>
+      <location value="61"/>
+      Models with ground truth priors
+    </text>
+    <text>
+      <location value="165"/>
+      <location value="58"/>
+      <location value="170"/>
+      <location value="70"/>
+      PSNR
+    </text>
+    <text>
+      <location value="170"/>
+      <location value="58"/>
+      <location value="180"/>
+      <location value="63"/>
+      25.5
+    </text>
+    <text>
+      <location value="53"/>
+      <location value="61"/>
+      <location value="66"/>
+      <location value="67"/>
+      26.5
+    </text>
+    <text>
+      <location value="47"/>
+      <location value="66"/>
+      <location value="54"/>
+      <location value="76"/>
+      (dB)
+    </text>
+    <text>
+      <location value="173"/>
+      <location value="70"/>
+      <location value="180"/>
+      <location value="75"/>
+      25
+    </text>
+    <text>
+      <location value="47"/>
+      <location value="73"/>
+      <location value="54"/>
+      <location value="90"/>
+      PSNR
+    </text>
+    <text>
+      <location value="58"/>
+      <location value="75"/>
+      <location value="66"/>
+      <location value="80"/>
+      26
+    </text>
+    <text>
+      <location value="185"/>
+      <location value="73"/>
+      <location value="192"/>
+      <location value="78"/>
+      49
+    </text>
+    <text>
+      <location value="202"/>
+      <location value="73"/>
+      <location value="210"/>
+      <location value="78"/>
+      97
+    </text>
+    <text>
+      <location value="219"/>
+      <location value="73"/>
+      <location value="228"/>
+      <location value="78"/>
+      194
+    </text>
+    <text>
+      <location value="173"/>
+      <location value="81"/>
+      <location value="180"/>
+      <location value="86"/>
+      27
+    </text>
+    <text>
+      <location value="168"/>
+      <location value="85"/>
+      <location value="175"/>
+      <location value="104"/>
+      PSNR (dB)
+    </text>
+    <text>
+      <location value="53"/>
+      <location value="88"/>
+      <location value="66"/>
+      <location value="94"/>
+      25.5
+    </text>
+    <text>
+      <location value="173"/>
+      <location value="92"/>
+      <location value="180"/>
+      <location value="97"/>
+      26
+    </text>
+    <text>
+      <location value="58"/>
+      <location value="101"/>
+      <location value="66"/>
+      <location value="106"/>
+      25
+    </text>
+    <text>
+      <location value="173"/>
+      <location value="103"/>
+      <location value="180"/>
+      <location value="108"/>
+      25
+    </text>
+    <text>
+      <location value="183"/>
+      <location value="106"/>
+      <location value="195"/>
+      <location value="111"/>
+      Local
+    </text>
+    <text>
+      <location value="199"/>
+      <location value="106"/>
+      <location value="213"/>
+      <location value="111"/>
+      Global
+    </text>
+    <text>
+      <location value="217"/>
+      <location value="106"/>
+      <location value="229"/>
+      <location value="111"/>
+      Total
+    </text>
+  </picture>
+  <text>
+    <location value="42"/>
+    <location value="162"/>
+    <location value="240"/>
+    <location value="214"/>
+    dataset [21]. The last 50 images are used for testing and the others are for training. We perform data augmentation on the training images. Specifically, we rotate the original images by 90◦ , 180◦ , 270◦ and flip them horizontally. This results in 7 additional augmented images for each original one. Besides, each image in Helen dataset has a ground truth label of 194 landmarks and 11 parsing maps.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="216"/>
+    <location value="240"/>
+    <location value="376"/>
+    <![CDATA[Effects of Facial Prior Knowledge First, we demonstrate that facial prior knowledge is significant for face superresolution, even without any advanced processing steps. We remove the prior estimation network and construct a single-branch baseline network. Based on the baseline network, we introduce the ground truth facial prior information (i.e., landmark heatmaps and parsing maps) to the "concatenation" layer to construct a new network, as shown in Fig. 3. For fair comparison, we keep the feature map number of "concatenation" layer the same between two networks, which means the results can contrast the effects of the facial prior knowledge. Fig. 4 presents the performance of 3 kinds of settings, including setting with or without parsing maps, landmark heatmaps, or both maps, respectively. As we can see, the models using prior information significantly outperform the corresponding baseline models with the PSNR improvement of 0.4 dB after using landmark heatmaps, 1.0 dB after using parsing maps, and 1.05 dB after using both priors, respectively. These huge improvements on PSNR clearly signify the positive effects of facial prior knowledge to face SR.]]>
+  </text>
+  <text>
+    <thread thread_id="2"/>
+    <location value="42"/>
+    <location value="378"/>
+    <location value="240"/>
+    <location value="461"/>
+    Upper Bound Improvements from Priors Next, we focus on specific prior information, and study the upper bound improvements that different priors bring. Specifically, for facial landmarks, we introduce 3 sets of landmarks, i.e., 49, 97 and 194 landmarks, respectively. For parsing maps, we introduce the global and local parsing maps, respectively. The global parsing map is shown in Figs. 5(b-c), while Fig. 5(d) shows the local parsing maps containing different facial components. The results of different priors are shown in Fig. 4. We can observe that: (1) Parsing priors contain richer information for face SR and bring much more
+  </text>
+  <text>
+    <thread thread_id="2"/>
+    <location value="258"/>
+    <location value="214"/>
+    <location value="456"/>
+    <location value="243"/>
+    improvements than the landmark prior. (2) Global parsing maps are more useful than local parsing maps. (3) More landmark heatmaps have minor improvements than the version using 49 landmarks.
+  </text>
+  <picture>
+    <location value="258"/>
+    <location value="46"/>
+    <location value="456"/>
+    <location value="98"/>
+    <caption>
+      <location value="258"/>
+      <location value="104"/>
+      <location value="456"/>
+      <location value="145"/>
+      Figure 5: Parsing maps of Helen images. (a) Original image. (b) Color visualization map generated by 11 ground truth parsing maps [23]. It is used as part of the global parsing map. (c) Global parsing maps from the ground truth. (d) Local parsing maps from the ground truth, containing left eyebrow, right eyebrow, left eye, right eye, nose, upper lip, inner mouth, and lower lip, respectively.
+    </caption>
+    <text>
+      <location value="280"/>
+      <location value="95"/>
+      <location value="285"/>
+      <location value="98"/>
+      (b)
+    </text>
+    <text>
+      <location value="392"/>
+      <location value="95"/>
+      <location value="397"/>
+      <location value="98"/>
+      (d)
+    </text>
+    <text>
+      <location value="265"/>
+      <location value="95"/>
+      <location value="270"/>
+      <location value="98"/>
+      (a)
+    </text>
+    <text>
+      <location value="310"/>
+      <location value="95"/>
+      <location value="314"/>
+      <location value="98"/>
+      (c)
+    </text>
+  </picture>
+  <picture>
+    <location value="279"/>
+    <location value="147"/>
+    <location value="435"/>
+    <location value="196"/>
+    <caption>
+      <location value="258"/>
+      <location value="200"/>
+      <location value="456"/>
+      <location value="205"/>
+      Figure 6: Training examples of CelebA (top) and Helen (bottom).
+    </caption>
+  </picture>
+  <text>
+    <location value="258"/>
+    <location value="245"/>
+    <location value="456"/>
+    <location value="328"/>
+    The above results and analysis demonstrate the effects of both facial priors, and show the upper bound performance that we achieve if the priors are predicted perfectly. Since we use the recent popular facial alignment/parsing framework as the prior estimation network, the powerful learning ability enables the network to leverage the priors as much as possible, and hence can benefit the face SR. Apart from the benefit to PSNR, introducing facial prior may bring other advantages, such as more precise recovery of the face shape, as reflected by less errors on face alignment and parsing. More details are presented in the next section.
+  </text>
+  <heading level="2">
+    <location value="258"/>
+    <location value="337"/>
+    <location value="323"/>
+    <location value="344"/>
+    5. Experiments
+  </heading>
+  <heading level="2">
+    <location value="258"/>
+    <location value="350"/>
+    <location value="366"/>
+    <location value="356"/>
+    5.1. Implementation Details
+  </heading>
+  <text>
+    <thread thread_id="3"/>
+    <location value="258"/>
+    <location value="362"/>
+    <location value="456"/>
+    <location value="461"/>
+    Datasets We conduct extensive experiments on 2 datasets: Helen [21] and celebA [25]. Experimental setting on Helen dataset is described in Sec. 4. For celebA dataset, we use the first 18, 000 images for training, and the following 100 images for evaluation. It should be noted that celebA only has a ground truth of 5 landmarks. We further use a recent alignment model [4] to estimate the 68 landmarks and adopt GFC [23] to estimate the parsing maps as the ground truth. Training Setting We coarsely crop the training images according to their face regions and resize to 128 × 128 without any pre-alignment operation. Example training images from celebA and Helen are shown in Fig. 6. For testing, any popular face detector [9] can be used to obtain the cropped
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    5
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="3"/>
+    <location value="42"/>
+    <location value="138"/>
+    <location value="240"/>
+    <location value="213"/>
+    image as the input. Same as [22], color images are used for training. The input low-resolution images are firstly enlarged by bicubic interpolation, and hence have the same size as the output high-resolution images. For implementation, we train our model with the Torch7 toolbox [5]. The model is trained using the RMSprop algorithm with an initial learning rate of 2.5 × 10-4 , and the mini-batch size of 14. We empirically set λ = 1, γC = 10-3 and γP = 10-1 for both datasets. Training a basic FSRNet on Helen dataset takes ∼6 hours on 1 Titan X GPU.
+  </text>
+  <picture>
+    <location value="61"/>
+    <location value="48"/>
+    <location value="216"/>
+    <location value="120"/>
+    <caption>
+      <location value="57"/>
+      <location value="124"/>
+      <location value="225"/>
+      <location value="129"/>
+      Figure 7: Ablation study on effects of estimated priors.
+    </caption>
+    <text>
+      <location value="96"/>
+      <location value="115"/>
+      <location value="202"/>
+      <location value="120"/>
+      Parsing Landmark Both
+    </text>
+    <text>
+      <location value="77"/>
+      <location value="47"/>
+      <location value="87"/>
+      <location value="54"/>
+      26
+    </text>
+    <text>
+      <location value="103"/>
+      <location value="54"/>
+      <location value="133"/>
+      <location value="60"/>
+      Baseline_v1
+    </text>
+    <text>
+      <location value="71"/>
+      <location value="59"/>
+      <location value="87"/>
+      <location value="66"/>
+      25.8
+    </text>
+    <text>
+      <location value="103"/>
+      <location value="60"/>
+      <location value="133"/>
+      <location value="65"/>
+      Baseline_v2
+    </text>
+    <text>
+      <location value="61"/>
+      <location value="67"/>
+      <location value="71"/>
+      <location value="79"/>
+      (dB)
+    </text>
+    <text>
+      <location value="103"/>
+      <location value="65"/>
+      <location value="124"/>
+      <location value="70"/>
+      FSRNet
+    </text>
+    <text>
+      <location value="71"/>
+      <location value="72"/>
+      <location value="87"/>
+      <location value="79"/>
+      25.6
+    </text>
+    <text>
+      <location value="61"/>
+      <location value="78"/>
+      <location value="71"/>
+      <location value="99"/>
+      PSNR
+    </text>
+    <text>
+      <location value="71"/>
+      <location value="84"/>
+      <location value="87"/>
+      <location value="91"/>
+      25.4
+    </text>
+    <text>
+      <location value="71"/>
+      <location value="97"/>
+      <location value="87"/>
+      <location value="103"/>
+      25.2
+    </text>
+    <text>
+      <location value="76"/>
+      <location value="109"/>
+      <location value="87"/>
+      <location value="116"/>
+      25
+    </text>
+  </picture>
+  <heading level="2">
+    <location value="42"/>
+    <location value="219"/>
+    <location value="117"/>
+    <location value="225"/>
+    5.2. Ablation Study
+  </heading>
+  <text>
+    <location value="42"/>
+    <location value="231"/>
+    <location value="240"/>
+    <location value="376"/>
+    <![CDATA[Effects of Estimated Priors We conduct ablation study on the effects of our prior estimation network. Since our SR branch has the similar network structure as SRResNet [22], we clearly show how the performance improves with different kinds of facial priors based on the performance of SRResNet. In this test, we estimate the facial priors through the prior estimation network instead of using the ground truth conducted in Sec. 4. Same as the tests conducted in Fig. 4 (a), we conduct 3 experiments to estimate the landmark heatmaps, parsing maps, or both maps, respectively. In each experiment, we further compare our basic FSRNet with two other network structures. Specifically, by removing the prior estimation network from our basic FSRNet, the remaining parts constitute the first network, named 'Baseline v1', which has the similar structure and hence similar performance as SRResNet. The second network, named 'Baseline v2', has the same structure as our basic FSRNet except that there is no supervision on the prior estimation network.]]>
+  </text>
+  <text>
+    <thread thread_id="4"/>
+    <location value="42"/>
+    <location value="378"/>
+    <location value="240"/>
+    <location value="461"/>
+    Fig. 7 shows the results of different network structures. It can be seen that: (1) The second networks always outperform the first networks. The reason may be even without the supervision, the second branch learns additional features that provide more high-frequency signals to help SR. (2) Compared to the second networks, the supervision on prior knowledge further improves the performance, which indicates the estimated facial priors indeed have positive effects on face super-resolution. (3) The model using both priors achieves the best performance, which indicates richer prior information brings more improvement. (4) The best perf
+  </text>
+  <text>
+    <thread thread_id="4"/>
+    <location value="258"/>
+    <location value="182"/>
+    <location value="456"/>
+    <location value="211"/>
+    rmance reaches 25.85 dB, which is lower than the performance (i.e., 26.55 dB) when using ground truth. That means our estimated priors are not perfect and a better prior estimation network may result in higher model performance.
+  </text>
+  <picture>
+    <location value="258"/>
+    <location value="47"/>
+    <location value="456"/>
+    <location value="125"/>
+    <caption>
+      <location value="258"/>
+      <location value="133"/>
+      <location value="456"/>
+      <location value="173"/>
+      Figure 8: Landmark estimations by FSRNet on CelebA. The first row shows the results of the first stacked HG (FSRNet S1) and the second row is of the second HG (FSRNet S2). Please zoom in to see the improvements. In the bottom, NRMSEs of the first four methods are achieved by testing directly on the ground-truth HR images.
+    </caption>
+    <text>
+      <location value="263"/>
+      <location value="112"/>
+      <location value="452"/>
+      <location value="116"/>
+      CFAN CFSS SDM DeepAlign FSRNet S1 FSRNet S2
+    </text>
+    <text>
+      <location value="266"/>
+      <location value="119"/>
+      <location value="330"/>
+      <location value="124"/>
+      9.45 7.26 7.88
+    </text>
+    <text>
+      <location value="349"/>
+      <location value="119"/>
+      <location value="362"/>
+      <location value="124"/>
+      6.50
+    </text>
+    <text>
+      <location value="389"/>
+      <location value="119"/>
+      <location value="402"/>
+      <location value="124"/>
+      9.44
+    </text>
+    <text>
+      <location value="430"/>
+      <location value="119"/>
+      <location value="443"/>
+      <location value="124"/>
+      7.04
+    </text>
+  </picture>
+  <text>
+    <location value="258"/>
+    <location value="213"/>
+    <location value="456"/>
+    <location value="304"/>
+    Effects of Hourglass Numbers As discussed in Sec. 4, a powerful prior estimation network may lead to accurate prior estimation. Here, we study the effect of the hourglass number h in the prior estimation network. Specifically, we test h = 1/2/4, and the PSNR results are 25.69, 25.87, and 25.95 dB, respectively. Since using more hourglasses leads to a deeper structure, the learning ability of the prior estimation network grows, and hence better performance. To intuitively show the adjustments in stacking more hourglasses, we show the landmark estimations of the first and second stacked hourglass in Fig 8. It can be observed that the estimation is obviously improved in the second stacking.
+  </text>
+  <heading level="2">
+    <location value="258"/>
+    <location value="311"/>
+    <location value="447"/>
+    <location value="318"/>
+    5.3. Comparisons with State-of-the-Art Methods
+  </heading>
+  <text>
+    <location value="258"/>
+    <location value="324"/>
+    <location value="456"/>
+    <location value="383"/>
+    We compare FSRNet with state-of-the-art SR methods, including generic SR methods like SRResNet [22], VDSR [17] and SRCNN [6]; and facial SR methods like GLN [35] and URDGN [41]. For fair comparison, we use the released codes of the above models and train all models with the same training set. For URDGN [41], we only train the generator to report PSNR/SSIMs, but the entire GAN network for qualitative comparisons.
+  </text>
+  <text>
+    <location value="258"/>
+    <location value="385"/>
+    <location value="456"/>
+    <location value="453"/>
+    Face Super-Resolution First, we compare FSRNet with the state of the arts quantitatively. Tab. 2 summarizes quantitative results on the two datasets. Our FSRNet significantly outperforms state of the arts in both PSNR and SSIM. Not suprisingly, FSRGAN achieves low PSNR/SSIMs. Besides, we also present FSRNet aug, which sends multiple augmented test images during inference and then fuse the outputs to report the results. This simple yet effective trick brings significant improvements.
+  </text>
+  <text>
+    <thread thread_id="5"/>
+    <location value="268"/>
+    <location value="455"/>
+    <location value="456"/>
+    <location value="461"/>
+    Qualitative comparisons of FSRNet/FSRGAN with prior
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    6
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="5"/>
+    <location value="60"/>
+    <location value="77"/>
+    <location value="82"/>
+    <location value="83"/>
+    Target
+  </text>
+  <text>
+    <thread thread_id="5"/>
+    <location value="106"/>
+    <location value="77"/>
+    <location value="157"/>
+    <location value="83"/>
+    Input (Bicubic)
+  </text>
+  <table>
+    <location value="46"/>
+    <location value="46"/>
+    <location value="451"/>
+    <location value="64"/>
+    <caption>
+      <location value="46"/>
+      <location value="68"/>
+      <location value="451"/>
+      <location value="74"/>
+      Table 2: Benchmark super-resolution, with PSNR/SSIMs for scale factor 8. Red/blue color indicate the best/second best performance.
+    </caption>
+    <ched/>
+    Dataset
+    <ched/>
+    Bicubic
+    <ched/>
+    SRCNN
+    <ched/>
+    VDSR
+    <ched/>
+    SRResNet
+    <ched/>
+    GLN
+    <ched/>
+    URDGN
+    <ched/>
+    FSRNet
+    <ched/>
+    FSRNet aug
+    <ched/>
+    FSRGAN
+    <nl/>
+    <fcel/>
+    Helen
+    <fcel/>
+    23.69/0.6592
+    <fcel/>
+    23.97/0.6779
+    <fcel/>
+    24.61/0.6980
+    <fcel/>
+    25.30/0.7297
+    <fcel/>
+    24.11/0.6922
+    <fcel/>
+    24.22/0.6909
+    <fcel/>
+    25.87/0.7602
+    <fcel/>
+    26.21/0.7720
+    <fcel/>
+    25.10/0.7234
+    <nl/>
+    <fcel/>
+    celebA
+    <fcel/>
+    23.75/0.6423
+    <fcel/>
+    24.26/0.6634
+    <fcel/>
+    24.83/0.6878
+    <fcel/>
+    25.82/0.7369
+    <fcel/>
+    24.55/0.6867
+    <fcel/>
+    24.63/0.6851
+    <fcel/>
+    26.31/0.7522
+    <fcel/>
+    26.60/0.7628
+    <fcel/>
+    25.20/0.7023
+    <nl/>
+  </table>
+  <text>
+    <location value="180"/>
+    <location value="77"/>
+    <location value="202"/>
+    <location value="82"/>
+    VDSR
+  </text>
+  <text>
+    <location value="233"/>
+    <location value="77"/>
+    <location value="263"/>
+    <location value="82"/>
+    URDGN
+  </text>
+  <text>
+    <location value="290"/>
+    <location value="77"/>
+    <location value="451"/>
+    <location value="83"/>
+    SRResNet FSRNet (Ours) FSRGAN (Ours)
+  </text>
+  <picture>
+    <location value="43"/>
+    <location value="83"/>
+    <location value="454"/>
+    <location value="263"/>
+    <caption>
+      <location value="42"/>
+      <location value="269"/>
+      <location value="456"/>
+      <location value="275"/>
+      Figure 9: Qualitative comparisons. Top two examples come from Helen and others are from celebA. Please zoom in to see the differences.
+    </caption>
+  </picture>
+  <picture>
+    <location value="44"/>
+    <location value="282"/>
+    <location value="235"/>
+    <location value="375"/>
+    <caption>
+      <location value="55"/>
+      <location value="385"/>
+      <location value="227"/>
+      <location value="390"/>
+      Figure 10: Comparisons with CBN and Wavelet-SRNet.
+    </caption>
+    <text>
+      <location value="91"/>
+      <location value="283"/>
+      <location value="111"/>
+      <location value="287"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="56"/>
+      <location value="283"/>
+      <location value="72"/>
+      <location value="287"/>
+      Target
+    </text>
+    <text>
+      <location value="131"/>
+      <location value="283"/>
+      <location value="239"/>
+      <location value="287"/>
+      CBN Wavelet-SRNet FSRGAN (Ours)
+    </text>
+  </picture>
+  <text>
+    <location value="42"/>
+    <location value="399"/>
+    <location value="240"/>
+    <location value="436"/>
+    works are illustrated in Fig. 9. Benefiting from the facial prior knowledge, our method produces relatively sharper edges and shapes, while other methods may give more blurry results. Moreover, FSRGAN further recovers sharper facial textures than FSRNet.
+  </text>
+  <text>
+    <thread thread_id="6"/>
+    <location value="42"/>
+    <location value="440"/>
+    <location value="240"/>
+    <location value="461"/>
+    We next compare FSRGAN with two recent face SR methods: Wavelet-SRNet [11] and CBN [45]. We follow the same experimental setting on handling occlued
+  </text>
+  <text>
+    <thread thread_id="6"/>
+    <location value="258"/>
+    <location value="283"/>
+    <location value="456"/>
+    <location value="312"/>
+    face as [11] and directly import the 16 × 16 test examples from [11] for super-resolving 128 × 128 HR images. As shown in Fig. 10, FSRGAN achieves relatively sharper shapes (e.g., nose in all cases) than the state of the arts.
+  </text>
+  <text>
+    <thread thread_id="7"/>
+    <location value="258"/>
+    <location value="316"/>
+    <location value="456"/>
+    <location value="461"/>
+    Face Alignment Apart from the evaluation of PSNR/SSIM, we introduce face alignment as a novel evaluation metric for face super-resolution, since accurate face recovery should lead to accurate shape/geometry, and hence accurate landmark points. We adopt a popular alignment model CFAN [43] to estimate the landmarks of different recovered images. Fig. 11 shows the recovered images of SRResNet and our FSRNet, including the results from coarse SR net and final output. Tab. 3 presents the Normalized Root Mean Squared Error (NRMSE) results, which is a popular metric in face alignment and small NRMSE indicates better alignment performance. From the results we can see that: (1) It is difficult for the state-of-theart alignment model to estimate landmarks directly from very low-resolution images. The estimated landmarks of the bicubic image exhibit large errors around mouth, eyes or other components. In FSRNet, the coarse SR net can ease the alignment difficulty to some extent, which leads to better NRMSE than the input bicubic image. (2) Compared
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    7
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="7"/>
+    <location value="42"/>
+    <location value="199"/>
+    <location value="240"/>
+    <location value="227"/>
+    to SRResNet, our final output provides visually superior estimation on mouth, eyes and shape, and also achieves a large margin of 0.7 quantitatively. That demonstrates the effectiveness of using landmark priors for training.
+  </text>
+  <picture>
+    <location value="44"/>
+    <location value="48"/>
+    <location value="235"/>
+    <location value="83"/>
+    <caption>
+      <location value="47"/>
+      <location value="86"/>
+      <location value="232"/>
+      <location value="90"/>
+      23.47/0.6267 PSNR/SSIM 24.16/0.6670 25.33/0.7196 26.58/0.7659
+    </caption>
+    <text>
+      <location value="53"/>
+      <location value="48"/>
+      <location value="73"/>
+      <location value="52"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="48"/>
+      <location value="224"/>
+      <location value="52"/>
+      Target
+    </text>
+    <text>
+      <location value="88"/>
+      <location value="48"/>
+      <location value="152"/>
+      <location value="52"/>
+      CoarseSR SRResNet
+    </text>
+    <text>
+      <location value="168"/>
+      <location value="48"/>
+      <location value="187"/>
+      <location value="52"/>
+      FineSR
+    </text>
+  </picture>
+  <picture>
+    <location value="51"/>
+    <location value="97"/>
+    <location value="115"/>
+    <location value="146"/>
+    <caption>
+      <location value="58"/>
+      <location value="148"/>
+      <location value="104"/>
+      <location value="152"/>
+      Bicubic/CoarseSR
+    </caption>
+  </picture>
+  <picture>
+    <location value="131"/>
+    <location value="97"/>
+    <location value="194"/>
+    <location value="146"/>
+  </picture>
+  <text>
+    <location value="138"/>
+    <location value="148"/>
+    <location value="185"/>
+    <location value="152"/>
+    SRResNet/FineSR
+  </text>
+  <table>
+    <location value="41"/>
+    <location value="162"/>
+    <location value="241"/>
+    <location value="178"/>
+    <caption>
+      <location value="59"/>
+      <location value="155"/>
+      <location value="222"/>
+      <location value="161"/>
+      Figure 11: Qualitative comparison of face alignment.
+    </caption>
+    <fcel/>
+    Bicubic
+    <fcel/>
+    CoarseSR
+    <fcel/>
+    SRResNet
+    <fcel/>
+    FineSR
+    <fcel/>
+    FSRGAN
+    <fcel/>
+    Target
+    <nl/>
+    <fcel/>
+    5.87
+    <fcel/>
+    5.42
+    <fcel/>
+    4.87
+    <fcel/>
+    4.18
+    <fcel/>
+    3.97
+    <fcel/>
+    3.32
+    <nl/>
+  </table>
+  <text>
+    <location value="43"/>
+    <location value="183"/>
+    <location value="239"/>
+    <location value="189"/>
+    Table 3: Comparisons of alignment (NRMSE) on Helen dataset.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="230"/>
+    <location value="240"/>
+    <location value="406"/>
+    On the other hand, we also compare the landmarks directly estimated by FSRNet as a by-product, with other methods [19,38,43,44] using their released codes, as shown in the bottom of Fig. 8. It should be noted that our method starts with the LR images while others are tested directly on the ground-truth 8× HR images. Despite the disadvantage in the input image resolution, our method outperforms most recent methods and is competitive with the state of the art. Face Parsing We also introduce face parsing as another evaluation metric for face super-resolution. Although our prior estimation network can predict the parsing maps from the LR inputs, for fair comparison, we adopt a recent model GFC [23] to generate the facial parsing maps for the recovered images of all methods, including the bicubic inputs, our coarse SR net, SRResNet, our fine SR net, and targets, respectively. PSNR, SSIM, and Mean Squared Error (MSE) metrics are reported in Tab. 4. As we can see, the coarse SR net also has positive effects on face parsing, and our FSRNet outperforms SRResNet in all of the three evaluations. Fig. 12 presents the estimated parsing maps by [23], the parsing maps from our final HR images recover complete and accurate components, while SRResNet may generate wrong shapes or even lose components (e.g., mouth).
+  </text>
+  <text>
+    <thread thread_id="8"/>
+    <location value="42"/>
+    <location value="409"/>
+    <location value="240"/>
+    <location value="461"/>
+    Here, we adopt two side tasks, face alignment and parsing, as the new evaluation metrics for face super resolution. They can subjectively evaluate the quality of geometry in the recovered images, which is comprementary to the classic PSNR/SSIM metrics that focus more on photometric quality. Further, Tab. 3 and 4 show that FSRGAN outperforms FSRNet on both metrics, which is consistent
+  </text>
+  <text>
+    <thread thread_id="8"/>
+    <location value="260"/>
+    <location value="160"/>
+    <location value="294"/>
+    <location value="163"/>
+    PSNR/SSIM/MSE
+  </text>
+  <picture>
+    <location value="260"/>
+    <location value="46"/>
+    <location value="455"/>
+    <location value="103"/>
+    <caption>
+      <location value="259"/>
+      <location value="104"/>
+      <location value="452"/>
+      <location value="107"/>
+      14.9/0.55/1.24 17.6/0.65/0.785 15.5/0.58/1.38 15.9/0.58/1.18 17.0/0.60/0.95 PSNR/SSIM/MSE
+    </caption>
+    <text>
+      <location value="300"/>
+      <location value="48"/>
+      <location value="314"/>
+      <location value="51"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="271"/>
+      <location value="48"/>
+      <location value="283"/>
+      <location value="51"/>
+      Target
+    </text>
+    <text>
+      <location value="330"/>
+      <location value="48"/>
+      <location value="349"/>
+      <location value="50"/>
+      CoarseSR
+    </text>
+    <text>
+      <location value="362"/>
+      <location value="48"/>
+      <location value="381"/>
+      <location value="50"/>
+      SRResNet
+    </text>
+    <text>
+      <location value="397"/>
+      <location value="48"/>
+      <location value="410"/>
+      <location value="50"/>
+      FineSR
+    </text>
+    <text>
+      <location value="428"/>
+      <location value="48"/>
+      <location value="446"/>
+      <location value="50"/>
+      FSRGAN
+    </text>
+  </picture>
+  <picture>
+    <location value="260"/>
+    <location value="108"/>
+    <location value="455"/>
+    <location value="158"/>
+  </picture>
+  <text>
+    <location value="296"/>
+    <location value="160"/>
+    <location value="322"/>
+    <location value="163"/>
+    15.7/0.62/0.75
+  </text>
+  <text>
+    <location value="328"/>
+    <location value="160"/>
+    <location value="419"/>
+    <location value="162"/>
+    15.9/0.64/0.72 16.0/0.65/0.73 16.2/0.66/0.71
+  </text>
+  <text>
+    <location value="423"/>
+    <location value="160"/>
+    <location value="452"/>
+    <location value="162"/>
+    16.7/0.67/0.696
+  </text>
+  <table>
+    <location value="262"/>
+    <location value="175"/>
+    <location value="451"/>
+    <location value="199"/>
+    <caption>
+      <location value="280"/>
+      <location value="167"/>
+      <location value="435"/>
+      <location value="173"/>
+      Figure 12: Qualitative comparison of face parsing.
+    </caption>
+    <ched/>
+    Methods
+    <ched/>
+    Bicubic
+    <ched/>
+    CoarseSR
+    <ched/>
+    SRResNet
+    <ched/>
+    FineSR
+    <ched/>
+    FSRGAN
+    <nl/>
+    <fcel/>
+    PSNR
+    <fcel/>
+    14.47
+    <fcel/>
+    14.91
+    <fcel/>
+    15.32
+    <fcel/>
+    15.89
+    <fcel/>
+    16.11
+    <nl/>
+    <fcel/>
+    SSIM
+    <fcel/>
+    0.570
+    <fcel/>
+    0.585
+    <fcel/>
+    0.603
+    <fcel/>
+    0.622
+    <fcel/>
+    0.629
+    <nl/>
+    <fcel/>
+    MSE
+    <fcel/>
+    1.170
+    <fcel/>
+    1.100
+    <fcel/>
+    1.047
+    <fcel/>
+    0.976
+    <fcel/>
+    0.934
+    <nl/>
+  </table>
+  <text>
+    <location value="273"/>
+    <location value="204"/>
+    <location value="442"/>
+    <location value="210"/>
+    Table 4: Comparisons of face parsing on Helen dataset.
+  </text>
+  <text>
+    <location value="258"/>
+    <location value="218"/>
+    <location value="456"/>
+    <location value="262"/>
+    with the superior visual quality in Fig. 9. This consistency actually addresses one issue in GAN-based superresolution methods, which has superior visual quality, but lower PSNR/SSIM. This also shows that GAN-based methods can better recover the facial geometry, in addition to perceived visual quality.
+  </text>
+  <text>
+    <location value="258"/>
+    <location value="264"/>
+    <location value="456"/>
+    <location value="324"/>
+    Time Complexity Unlike CBN that needs multiple steps and trains multiple models for face hallucination, our FSRNet is faster and more convenient to use, which only needs one forward process for inference and costs 0.012s on Titan X GPU, for a 128 × 128 image. For comparison, CBN has four cascades and totally consumes 3.84s [45], while the traditional face SR requires more time, e.g., [24] needs 8 minutes and [14] needs 15 - 20 minutes.
+  </text>
+  <heading level="2">
+    <location value="258"/>
+    <location value="332"/>
+    <location value="320"/>
+    <location value="339"/>
+    6. Conclusions
+  </heading>
+  <text>
+    <location value="258"/>
+    <location value="346"/>
+    <location value="456"/>
+    <location value="460"/>
+    In this paper, a novel deep end-to-end trainable Face Super-Resolution Network (FSRNet) is proposed for face super-resolution. The key component of FSRNet is the prior estimation network, which not only helps to improve the photometric recovery in terms of PSNR/SSIM, but also provides a solution for accurate geometry estimation directly from very LR images, as shown in the results of facial landmarks/parsing maps. Extensive experimental results show that our FSRNet achieves superior performance than the state of the arts on unaligned face images, both quantitatively and qualitatively. Following the main idea of this work, future research can be expanded in various aspects, including designing a better prior estimation network, e.g., learning the fine SR network iteratively, and investigating other useful facial priors, e.g., texture.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    8
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="42"/>
+    <location value="48"/>
+    <location value="88"/>
+    <location value="55"/>
+    References
+  </heading>
+  <list class="ordered">
+    <ldiv>
+      <marker>[1]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="61"/>
+    <location value="236"/>
+    <location value="66"/>
+    S. Baker and T. Kanade. Hallucinating faces. In FG, 2000.
+    <ldiv>
+      <marker>[2]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="69"/>
+    <location value="240"/>
+    <location value="88"/>
+    Q. Cao, L. Lin, Y. Shi, X. Liang, and G. Li. Attention-aware face hallucination via deep reinforcement learning. In CVPR, 2017.
+    <ldiv>
+      <marker>[3]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="90"/>
+    <location value="240"/>
+    <location value="110"/>
+    Y. Chen, C. Shen, X.-S. Wei, L. Liu, and Y. Jian. Adversarial PoseNet: A Structure-aware Convolutional Network for Human Pose Estimation. In ICCV, 2017.
+    <ldiv>
+      <marker>[4]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="112"/>
+    <location value="240"/>
+    <location value="131"/>
+    Y. Chen, C. Shen, X.-S. Wei, L. Liu, and J. Yang. Adversarial learning of structure-aware fully convolutional networks for landmark localization. arXiv:1711.00253, 2017.
+    <ldiv>
+      <marker>[5]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="134"/>
+    <location value="240"/>
+    <location value="153"/>
+    R. Collobert, K. Kavukcuoglu, and C. Farabet. Torch7: A matlab-like environment for machine learning. In NIPS Workshop, 2011.
+    <ldiv>
+      <marker>[6]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="156"/>
+    <location value="240"/>
+    <location value="175"/>
+    C. Dong, C. Loy, K. He, and X. Tang. Image super-resolution using deep convolutional networks. IEEE Trans. on PAMI, 38(2):295-307, 2016.
+    <ldiv>
+      <marker>[7]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="178"/>
+    <location value="240"/>
+    <location value="197"/>
+    I. Goodfellow, J. Pouget-Abadie, M. Mirza, B. Xu, D.WardeFarley, S. Ozair, A. Courville, and Y. Bengio. Generative adversarial nets. In NIPS, 2014.
+    <ldiv>
+      <marker>[8]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="200"/>
+    <location value="240"/>
+    <location value="219"/>
+    A. Graves, A. rahman Mohamed, and G. Hinton. Speech recognition with deep recurrent neural networks. In ICASSP, 2013.
+    <ldiv>
+      <marker>[9]</marker>
+    </ldiv>
+    <location value="46"/>
+    <location value="222"/>
+    <location value="240"/>
+    <location value="234"/>
+    Z. Hao, Y. Liu, H. Qin, J. Yan, X. Li, and X. Hu. Scale-aware face detection. In CVPR, 2017.
+    <ldiv>
+      <marker>[10]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="236"/>
+    <location value="240"/>
+    <location value="249"/>
+    K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning for image recognition. In CVPR, 2016.
+    <ldiv>
+      <marker>[11]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="251"/>
+    <location value="240"/>
+    <location value="270"/>
+    H. Huang, R. He, Z. Sun, and T. Tan. Wavelet-srnet: A wavelet-based cnn for multi-scale face super resolution. In ICCV, 2017.
+    <ldiv>
+      <marker>[12]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="273"/>
+    <location value="240"/>
+    <location value="292"/>
+    S. Ioffe and C. Szegedy. Batch normalization: Accelerating deep network training by reducing internal covariate shift. In ICML, 2015.
+    <ldiv>
+      <marker>[13]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="295"/>
+    <location value="240"/>
+    <location value="314"/>
+    P. Isola, J.-Y. Zhu, T. Zhou, and A. A. Efros. Image-to-image translation with conditional adversarial networks. In CVPR, 2017.
+    <ldiv>
+      <marker>[14]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="317"/>
+    <location value="240"/>
+    <location value="329"/>
+    Y. Jin and C. Bouganis. Robust multi-image based blind face hallucination. In CVPR, 2015.
+    <ldiv>
+      <marker>[15]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="332"/>
+    <location value="240"/>
+    <location value="344"/>
+    J. Johnson, A. Alahi, and L. Fei-Fei. Perceptual losses for real-time style transfer and super-resolution. In ECCV, 2016.
+    <ldiv>
+      <marker>[16]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="346"/>
+    <location value="240"/>
+    <location value="359"/>
+    A. Jourabloo, M. Ye, X. Liu, and L. Ren. Pose-invariant face alignment with a single cnn. In ICCV, 2017.
+    <ldiv>
+      <marker>[17]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="361"/>
+    <location value="240"/>
+    <location value="380"/>
+    J. Kim, J. K. Lee, and K. M. Lee. Accurate image superresolution using very deep convolutional networks. In CVPR, 2016.
+    <ldiv>
+      <marker>[18]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="383"/>
+    <location value="240"/>
+    <location value="402"/>
+    S. Kolouri and G. K. Rohde. Transport-based single frame super resolution of very low resolution face images. In CVPR, 2015.
+    <ldiv>
+      <marker>[19]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="405"/>
+    <location value="240"/>
+    <location value="424"/>
+    M. Kowalski, J. Naruniec, and T. Trzcinski. Deep alignment network: A convolutional neural network for robust face alignment. In CVPRW, 2017.
+    <ldiv>
+      <marker>[20]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="427"/>
+    <location value="240"/>
+    <location value="446"/>
+    A. Krizhevsky, I. Sutskever, and G. E. Hinton. Imagenet classification with deep convolutional neural networks. In NIPS, 2012.
+    <ldiv>
+      <marker>[21]</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="449"/>
+    <location value="240"/>
+    <location value="461"/>
+    V. Le, J. Brandt, Z. Lin, L. Boudev, and T. S. Huang. Interactive facial feature localization. In ECCV, 2012.
+    <ldiv>
+      <marker>[22]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="49"/>
+    <location value="456"/>
+    <location value="75"/>
+    C. Ledig, L. Theis, F. Huszar, J. Caballero, A. Aitken, A. Tejani, J. Totz, Z. Wang, and W. Shi. Photo-realistic single image super-resolution using a generative adversarial network. In CVPR, 2017.
+    <ldiv>
+      <marker>[23]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="78"/>
+    <location value="456"/>
+    <location value="90"/>
+    Y. Li, S. Liu, J. Yang, and M.-H. Yang. Generative face completion. In CVPR, 2017.
+    <ldiv>
+      <marker>[24]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="92"/>
+    <location value="456"/>
+    <location value="104"/>
+    C. Liu, H. Shum, and W. Freeman. Face hallucination: Theory and practice. IJCV, 2007.
+    <ldiv>
+      <marker>[25]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="106"/>
+    <location value="456"/>
+    <location value="118"/>
+    Z. Liu, P. Luo, X. Wang, and X. Tang. Deep learning face attributes in the wild. In ICCV, 2015.
+    <ldiv>
+      <marker>[26]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="120"/>
+    <location value="456"/>
+    <location value="132"/>
+    V. Nair and G. Hinton. Rectified linear units improve restricted boltzmann machines. In ICML, 2010.
+    <ldiv>
+      <marker>[27]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="134"/>
+    <location value="456"/>
+    <location value="153"/>
+    A. Newell, K. Yang, and J. Deng. Stacked hourglass networks for human pose estimation. In ECCV, pages 483-499, 2016.
+    <ldiv>
+      <marker>[28]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="155"/>
+    <location value="456"/>
+    <location value="175"/>
+    N. Pinto, Z. Stone, T. Zickler, and D. Cox. Scaling up biologically-inspired computer vision: A case study in unconstrained face recognition on facebook. In CVPRW, 2011.
+    <ldiv>
+      <marker>[29]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="177"/>
+    <location value="456"/>
+    <location value="189"/>
+    J. Salvador and E. Perez-Pellitero. Naive bayes superresolution forest. In ICCV, 2015.
+    <ldiv>
+      <marker>[30]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="191"/>
+    <location value="456"/>
+    <location value="203"/>
+    K. Simonyan and A. Zisserman. Very deep convolutional networks for large-scale image recognition. In ICLR, 2015.
+    <ldiv>
+      <marker>[31]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="205"/>
+    <location value="456"/>
+    <location value="224"/>
+    Y. Song, J. Zhang, S. He, L. Bao, and Q. Yang. Learning to hallucinate face images via component generation and enhancement. In IJCAI, 2017.
+    <ldiv>
+      <marker>[32]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="226"/>
+    <location value="456"/>
+    <location value="238"/>
+    Y. Tai, J. Yang, and X. Liu. Image super-resolution via deep recursive residual network. In CVPR, 2017.
+    <ldiv>
+      <marker>[33]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="241"/>
+    <location value="456"/>
+    <location value="253"/>
+    Y. Tai, J. Yang, X. Liu, and C. Xu. Memnet: A persistent memory network for image restoration. In ICCV, 2017.
+    <ldiv>
+      <marker>[34]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="255"/>
+    <location value="456"/>
+    <location value="274"/>
+    Y. Taigman, M. Yang, M. Ranzato, and L. Wolf. Deepface: Closing the gap to human-level performance in face verification. In CVPR, 2014.
+    <ldiv>
+      <marker>[35]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="276"/>
+    <location value="456"/>
+    <location value="288"/>
+    O. Tuzel, Y. Taguchi, and J. R. Hershey. Global-local face upsampling network. arXiv:1603.07235, 2016.
+    <ldiv>
+      <marker>[36]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="290"/>
+    <location value="456"/>
+    <location value="302"/>
+    G. Tzimiropoulos. Project-out cascaded regression with an application to face alignment. In CVPR, 2015.
+    <ldiv>
+      <marker>[37]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="304"/>
+    <location value="456"/>
+    <location value="316"/>
+    X. Wang and X. Tang. Hallucinating face by eigentransformation. IEEE TSMC, Part C, 35(3):425-434, 2005.
+    <ldiv>
+      <marker>[38]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="318"/>
+    <location value="456"/>
+    <location value="331"/>
+    X. Xiong and F. De la Torre. Supervised descent method and its applications to face alignment. pages 532-539, 2013.
+    <ldiv>
+      <marker>[39]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="333"/>
+    <location value="456"/>
+    <location value="345"/>
+    C.-Y. Yang, S. Liu, and M.-H. Yang. Structured face hallucination. In CVPR, 2013.
+    <ldiv>
+      <marker>[40]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="347"/>
+    <location value="456"/>
+    <location value="373"/>
+    J. Yang, L. Luo, J. Qian, Y. Tai, F. Zhang, and Y. Xu. Nuclear norm based matrix regression with applications to face recognition with occlusion and illumination changes. IEEE Trans. on PAMI, 39(1):156-171, 2017.
+    <ldiv>
+      <marker>[41]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="375"/>
+    <location value="456"/>
+    <location value="387"/>
+    X. Yu and F. Porikli. Ultra-resolving face images by discriminative generative networks. In ECCV, 2016.
+    <ldiv>
+      <marker>[42]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="389"/>
+    <location value="456"/>
+    <location value="408"/>
+    X. Yu and F. Porikli. Hallucinating very low-resolution unaligned and noisy face images by transformative discriminative autoencoders. In CVPR, 2017.
+    <ldiv>
+      <marker>[43]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="411"/>
+    <location value="456"/>
+    <location value="430"/>
+    J. Zhang, S. Shan, M. Kan, and X. Chen. Coarse-to-fine autoencoder networks (cfan) for real-time face alignment. pages 1-16. Springer, 2014.
+    <ldiv>
+      <marker>[44]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="432"/>
+    <location value="456"/>
+    <location value="444"/>
+    S. Zhu, C. Li, C. Change Loy, and X. Tang. Face alignment by coarse-to-fine shape searching. pages 4998-5006, 2015.
+    <ldiv>
+      <marker>[45]</marker>
+    </ldiv>
+    <location value="258"/>
+    <location value="446"/>
+    <location value="456"/>
+    <location value="458"/>
+    S. Zhu, S. Liu, C. Loy, and X. Tang. Deep cascaded binetwork for face hallucination. In ECCV, 2016.
+  </list>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="247"/>
+    <location value="475"/>
+    <location value="251"/>
+    <location value="480"/>
+    9
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="42"/>
+    <location value="48"/>
+    <location value="93"/>
+    <location value="55"/>
+    7. Appendix
+  </heading>
+  <text>
+    <location value="42"/>
+    <location value="61"/>
+    <location value="240"/>
+    <location value="75"/>
+    This supplementary material provides additional details of the following:
+  </text>
+  <list class="ordered">
+    <ldiv>
+      <marker>(1)</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="77"/>
+    <location value="240"/>
+    <location value="83"/>
+    The network structure of the discriminator in FSRGAN.
+    <ldiv>
+      <marker>(2)</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="85"/>
+    <location value="240"/>
+    <location value="98"/>
+    More qualitative comparisons with CBN [45] and several other state-of-the-art face SR methods [14, 29, 39].
+    <ldiv>
+      <marker>(3)</marker>
+    </ldiv>
+    <location value="42"/>
+    <location value="100"/>
+    <location value="240"/>
+    <location value="114"/>
+    More visual examples to show robustness of our FSRNet and FSRGAN on different facial variations.
+  </list>
+  <heading level="2">
+    <location value="42"/>
+    <location value="121"/>
+    <location value="213"/>
+    <location value="128"/>
+    7.1. Structure of Discriminator in FSRGAN
+  </heading>
+  <text>
+    <location value="42"/>
+    <location value="134"/>
+    <location value="240"/>
+    <location value="178"/>
+    <![CDATA[We follow the previous work [13] to use the "PatchGAN" structure in our discriminator, which down-samples the 128 × 128 input images to 8 × 8 feature maps, as shown in Fig. 13. Each pixel in the feature map corresponds to a 16 × 16 patch in the original image, and the discriminator predicts the identity (fake or real) of each patch in the input.]]>
+  </text>
+  <heading level="2">
+    <location value="42"/>
+    <location value="185"/>
+    <location value="219"/>
+    <location value="192"/>
+    7.2. More Comparisons with State of the Arts
+  </heading>
+  <text>
+    <location value="42"/>
+    <location value="198"/>
+    <location value="240"/>
+    <location value="343"/>
+    Next, we present more qualitative comparisons with state-of-the-art face SR methods [14, 29, 39, 45]. We follow the same experimental setting as CBN [45], which uses the entire dataset celebA for training and test on dataset PubFig83 [28]. Here, we train our FSRNet/FSRGAN on the scale factor of 4×, with the first 201, 599 images or training and the last 1, 000 images for validation. During testing, same as [14, 45], we blur HR faces with σ = 0.4 to evaluate the robustness of our model on low-resolution and unknown gaussian blur simultaneously. Results are shown in Fig. 15. Compared with CBN, our models have 3 advantages: (1) Our FSRNet looks more similar to the target image than CBN, and FSRGAN recovers competitive results to the target images. (2) There exists border effects in the recovered images of CBN, which is not a problem to our models. (3) CBN needs several steps and models to recover the HR image, which is slow and inconvenient. Our method only needs one forward process during inference, which is fast and convenient.
+  </text>
+  <text>
+    <location value="42"/>
+    <location value="345"/>
+    <location value="240"/>
+    <location value="420"/>
+    In Fig. 14, we further present our results on recovering the exact three failure cases shown in CBN [45]. Our models recover sharper and more accurate results than CBN in all three cases. In the first example, CBN exists ghosting effect, while ours are more robust to facial misalignment and pose variations. In the second example, CBN recovers incorrect gaze direction, while ours show the correct direction. In the last example, over-synthesis of eyes is shown in CBN; ours also show this trend but are still better than CBN.
+  </text>
+  <heading level="2">
+    <location value="42"/>
+    <location value="427"/>
+    <location value="181"/>
+    <location value="434"/>
+    7.3. Robustness to Facial Variations
+  </heading>
+  <text>
+    <thread thread_id="9"/>
+    <location value="42"/>
+    <location value="440"/>
+    <location value="240"/>
+    <location value="461"/>
+    In our paper, we have shown the ability of our models on handling occluded faces. Next, based on the model trained by 201, 599 images from celebA, we present more
+  </text>
+  <text>
+    <thread thread_id="9"/>
+    <location value="258"/>
+    <location value="248"/>
+    <location value="456"/>
+    <location value="331"/>
+    visual examples from the other 1, 000 validation images on two scale factors, 4× and 8×, to show the robustness of our models on more facial variations. Specifically, Fig. 16 shows the robustness of our models to misalignment; Fig. 17 shows the robustness to pose; Fig. 18 shows the robustness to expression; and Fig. 19 shows the robustness to occlusions. The extensive examples demonstrate the robustness of our models to different facial variations. Last but not least, our models can recover extremely good results, which are indeed similar to the ground truth HR images, when handling scale factor to be 4×.
+  </text>
+  <picture>
+    <location value="264"/>
+    <location value="46"/>
+    <location value="450"/>
+    <location value="87"/>
+    <caption>
+      <location value="258"/>
+      <location value="95"/>
+      <location value="456"/>
+      <location value="115"/>
+      Figure 13: Structure of the discriminator network. The input is the concatenation of the low-resolution image with the recovered high-resolution image (fake) or the ground-truth one (real).
+    </caption>
+    <text>
+      <location value="283"/>
+      <location value="82"/>
+      <location value="305"/>
+      <location value="84"/>
+      Conv (k4n64s2)
+    </text>
+    <text>
+      <location value="283"/>
+      <location value="85"/>
+      <location value="308"/>
+      <location value="87"/>
+      -LeakyReLU (0.2)
+    </text>
+    <text>
+      <location value="309"/>
+      <location value="79"/>
+      <location value="332"/>
+      <location value="81"/>
+      Conv (k4n128s2)
+    </text>
+    <text>
+      <location value="309"/>
+      <location value="82"/>
+      <location value="315"/>
+      <location value="84"/>
+      -BN
+    </text>
+    <text>
+      <location value="309"/>
+      <location value="85"/>
+      <location value="334"/>
+      <location value="87"/>
+      -LeakyReLU (0.2)
+    </text>
+    <text>
+      <location value="336"/>
+      <location value="78"/>
+      <location value="359"/>
+      <location value="81"/>
+      Conv (k4n256s2)
+    </text>
+    <text>
+      <location value="336"/>
+      <location value="82"/>
+      <location value="342"/>
+      <location value="84"/>
+      -BN
+    </text>
+    <text>
+      <location value="336"/>
+      <location value="85"/>
+      <location value="361"/>
+      <location value="87"/>
+      -LeakyReLU (0.2)
+    </text>
+    <text>
+      <location value="362"/>
+      <location value="78"/>
+      <location value="386"/>
+      <location value="80"/>
+      Conv (k4n512s2)
+    </text>
+    <text>
+      <location value="362"/>
+      <location value="81"/>
+      <location value="368"/>
+      <location value="84"/>
+      -BN
+    </text>
+    <text>
+      <location value="362"/>
+      <location value="85"/>
+      <location value="386"/>
+      <location value="87"/>
+      -LeakyReLU(0.2)
+    </text>
+    <text>
+      <location value="388"/>
+      <location value="78"/>
+      <location value="411"/>
+      <location value="80"/>
+      Conv (k4n512s1)
+    </text>
+    <text>
+      <location value="388"/>
+      <location value="81"/>
+      <location value="394"/>
+      <location value="84"/>
+      -BN
+    </text>
+    <text>
+      <location value="388"/>
+      <location value="85"/>
+      <location value="413"/>
+      <location value="87"/>
+      -LeakyReLU (0.2)
+    </text>
+    <text>
+      <location value="414"/>
+      <location value="78"/>
+      <location value="434"/>
+      <location value="80"/>
+      Conv (k4n1s1)
+    </text>
+    <text>
+      <location value="414"/>
+      <location value="81"/>
+      <location value="420"/>
+      <location value="84"/>
+      -BN
+    </text>
+    <text>
+      <location value="414"/>
+      <location value="85"/>
+      <location value="427"/>
+      <location value="87"/>
+      -Sigmoid
+    </text>
+    <text>
+      <location value="430"/>
+      <location value="63"/>
+      <location value="449"/>
+      <location value="66"/>
+      1, if real
+    </text>
+    <text>
+      <location value="430"/>
+      <location value="68"/>
+      <location value="450"/>
+      <location value="71"/>
+      0, if fake
+    </text>
+  </picture>
+  <picture>
+    <location value="259"/>
+    <location value="124"/>
+    <location value="454"/>
+    <location value="219"/>
+    <caption>
+      <location value="258"/>
+      <location value="227"/>
+      <location value="456"/>
+      <location value="239"/>
+      Figure 14: Qualitative results on the exact three representative failure cases of CBN [45]. Please zoom in to see the differences.
+    </caption>
+    <text>
+      <location value="307"/>
+      <location value="125"/>
+      <location value="327"/>
+      <location value="129"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="271"/>
+      <location value="125"/>
+      <location value="288"/>
+      <location value="129"/>
+      Target
+    </text>
+    <text>
+      <location value="350"/>
+      <location value="125"/>
+      <location value="363"/>
+      <location value="129"/>
+      CBN
+    </text>
+    <text>
+      <location value="384"/>
+      <location value="125"/>
+      <location value="405"/>
+      <location value="129"/>
+      FSRNet
+    </text>
+    <text>
+      <location value="421"/>
+      <location value="125"/>
+      <location value="446"/>
+      <location value="129"/>
+      FSRGAN
+    </text>
+    <text>
+      <location value="289"/>
+      <location value="158"/>
+      <location value="342"/>
+      <location value="190"/>
+      国
+    </text>
+    <text>
+      <location value="288"/>
+      <location value="185"/>
+      <location value="458"/>
+      <location value="223"/>
+      UOCCI
+    </text>
+  </picture>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="245"/>
+    <location value="475"/>
+    <location value="253"/>
+    <location value="480"/>
+    10
+  </page_footer>
+  <page_break/>
+  <picture>
+    <location value="45"/>
+    <location value="74"/>
+    <location value="462"/>
+    <location value="244"/>
+    <caption>
+      <location value="80"/>
+      <location value="252"/>
+      <location value="418"/>
+      <location value="257"/>
+      Figure 15: Qualitative results on dataset PubFig83. The test samples presented are imported directly from [45].
+    </caption>
+    <text>
+      <location value="111"/>
+      <location value="75"/>
+      <location value="138"/>
+      <location value="80"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="62"/>
+      <location value="75"/>
+      <location value="84"/>
+      <location value="80"/>
+      Target
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="75"/>
+      <location value="342"/>
+      <location value="80"/>
+      CBN
+    </text>
+    <text>
+      <location value="369"/>
+      <location value="75"/>
+      <location value="397"/>
+      <location value="80"/>
+      FSRNet
+    </text>
+    <text>
+      <location value="417"/>
+      <location value="75"/>
+      <location value="451"/>
+      <location value="80"/>
+      FSRGAN
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="75"/>
+      <location value="293"/>
+      <location value="80"/>
+      Jin et al.
+    </text>
+    <text>
+      <location value="203"/>
+      <location value="75"/>
+      <location value="250"/>
+      <location value="80"/>
+      StructuredFH
+    </text>
+    <text>
+      <location value="167"/>
+      <location value="75"/>
+      <location value="184"/>
+      <location value="80"/>
+      NBF
+    </text>
+    <text>
+      <location value="40"/>
+      <location value="156"/>
+      <location value="469"/>
+      <location value="209"/>
+      aabbbba
+    </text>
+    <text>
+      <location value="40"/>
+      <location value="197"/>
+      <location value="467"/>
+      <location value="248"/>
+      191191919191919
+    </text>
+  </picture>
+  <picture>
+    <location value="42"/>
+    <location value="315"/>
+    <location value="464"/>
+    <location value="429"/>
+    <caption>
+      <location value="107"/>
+      <location value="435"/>
+      <location value="391"/>
+      <location value="441"/>
+      Figure 16: Robustness of FSRNet/FSRGAN to misalignment. Please zoom in for better view.
+    </caption>
+    <text>
+      <location value="43"/>
+      <location value="333"/>
+      <location value="51"/>
+      <location value="338"/>
+      4×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="360"/>
+      <location value="51"/>
+      <location value="365"/>
+      8×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="387"/>
+      <location value="51"/>
+      <location value="391"/>
+      4×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="414"/>
+      <location value="51"/>
+      <location value="419"/>
+      8×
+    </text>
+    <text>
+      <location value="93"/>
+      <location value="316"/>
+      <location value="115"/>
+      <location value="321"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="62"/>
+      <location value="316"/>
+      <location value="80"/>
+      <location value="321"/>
+      Target
+    </text>
+    <text>
+      <location value="127"/>
+      <location value="316"/>
+      <location value="186"/>
+      <location value="321"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="229"/>
+      <location value="316"/>
+      <location value="251"/>
+      <location value="321"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="198"/>
+      <location value="316"/>
+      <location value="216"/>
+      <location value="321"/>
+      Target
+    </text>
+    <text>
+      <location value="263"/>
+      <location value="316"/>
+      <location value="322"/>
+      <location value="321"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="366"/>
+      <location value="316"/>
+      <location value="388"/>
+      <location value="321"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="335"/>
+      <location value="316"/>
+      <location value="353"/>
+      <location value="321"/>
+      Target
+    </text>
+    <text>
+      <location value="400"/>
+      <location value="316"/>
+      <location value="459"/>
+      <location value="321"/>
+      FSRNet FSRGAN
+    </text>
+  </picture>
+  <text>
+    <thread thread_id="10"/>
+    <location value="451"/>
+    <location value="441"/>
+    <location value="491"/>
+    <location value="448"/>
+    alignment
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="245"/>
+    <location value="475"/>
+    <location value="253"/>
+    <location value="480"/>
+    11
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="10"/>
+    <location value="460"/>
+    <location value="181"/>
+    <location value="478"/>
+    <location value="187"/>
+    pose
+  </text>
+  <picture>
+    <location value="41"/>
+    <location value="54"/>
+    <location value="463"/>
+    <location value="168"/>
+    <caption>
+      <location value="120"/>
+      <location value="174"/>
+      <location value="378"/>
+      <location value="179"/>
+      Figure 17: Robustness of FSRNet/FSRGAN to pose. Please zoom in for better view.
+    </caption>
+    <text>
+      <location value="93"/>
+      <location value="56"/>
+      <location value="113"/>
+      <location value="60"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="62"/>
+      <location value="56"/>
+      <location value="78"/>
+      <location value="60"/>
+      Target
+    </text>
+    <text>
+      <location value="128"/>
+      <location value="56"/>
+      <location value="183"/>
+      <location value="60"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="229"/>
+      <location value="56"/>
+      <location value="249"/>
+      <location value="60"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="198"/>
+      <location value="56"/>
+      <location value="214"/>
+      <location value="60"/>
+      Target
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="56"/>
+      <location value="319"/>
+      <location value="60"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="365"/>
+      <location value="56"/>
+      <location value="385"/>
+      <location value="60"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="335"/>
+      <location value="56"/>
+      <location value="351"/>
+      <location value="60"/>
+      Target
+    </text>
+    <text>
+      <location value="400"/>
+      <location value="56"/>
+      <location value="456"/>
+      <location value="60"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="72"/>
+      <location value="50"/>
+      <location value="77"/>
+      4×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="100"/>
+      <location value="50"/>
+      <location value="104"/>
+      8×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="126"/>
+      <location value="50"/>
+      <location value="131"/>
+      4×
+    </text>
+    <text>
+      <location value="42"/>
+      <location value="153"/>
+      <location value="50"/>
+      <location value="158"/>
+      8×
+    </text>
+    <text>
+      <location value="423"/>
+      <location value="62"/>
+      <location value="463"/>
+      <location value="90"/>
+      L
+    </text>
+    <text>
+      <location value="360"/>
+      <location value="87"/>
+      <location value="396"/>
+      <location value="117"/>
+      2
+    </text>
+    <text>
+      <location value="114"/>
+      <location value="115"/>
+      <location value="188"/>
+      <location value="145"/>
+      55
+    </text>
+    <text>
+      <location value="82"/>
+      <location value="142"/>
+      <location value="122"/>
+      <location value="168"/>
+      61
+    </text>
+  </picture>
+  <picture>
+    <location value="42"/>
+    <location value="195"/>
+    <location value="464"/>
+    <location value="309"/>
+    <caption>
+      <location value="111"/>
+      <location value="314"/>
+      <location value="387"/>
+      <location value="320"/>
+      Figure 18: Robustness of FSRNet/FSRGAN to expression. Please zoom in for better view.
+    </caption>
+    <text>
+      <location value="94"/>
+      <location value="196"/>
+      <location value="114"/>
+      <location value="200"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="63"/>
+      <location value="196"/>
+      <location value="79"/>
+      <location value="200"/>
+      Target
+    </text>
+    <text>
+      <location value="129"/>
+      <location value="196"/>
+      <location value="184"/>
+      <location value="200"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="230"/>
+      <location value="196"/>
+      <location value="249"/>
+      <location value="200"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="199"/>
+      <location value="196"/>
+      <location value="215"/>
+      <location value="200"/>
+      Target
+    </text>
+    <text>
+      <location value="265"/>
+      <location value="196"/>
+      <location value="320"/>
+      <location value="200"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="366"/>
+      <location value="196"/>
+      <location value="386"/>
+      <location value="200"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="336"/>
+      <location value="196"/>
+      <location value="352"/>
+      <location value="200"/>
+      Target
+    </text>
+    <text>
+      <location value="401"/>
+      <location value="196"/>
+      <location value="457"/>
+      <location value="200"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="212"/>
+      <location value="51"/>
+      <location value="217"/>
+      4×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="240"/>
+      <location value="51"/>
+      <location value="244"/>
+      8×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="266"/>
+      <location value="51"/>
+      <location value="271"/>
+      4×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="293"/>
+      <location value="51"/>
+      <location value="298"/>
+      8×
+    </text>
+    <text>
+      <location value="84"/>
+      <location value="253"/>
+      <location value="123"/>
+      <location value="283"/>
+      a
+    </text>
+    <text>
+      <location value="59"/>
+      <location value="279"/>
+      <location value="88"/>
+      <location value="309"/>
+      a
+    </text>
+  </picture>
+  <text>
+    <location value="449"/>
+    <location value="321"/>
+    <location value="492"/>
+    <location value="327"/>
+    expression
+  </text>
+  <picture>
+    <location value="42"/>
+    <location value="334"/>
+    <location value="462"/>
+    <location value="447"/>
+    <caption>
+      <location value="113"/>
+      <location value="453"/>
+      <location value="385"/>
+      <location value="458"/>
+      Figure 19: Robustness of FSRNet/FSRGAN to occlusion. Please zoom in for better view.
+    </caption>
+    <text>
+      <location value="94"/>
+      <location value="335"/>
+      <location value="113"/>
+      <location value="339"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="63"/>
+      <location value="335"/>
+      <location value="79"/>
+      <location value="339"/>
+      Target
+    </text>
+    <text>
+      <location value="128"/>
+      <location value="335"/>
+      <location value="184"/>
+      <location value="339"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="229"/>
+      <location value="335"/>
+      <location value="249"/>
+      <location value="339"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="198"/>
+      <location value="335"/>
+      <location value="214"/>
+      <location value="339"/>
+      Target
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="335"/>
+      <location value="319"/>
+      <location value="339"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="365"/>
+      <location value="335"/>
+      <location value="385"/>
+      <location value="339"/>
+      Bicubic
+    </text>
+    <text>
+      <location value="335"/>
+      <location value="335"/>
+      <location value="351"/>
+      <location value="339"/>
+      Target
+    </text>
+    <text>
+      <location value="400"/>
+      <location value="335"/>
+      <location value="456"/>
+      <location value="339"/>
+      FSRNet FSRGAN
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="351"/>
+      <location value="51"/>
+      <location value="356"/>
+      4×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="379"/>
+      <location value="51"/>
+      <location value="383"/>
+      8×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="405"/>
+      <location value="51"/>
+      <location value="410"/>
+      4×
+    </text>
+    <text>
+      <location value="43"/>
+      <location value="432"/>
+      <location value="51"/>
+      <location value="437"/>
+      8×
+    </text>
+    <text>
+      <location value="221"/>
+      <location value="367"/>
+      <location value="294"/>
+      <location value="396"/>
+      DD
+    </text>
+    <text>
+      <location value="209"/>
+      <location value="394"/>
+      <location value="292"/>
+      <location value="423"/>
+      9g
+    </text>
+    <text>
+      <location value="80"/>
+      <location value="396"/>
+      <location value="125"/>
+      <location value="421"/>
+      2
+    </text>
+    <text>
+      <location value="115"/>
+      <location value="396"/>
+      <location value="163"/>
+      <location value="421"/>
+      2
+    </text>
+  </picture>
+  <text>
+    <location value="450"/>
+    <location value="459"/>
+    <location value="488"/>
+    <location value="466"/>
+    occlusion
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="245"/>
+    <location value="475"/>
+    <location value="253"/>
+    <location value="480"/>
+    12
+  </page_footer>
+</doclang>

@@ -1,0 +1,4715 @@
+<doclang version="0.11">
+  <page_header>
+    <href uri="http://arxiv.org/abs/2402.18770v1"/>
+    <layer value="furniture"/>
+    <location value="16"/>
+    <location value="116"/>
+    <location value="30"/>
+    <location value="355"/>
+    arXiv:2402.18770v1 [math.RT] 29 Feb 2024
+  </page_header>
+  <heading level="2">
+    <location value="93"/>
+    <location value="79"/>
+    <location value="419"/>
+    <location value="89"/>
+    Rational Cherednik Algebras and Torus Knot Invariants
+  </heading>
+  <heading level="2">
+    <location value="230"/>
+    <location value="103"/>
+    <location value="282"/>
+    <location value="108"/>
+    Xinchun Ma
+  </heading>
+  <heading level="2">
+    <location value="239"/>
+    <location value="143"/>
+    <location value="273"/>
+    <location value="147"/>
+    Abstract
+  </heading>
+  <text>
+    <location value="81"/>
+    <location value="153"/>
+    <location value="431"/>
+    <location value="187"/>
+    In [GORS14], the HOMFLY polynomial of the (m, n) torus knot Tm,n is extracted from the doubly graded character of the finite-dimensional representation L mn of the type An-1 rational Cherednik algebra. It is furthermore conjectured in loc. cit. that one can obtain the triply-graded Khovanov-Rozansky homology of Tm,n by considering a certain filtration on L mn . In this paper, we show that two of the proposed candidates, the algebraic filtration and the inductive filtration, are equal.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="200"/>
+    <location value="113"/>
+    <location value="209"/>
+    Contents
+  </heading>
+  <index>
+    <location value="60"/>
+    <location value="216"/>
+    <location value="452"/>
+    <location value="424"/>
+    <rhed/>
+    1 Introduction
+    <lcel/>
+    <lcel/>
+    <lcel/>
+    <ched/>
+    2
+    <nl/>
+    <ecel/>
+    <fcel/>
+    1.1
+    <fcel/>
+    The
+    <fcel/>
+    rational Cherednik algebra and link homology . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 2
+    <nl/>
+    <ecel/>
+    <fcel/>
+    1.2
+    <fcel/>
+    . . .
+    <fcel/>
+    .
+    <ecel/>
+    <nl/>
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    The inductive filtration and the Hilbert scheme of points in
+    <fcel/>
+    C2 . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 3
+    <nl/>
+    <ecel/>
+    <fcel/>
+    1.3
+    <fcel/>
+    Algebraic and geometric filtrations and the compactified Jacobian
+    <fcel/>
+    . . . .
+    <fcel/>
+    . . . . . . . . . . . 3
+    <nl/>
+    <fcel/>
+    2
+    <fcel/>
+    Representations of the rational Cherednik algebra
+    <lcel/>
+    <lcel/>
+    <fcel/>
+    4
+    <nl/>
+    <ecel/>
+    <fcel/>
+    2.1
+    <fcel/>
+    Definitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+    <lcel/>
+    <fcel/>
+    . . . . . . . 4
+    <nl/>
+    <ecel/>
+    <fcel/>
+    2.2
+    <fcel/>
+    . . . . . . . c-Harmonic polynomials . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+    <lcel/>
+    <fcel/>
+    . . . . . . . 5
+    <nl/>
+    <fcel/>
+    3
+    <fcel/>
+    The power filtration and the inductive filtration
+    <lcel/>
+    <lcel/>
+    <fcel/>
+    7
+    <nl/>
+    <ecel/>
+    <fcel/>
+    3.1
+    <fcel/>
+    The algebraic filtration and the power filtration . . . . . . . . . . . . .
+    <fcel/>
+    . .
+    <fcel/>
+    . . . . . . . . . . . 7
+    <nl/>
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    3.1.1 The power filtration . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 7
+    <nl/>
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    3.1.2 The Kazhdan filtration . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 8
+    <nl/>
+    <ecel/>
+    <fcel/>
+    3.2
+    <fcel/>
+    The inductive filtration . . . . . .
+    <fcel/>
+    . . . . . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 9
+    <nl/>
+    <ecel/>
+    <fcel/>
+    3.3
+    <fcel/>
+    Some first relations between F a and F ind
+    <fcel/>
+    . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 11
+    <nl/>
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    3.3.1 Orthogonal lifts and the orthogonal complement of I W c-1 .
+    <fcel/>
+    . . . . .
+    <fcel/>
+    . . . . . . . . . . . 12
+    <nl/>
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    3.3.2 Criteria for induction . . .
+    <fcel/>
+    . . . . . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 14
+    <nl/>
+    <fcel/>
+    4
+    <fcel/>
+    The kernel of the Dunkl form and the coinvariant algebra
+    <lcel/>
+    <lcel/>
+    <fcel/>
+    15
+    <nl/>
+    <ecel/>
+    <fcel/>
+    4.1
+    <fcel/>
+    The kernel of the Dunkl form . . . .
+    <fcel/>
+    . . . . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 15
+    <nl/>
+    <ecel/>
+    <fcel/>
+    4.2
+    <fcel/>
+    Equality on F1 . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 16
+    <nl/>
+    <ecel/>
+    <fcel/>
+    4.3
+    <fcel/>
+    The coinvariant algebra . . . . . .
+    <fcel/>
+    . . . . . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 17
+    <nl/>
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    4.3.1 Springer fiber at the minimal nilpotent orbit
+    <fcel/>
+    . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 21
+    <nl/>
+    <ecel/>
+    <fcel/>
+    4.4
+    <fcel/>
+    Fℓ for ℓ ≥ 1 . . . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 22
+    <nl/>
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    4.4.1 Proof of the main theorem .
+    <fcel/>
+    . . . . . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 25
+    <nl/>
+    <ecel/>
+    <ecel/>
+    <fcel/>
+    . . a
+    <lcel/>
+    <ecel/>
+    <nl/>
+    <ecel/>
+    <fcel/>
+    4.5
+    <fcel/>
+    <![CDATA[Description of F for c < 1 . . . . . . . . . .]]>
+    <fcel/>
+    . . . . . . . . . . . . . . . .
+    <fcel/>
+    . . . . . . . . . . . 25
+    <nl/>
+  </index>
+  <text>
+    <location value="60"/>
+    <location value="420"/>
+    <location value="156"/>
+    <location value="426"/>
+    A Distributive lattices
+  </text>
+  <text>
+    <location value="442"/>
+    <location value="420"/>
+    <location value="452"/>
+    <location value="426"/>
+    26
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    1
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="60"/>
+    <location value="46"/>
+    <location value="155"/>
+    <location value="55"/>
+    1 Introduction
+  </heading>
+  <heading level="2">
+    <location value="60"/>
+    <location value="63"/>
+    <location value="336"/>
+    <location value="70"/>
+    1.1 The rational Cherednik algebra and link homology
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="75"/>
+    <location value="452"/>
+    <location value="159"/>
+    <![CDATA[The HOMFLY polynomial is a link invariant defined by the skein relation in the form of a two-variable polynomial, generalizing the one-variable Alexander polynomial and the Jones polynomial. In the early 2000s, these link polynomials were realized as Euler characteristics of various link homology theories. This process was inspired by the ideas of "categorification", for a survey, see [Kho06]. Remarkably, the HOMFLY polynomial was categorified by the Khovanov-Rozansky (KhR) link homology using matrix factorization [KR08]. Soon after, the construction of the KhR homology was modified using Hochschild homology of Soergel bimodules (hence the notation HHH), which revealed the connection between link invariants and Kazhdan-Lusztig theory [Kho07]. The past twenty years have seen a large variety of incarnations of KhR homology, to name a few: the (co)homology of braid/positroid/Richardson varieties, affine/global Springer theory, coherent sheaves on the Hilbert scheme of points and representation theory of double affine Hecke algebras (for a survey, see [GKS23]).]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="160"/>
+    <location value="452"/>
+    <location value="229"/>
+    This paper will focus on the representation theoretic model of the KhR homology. Let m, n be a coprime positive integer pair and let h denote the (n - 1)-dimensional standard representation of the symmetric group Sn. The rational Cherednik algebra H mn (also called rational DAHA) is a deformation of D(h) ⋉ Sn at the parameter mn where D(h) is the ring of differential operators on h. The algebra H mn has a unique finite-dimensional irreducible representation which we denote by L mn . Under the action of the Euler field, L mn decomposes into a direct sum of eigenspaces, allowing us to define the associated q-graded Euler characterstic chq(L mn ) = ∑i dim(L mn (i))qi . In [GORS14], the authors recover the HOMFLY polynomials of the (m, n) torus knot Tm,n from the graded character of (the hook Sn-isotypic components of) L mn by comparing explicit computational results of both sides:
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="235"/>
+    <location value="208"/>
+    <location value="242"/>
+    Theorem 1.1. [GORS14, Theorem 1.1]
+  </text>
+  <formula>
+    <location value="139"/>
+    <location value="249"/>
+    <location value="452"/>
+    <location value="274"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="275"/>
+    <location value="452"/>
+    <location value="322"/>
+    <![CDATA[As mentioned above, the HOMFLY polynomial is the doubly graded Euler characteristic of the KhR homology. In fact, the KhR homology is a triply graded knot invariant whose full characteristic is the socalled "link superpolynomial". As seen in Theorem 1.1, the internal q-grading of HHH corresponds to the weight space decomposition of Lc; the Hochschild homological a-grading corresponds to the (hook-)isotypic components of L mn . The main conjecture of [GORS14] is that the third usual homological t-grading on the KhR homology should be given by a filtration on L mn :]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="327"/>
+    <location value="452"/>
+    <location value="341"/>
+    Conjecture 1.2. [GORS14, Conjecture 1.2] There exists a filtration on Lc whose associated t-grading in (1) yields the refined identity
+  </text>
+  <formula>
+    <location value="136"/>
+    <location value="348"/>
+    <location value="376"/>
+    <location value="374"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="375"/>
+    <location value="431"/>
+    <location value="381"/>
+    In loc. cit., three potential candidates for this t-grading are proposed and conjectured to coincide:
+  </text>
+  <list>
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="387"/>
+    <location value="452"/>
+    <location value="406"/>
+    <![CDATA[The inductive filtration F ind is defined inductively using the shift functor from H mn -modules to H mn +1-modules and the "flipping" isomorphism LSn mn ∼= LSm nm .]]>
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="411"/>
+    <location value="452"/>
+    <location value="433"/>
+    The algebraic filtration F alg is defined by reshuffling weight spaces under the Euler field and orthogonal complements of powers of the ideal a generated by non-constant symmetric polynomials under the Dunkl form.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="439"/>
+    <location value="452"/>
+    <location value="454"/>
+    The geometric filtration F geom is defined as the perverse filtration on the cohomology of a Hitchin fiber isomorphic to the compactified Jacobian of the planar singular curve ym = xn .
+  </list>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    2
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="60"/>
+    <location value="46"/>
+    <location value="395"/>
+    <location value="55"/>
+    1.2 The inductive filtration and the Hilbert scheme of points in C2
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="59"/>
+    <location value="452"/>
+    <location value="75"/>
+    <![CDATA[The inductive filtration F ind originated from the concept of a "good filtration" in [GS05], where the authors establish Sn-equivariant bigraded isomorphisms]]>
+  </text>
+  <formula>
+    <location value="170"/>
+    <location value="80"/>
+    <location value="452"/>
+    <location value="90"/>
+  </formula>
+  <formula>
+    <location value="185"/>
+    <location value="91"/>
+    <location value="452"/>
+    <location value="102"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="107"/>
+    <location value="452"/>
+    <location value="146"/>
+    confirming conjectures in [BEG03b]. Here Hilbn0 (C2 ) is the punctual Hilbert scheme of n points on C2 and O(k), resp. P denotes the degree-k tautological line bundle, resp. Procesi bundle of rank n! on Hilbn0 (C2 ). The gradings on the right hand side of (2) and (3) are induced by the action of (C∗ )2 on C2 by scaling. In this setting, only the shift functor is needed to define the inductive filtration on Lk+ 1n . As proved in [Hai98], the q, t-character of the right hand side of (2) equals to the q, t-Catalan number:
+  </text>
+  <formula>
+    <location value="146"/>
+    <location value="152"/>
+    <location value="452"/>
+    <location value="162"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="168"/>
+    <location value="432"/>
+    <location value="175"/>
+    On the other hand, as a consequence of the rational Shuffle conjecture proved in [Mel21], one also has
+  </text>
+  <formula>
+    <location value="182"/>
+    <location value="182"/>
+    <location value="330"/>
+    <location value="189"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="196"/>
+    <location value="372"/>
+    <location value="202"/>
+    These two equalities provide evidence of Conjecture 1.2 using the inductive filtration.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="213"/>
+    <location value="411"/>
+    <location value="220"/>
+    1.3 Algebraic and geometric filtrations and the compactified Jacobian
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="225"/>
+    <location value="452"/>
+    <location value="273"/>
+    Let C mn denote the closure of the plane curve ym = xn in P2 and J mn be the compactified Jacobian of C mn , which parametrizes rank one torsion-free coherent sheaves on C mn of a fixed degree. On the C∗ -equivariant cohomology of J mn one can define the perverse filtration P (see [OY16, 8.5.1]). Let H∗ǫ=1(J mn ) denote the specialization of H∗C∗ (J mn ) at 1. It is proved in loc. cit. using the global Springer theory and proved in [GK23] using the BFN Springer theory that there are natural actions of the spherical Cherednik algebra eH mn e on the associated graded grP H∗ǫ=1(J mn ) so that grP H ∗ ǫ=1(J mn ) ∼= (L mn )Sn as eH mn e-representations.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="272"/>
+    <location value="452"/>
+    <location value="305"/>
+    On the other hand, consider the arc space M mn , defined as the moduli space of maps φ : P1 → C mn of degree 1 such that φ(∞) = ∞C and deg(φ∗ (f) - f) ≤ k - 2 for all f ∈ C[tm, tn] of degree k. Here φ∗ is the induced homomorphism C[C mn - ∞C] → C[P1 - ∞]. Then according to [FGvS99, section G], C[M mn ] is isomorphic to (L mn )Sn as rings and is filtered by powers of its maximal ideal m = aSn .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="310"/>
+    <location value="397"/>
+    <location value="319"/>
+    Conjecture 1.3. [OY17, Conjecture 1.1.7] For all i, j ∈ Z, grPj H2i (J mn ) = grj-i m C[M mn ](j).
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="324"/>
+    <location value="349"/>
+    <location value="331"/>
+    In the case of m = nk + 1 for k ≥ 0, the main result of [GM13] implies that
+  </text>
+  <formula>
+    <location value="172"/>
+    <location value="333"/>
+    <location value="452"/>
+    <location value="357"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="360"/>
+    <location value="458"/>
+    <location value="369"/>
+    Comparison between (5) and (4) provides a numerical correlation between (H∗ (Jk+ 1n ), P ) and ((Lk+ 1n )Sn , F ind ).
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="369"/>
+    <location value="214"/>
+    <location value="376"/>
+    In this paper, we relate F ind and F alg .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="382"/>
+    <location value="452"/>
+    <location value="397"/>
+    <![CDATA[Conjecture 1.4. [GORS14, Conjecture 4.12] On L mn when m > n for coprime m, n the algebraic filtration coincides with the inductive filtration.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="403"/>
+    <location value="256"/>
+    <location value="409"/>
+    Theorem 1.5. (Theorem 3.16) Conjecture 1.4 holds.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="415"/>
+    <location value="452"/>
+    <location value="439"/>
+    <![CDATA[Because of its definition (see Section 3.2) one can only define F ind on L mn when m > n. But F ind is defined on (L mn )Sn for all positive integer m coprime to n, in which cases it follows from Theorem 1.5 that F ind coincides with F alg .]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="440"/>
+    <location value="452"/>
+    <location value="454"/>
+    As suggested by the discussion above (and explained in [OY17, Proposition 6.2.3]), we obtain the following as a corollary.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="461"/>
+    <location value="310"/>
+    <location value="467"/>
+    Theorem 1.6. When m = nk + 1 for k ≥ 0, Conjecture 1.3 is true.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    3
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="452"/>
+    <location value="132"/>
+    <![CDATA[The method we use to prove Theorem 1.5 is induction on the powers of a. It is proved in [DO03] that L mn can be defined as the maximal quotient of C[h] such that the Dunkl form is nondegenerate. The main theme of this paper is to show that the obstruction of doing induction exactly lies in the kernel of the Dunkl form I mn . We prove this statement by inspecting I mn using the residue description provided in [Dun98, CE03, Gor13]. By decomposing elements in Lc into sums of products of symmetric polynomials and " mn -harmonic polynomials" (Section 2.2), we transform the question into a linear algebra problem on dimension counts of subspaces in the direct sums of copies of coinvariant algebras (Section 4.1, 4.2). The solution to this linear algebra problem is derived from the appearance of certain distributive lattices (Section 4.3). In the case of m = 2n - 1, the cohomology of the Springer fiber at a minimal nilpotent element comes into the picture (Section 4.3.1). The proof is highly combinatorial and it would be interesting to geometrize it.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="141"/>
+    <location value="452"/>
+    <location value="163"/>
+    Acknowledgement: The author would like to thank Victor Ginzburg, Eugene Gorsky, Thomas Hameister, Yixuan Li, Linus Setiabrata and Minh-Tam Trinh for interesting discussions and helpful feedback on the draft.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="176"/>
+    <location value="376"/>
+    <location value="184"/>
+    2 Representations of the rational Cherednik algebra
+  </heading>
+  <heading level="2">
+    <location value="60"/>
+    <location value="192"/>
+    <location value="139"/>
+    <location value="199"/>
+    2.1 Definitions
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="205"/>
+    <location value="452"/>
+    <location value="220"/>
+    Definition 2.1. We define the rational Cherednik algebra Hc associated to the Cartan h ⊂ gln, Weyl group W = Sn and parameter c ∈ C to be the C-algebra generated by h, h∗ and W with relations
+  </text>
+  <formula>
+    <location value="157"/>
+    <location value="226"/>
+    <location value="355"/>
+    <location value="257"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="258"/>
+    <location value="452"/>
+    <location value="275"/>
+    where x, x′ ∈ h, y, y′ ∈ h∗ , w ∈ W , S ⊂ W is the set of simple reflections and αs, resp. α∨s , is the root, resp. coroot, associated to s.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="282"/>
+    <location value="452"/>
+    <location value="296"/>
+    Let h ⊂ h be a Cartan of sln. The rational Cherednik algebra Hc associated to h with parameter c can be defined similarly.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="297"/>
+    <location value="452"/>
+    <location value="314"/>
+    Let hreg = h \ ∪s∈S{αs = 0} be the regular part of h and D(hreg) be the ring of differential operators on hreg. We take x1, · · · , xn to be the standard basis of h∗ . Define the Dunkl operators
+  </text>
+  <formula>
+    <location value="193"/>
+    <location value="319"/>
+    <location value="319"/>
+    <location value="343"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="345"/>
+    <location value="452"/>
+    <location value="361"/>
+    (Below we may drop the superscript (c) when there is no ambiguity.) Hc can be realized as a subalgebra of D(hreg) ⋉ W generated by xi, yi for 1 ≤ i ≤ n and W .
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="362"/>
+    <location value="411"/>
+    <location value="369"/>
+    Similarly, Hc is generated by x1, · · · , xn mod (x1 + · · · + xn), y1 - y2, · · · , yn-1 - yn and W .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="368"/>
+    <location value="452"/>
+    <location value="384"/>
+    <![CDATA[Take the polynomial representation of Hc given by C[h] ∼= Hc ⊗S(h)⋉W C. When c = mn > 0, with m, n coprime, this representation has a finite-dimensional irreducible quotient, usually denoted by Lc.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="389"/>
+    <location value="452"/>
+    <location value="412"/>
+    Theorem 2.2. ([BEG03b, Theorem 1.2]) When c = mn for positive integer m coprime to n, the only irreducible finite-dimensional representation of Hc is Lc. Moreover, only when c = mn for integer m coprime to n does Hc have finite-dimensional representations.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="418"/>
+    <location value="250"/>
+    <location value="425"/>
+    On Hc we have the Fourier transform defined by
+  </text>
+  <formula>
+    <location value="180"/>
+    <location value="432"/>
+    <location value="452"/>
+    <location value="439"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="447"/>
+    <location value="198"/>
+    <location value="453"/>
+    which defines the Dunkl bilinear form
+  </text>
+  <formula>
+    <location value="162"/>
+    <location value="461"/>
+    <location value="350"/>
+    <location value="468"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    4
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="250"/>
+    <location value="55"/>
+    From the definition, we see that for any φ, ψ ∈ C[h],
+  </text>
+  <formula>
+    <location value="193"/>
+    <location value="62"/>
+    <location value="452"/>
+    <location value="69"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="75"/>
+    <location value="392"/>
+    <location value="83"/>
+    On the other hand, since wxiw-1 = xw(i) and wyiw-1 = yw(i)for any w ∈ Sn, we also have
+  </text>
+  <formula>
+    <location value="212"/>
+    <location value="90"/>
+    <location value="452"/>
+    <location value="97"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="103"/>
+    <location value="452"/>
+    <location value="126"/>
+    <![CDATA[For generic c including 0, (-, -)c is non-degenerate. However, when c = mn > 0, with m, n coprime, (-, -)c has a nonzero kernel Ic and the resulting quotient C[h]/Ic is exactly isomorphic to Lc ([DO03, Proposition 2.34]).]]>
+  </text>
+  <formula>
+    <location value="60"/>
+    <location value="127"/>
+    <location value="452"/>
+    <location value="151"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="156"/>
+    <location value="299"/>
+    <location value="162"/>
+    Under the W -action, Lc decomposes into isotypic components
+  </text>
+  <formula>
+    <location value="221"/>
+    <location value="164"/>
+    <location value="291"/>
+    <location value="188"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="187"/>
+    <location value="452"/>
+    <location value="215"/>
+    where eσLc = σ ⊗ HomW (σ, Lc). In particular, for e = 1 n! ∑w∈W w and e- = 1 n! ∑w∈W (-1)sign(w)w, eLc = etrivLc while e-Lc = esignLc. For any two subspaces U, V of C[h] or Lc, we write U ⊥c V when U and V are orthogonal with respect to (-, -)c.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="220"/>
+    <location value="201"/>
+    <location value="227"/>
+    Lemma 2.4. eσLc ⊥c eσ′ Lc if σ ̸= σ′ .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="233"/>
+    <location value="373"/>
+    <location value="240"/>
+    Proof. It is a consequence of the property (8) which says that (-, -)c is W -invariant.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="251"/>
+    <location value="205"/>
+    <location value="257"/>
+    2.2 c-Harmonic polynomials
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="263"/>
+    <location value="452"/>
+    <location value="290"/>
+    <![CDATA[From now on we will assume c satisfies the assumption in Theorem 2.2. Inside C[h], take the ideal a := (C[h]W+ ). Let δ := ∏i<j (xi -xj) denote the Vandermonde determinant. Define the space of c-Harmonic polynomials to be Hc := C[y1 - y2, . . . , yn-1 - yn]δ.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="287"/>
+    <location value="452"/>
+    <location value="311"/>
+    Lemma 2.5. For non-negative b2, · · · , bn, if ∑ni=2 bi = n(n-1) 2 and {b2, · · · , bn} ̸= {1, 2, · · · , n - 1}, then yb2 2 yb3 3 · · · ybn n δ = 0
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="314"/>
+    <location value="144"/>
+    <location value="320"/>
+    Proof. For any σ ∈ W ,
+  </text>
+  <formula>
+    <location value="132"/>
+    <location value="326"/>
+    <location value="380"/>
+    <location value="336"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="343"/>
+    <location value="340"/>
+    <location value="352"/>
+    because for degree reasons yb2 2 yb3 3 · · · ybn n δ is a constant. From this we deduce
+  </text>
+  <formula>
+    <location value="163"/>
+    <location value="353"/>
+    <location value="452"/>
+    <location value="377"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="376"/>
+    <location value="452"/>
+    <location value="400"/>
+    On the other hand, the polynomial ∑σ (-1)sign(σ) σ(xb2 2 xb3 3 · · · xbn n ) is skew-symmetric of degree the same as δ and hence has to equal to λδ for some constant λ because of
+  </text>
+  <formula>
+    <location value="226"/>
+    <location value="402"/>
+    <location value="452"/>
+    <location value="409"/>
+  </formula>
+  <formula>
+    <location value="196"/>
+    <location value="425"/>
+    <location value="452"/>
+    <location value="449"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="416"/>
+    <location value="152"/>
+    <location value="423"/>
+    However, δ explands into
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="448"/>
+    <location value="461"/>
+    <location value="472"/>
+    since {b2, · · · , bn} ̸= {1, 2, · · · , n-1}, by comparing the degrees of terms in δ and ∑σ (-1)sign(σ)σ(xb2 2 xb3 3 · · · xbn n ), we conclude that λ = 0 and the lemma follows.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    5
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="73"/>
+    <location value="47"/>
+    <location value="411"/>
+    <location value="55"/>
+    Similar to the classical result C[h] = a ⊕⊥0 H0 ([CG10, 6.3]), there is the following analogue:
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="60"/>
+    <location value="405"/>
+    <location value="69"/>
+    <![CDATA[Proposition 2.6. When c = mn > 1 with (m, n) = 1, we have that C[h] = a ⊕ Hc with a⊥cHc.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="74"/>
+    <location value="452"/>
+    <location value="96"/>
+    <![CDATA[Proof. Since the image of δ under the action of any symmetric polynomial in yi's is still scew-symmetric, because of (10) the image has to be 0 and so Hc ⊥c a. On the other hand, since C[h]/a ∼= C[W ], it is sufficient to prove that dim Hc = n!.]]>
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="96"/>
+    <location value="212"/>
+    <location value="105"/>
+    We first claim that y2y2 3 · · · yn-1 n δ ̸= 0.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="105"/>
+    <location value="397"/>
+    <location value="112"/>
+    <![CDATA[When c > 1 the image of δ is nonzero along the projection C[h] → Lc as ([BEG03b, 4.3])]]>
+  </text>
+  <formula>
+    <location value="209"/>
+    <location value="117"/>
+    <location value="303"/>
+    <location value="126"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="133"/>
+    <location value="452"/>
+    <location value="156"/>
+    This implies that there is a polynomial φ such that (δ, φ)c ̸= 0. But by Lemma 2.4, we may assume φ ∈ e-Lc = δeLc. For degree reasons, we must have that φ is a nonzero multiple of δ. As a result, we have (δ, δ)c ̸= 0, which by (11) expands to
+  </text>
+  <formula>
+    <location value="190"/>
+    <location value="158"/>
+    <location value="452"/>
+    <location value="182"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="184"/>
+    <location value="297"/>
+    <location value="193"/>
+    By (9), (12) equals to n!y2y2 3 · · · yn-1 n δ ̸= 0 and the claim follows.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="191"/>
+    <location value="452"/>
+    <location value="207"/>
+    It remains to show that the elements ya2 2 ya3 3 . . . yan n δ, satisfying 0 ≤ ai ≤ i - 1, which are nonzero from the discussion above, are linearly independent.
+  </text>
+  <formula>
+    <location value="193"/>
+    <location value="216"/>
+    <location value="320"/>
+    <location value="231"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="231"/>
+    <location value="467"/>
+    <location value="255"/>
+    where 0 ≤ ai ≤ i-1 and N ∈ Z≥0. Let (A2, . . . , An) be the maximal element inside the set {(a1, . . . , an-1)| ∑ ai = N, 0 ≤ ai ≤ i - 1} under the lexicographical order1
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="208"/>
+    <location value="211"/>
+    <location value="235"/>
+    Suppose otherwise, i.e. ∑
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="251"/>
+    <location value="92"/>
+    <location value="258"/>
+    Then
+  </text>
+  <formula>
+    <location value="148"/>
+    <location value="253"/>
+    <location value="364"/>
+    <location value="277"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="278"/>
+    <location value="189"/>
+    <location value="284"/>
+    As a consequence of Lemma 2.5
+  </text>
+  <formula>
+    <location value="103"/>
+    <location value="287"/>
+    <location value="409"/>
+    <location value="311"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="313"/>
+    <location value="451"/>
+    <location value="329"/>
+    which was proved to be nonzero above. This yields a contradiction. Therefore, the elements ya2 2 ya3 3 . . . yan n δ satisfying 0 ≤ ai ≤ i - 1 are linearly independent and the lemma holds.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="335"/>
+    <location value="372"/>
+    <location value="342"/>
+    In view of the proof, we actually have that Proposition 2.6 holds whenever δ /∈ Ic.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="347"/>
+    <location value="452"/>
+    <location value="375"/>
+    Lemma 2.7. The polynomials φa2,...,an := xa2 2 xa3 3 . . . xan n , satisfying 0 ≤ ai ≤ i - 1 form a basis of C[h]/a. Moreover, any φ ∈ C[h] can be uniquely expressed as φ = ∑ hiψi with hi ∈ Hc and ψi ∈ C[h]W . In other words, C[h] = Hc · C[h]W .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="376"/>
+    <location value="452"/>
+    <location value="404"/>
+    <![CDATA[Proof. It follows from Lemma 2.6 and the fact that C[h] is the Galois extension of C[h]W with respect to the polynomial ∏ni=1 (x - xi) with basis given by φa2,··· ,an , 0 ≤ ai ≤ i - 1. Corollary 2.8. Ic ∩ Hc = {0} when c > 1.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="409"/>
+    <location value="452"/>
+    <location value="433"/>
+    Proof. As in the proof of Lemma 2.6, (y1-a2 2 y2-a3 3 . . . yn-1-an n )(ya2 2 ya3 3 . . . yan n )δ is a nonzero constant. Moreover, if φ ∈ Ic, then (yi - yi+1)φ ∈ Ic for any 1 ≤ i ≤ n - 1 because of (7). Since nonzero constants are not contained in Ic, we conclude that ya2 2 ya3 3 . . . yan n δ /∈ Ic for all 0 ≤ ai ≤ i - 1 and the corollary follows.
+  </text>
+  <footnote>
+    <location value="60"/>
+    <location value="438"/>
+    <location value="452"/>
+    <location value="451"/>
+    <![CDATA[1 i.e. for (a1, . . . , an-1) and (a′1 , . . . , a′n-1 ), if for some 1 ≤ i ≤ n - 1, a1 = a′1 , · · · , ai = a′i and ai+1 > a′i+1 then (a1, . . . , an-1) > (a′1 , . . . , a′n-1 ).]]>
+  </footnote>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    6
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="452"/>
+    <location value="70"/>
+    To avoid extra notations, below we will simply use a and Hc to denote their images under C[h] → Lc when there is no ambiguity. That is to say, we have a direct sum decomposition Lc = a ⊕ Hc and Hc = a⊥c , where ⊥c denotes orthogonal complement with respect to (-, -)c.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="71"/>
+    <location value="452"/>
+    <location value="99"/>
+    <![CDATA[There is a W -action on Hc by permuting the yi's. Under this action, Hc is isomorphic to the regular representation of W . Decompose Hc = ⊕σ Hσ c so that Hσ c = σ ⊗ HomW (σ, Hc). Corollary 2.9. eσLc = Hσ c · eLc.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="99"/>
+    <location value="452"/>
+    <location value="131"/>
+    Proof. Clearly Hσ c · eLc ⊂ eσLc. Moreover, it follows from Lemma 2.7 that Lc = Hc · eLc = (⊕σ Hσ c ) · eLc = ⊕σ Hσ c · eLc and hence the opposite inclusion follows.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="131"/>
+    <location value="364"/>
+    <location value="139"/>
+    3 The power filtration and the inductive filtration
+  </heading>
+  <heading level="2">
+    <location value="60"/>
+    <location value="147"/>
+    <location value="321"/>
+    <location value="154"/>
+    3.1 The algebraic filtration and the power filtration
+  </heading>
+  <heading level="2">
+    <location value="60"/>
+    <location value="160"/>
+    <location value="174"/>
+    <location value="166"/>
+    3.1.1 The power filtration
+  </heading>
+  <text>
+    <location value="73"/>
+    <location value="167"/>
+    <location value="460"/>
+    <location value="191"/>
+    Let pi := ∑nj=1 xij be the power sum symmetric polynomial of degree i. Then C[h]W = C[p1, p2, . . . , pn]/(p1). The following three elements in Hc form an sl2-triple
+  </text>
+  <formula>
+    <location value="70"/>
+    <location value="190"/>
+    <location value="442"/>
+    <location value="245"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="247"/>
+    <location value="369"/>
+    <location value="271"/>
+    <![CDATA[Lemma 3.1. On Lc, h acts by 1n ∑i<j (xi - xj)(yi - yj) - µ where µ = (m-1)(n-1) 2 . Remark 3.2. µ is the Milnor number of the singular curve {xm = yn}.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="277"/>
+    <location value="150"/>
+    <location value="283"/>
+    Proof. We compute that
+  </text>
+  <formula>
+    <location value="116"/>
+    <location value="285"/>
+    <location value="396"/>
+    <location value="354"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="352"/>
+    <location value="452"/>
+    <location value="379"/>
+    Here S is the set consisting of all reflections with |S| = (n2 ) and (n2 ) - (n-2 2 ) = 2n - 3 is the number of αs such that 〈αs, xi - xj〉 ̸= 0. Moreover, 〈αs, xi - xj〉 equals to 2 when αs = xi - xj and equals to ±1 when s = (ik) or (jk) for some k ̸= i, j. Therefore
+  </text>
+  <formula>
+    <location value="157"/>
+    <location value="381"/>
+    <location value="355"/>
+    <location value="408"/>
+  </formula>
+  <formula>
+    <location value="93"/>
+    <location value="419"/>
+    <location value="419"/>
+    <location value="446"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="406"/>
+    <location value="452"/>
+    <location value="429"/>
+    Since ∑s∈S s is in the center of the group algebra of W , it acts by a scalar on Lc, which is |S|. So finally
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="448"/>
+    <location value="159"/>
+    <location value="455"/>
+    We conclude the lemma by
+  </text>
+  <formula>
+    <location value="191"/>
+    <location value="455"/>
+    <location value="322"/>
+    <location value="470"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    7
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="43"/>
+    <location value="452"/>
+    <location value="70"/>
+    The left action of h gives a decomposition of Lc into weight spaces ⊕k Lc(k) where Lc(k) = {v ∈ Lc|hv = kv}. As a corollary of Lemma 3.1, h · 1 = -µ. Therefore 1 is a eigenvector vector of minimal lowest weight -µ and eµ is a eigenvector of maximal highest weight µ.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="71"/>
+    <location value="452"/>
+    <location value="93"/>
+    Note that [e - f, x] = [-f, x] = y, and [e - f, y] = -x. Also, because the action of 〈ad(e), ad(f), ad(h〉) on Hc is locally finite and integrable, [BEG03a, Remark after 3.8] tells us that the Fourier transform (6) can also be expressed by
+  </text>
+  <formula>
+    <location value="202"/>
+    <location value="100"/>
+    <location value="452"/>
+    <location value="109"/>
+  </formula>
+  <formula>
+    <location value="201"/>
+    <location value="128"/>
+    <location value="452"/>
+    <location value="137"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="144"/>
+    <location value="398"/>
+    <location value="152"/>
+    where e iπ 2 (e-f) acts by left action. The lemma below gives a concrete characterization of Φc.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="158"/>
+    <location value="452"/>
+    <location value="173"/>
+    <![CDATA[Lemma 3.3. Suppose 0 ̸= φ ∈ Lc(k). If k < 0, then Φc(φ) is a nonzero multiple of e-k φ; if k > 0, then Φc(φ) is a nonzero multiple of f k φ. In particular, we have that Φc(1) is a nonzero multiple of eµ .]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="179"/>
+    <location value="453"/>
+    <location value="216"/>
+    <![CDATA[Proof. Since Φc(e) = -f and Φc(f) = -e, we know that Φc preserves 〈e, f, h〉-subrepresentations of Lc. On the other hand, because Φc(h) = -h, for any φ ∈ Lc we have hΦc(φ) = -Φch(φ). As a result Φc(Lc(k)) = Lc(-k). Finally, notice that when φ ∈ Lc(k) with k < 0, it follows that 0 ̸= e-k φ ∈ Lc(-k) ∩ 〈e, f, h〉φ, which is one-dimensional. Hence e-kφ = CΦc(φ) for some nonzero constant C. The argument is similar for the case when k > 0. □]]>
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="222"/>
+    <location value="330"/>
+    <location value="229"/>
+    The algebraic filtration F alg′ in [GORS14, Definition 4.6] is defined by
+  </text>
+  <formula>
+    <location value="201"/>
+    <location value="232"/>
+    <location value="311"/>
+    <location value="256"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="260"/>
+    <location value="267"/>
+    <location value="267"/>
+    Below we use the Fourier transform to reconstruct F alg′ .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="274"/>
+    <location value="357"/>
+    <location value="281"/>
+    <![CDATA[Definition 3.4. For all c > 0, using (14) the power filtration on Lc is defined by]]>
+  </text>
+  <formula>
+    <location value="182"/>
+    <location value="287"/>
+    <location value="330"/>
+    <location value="295"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="301"/>
+    <location value="452"/>
+    <location value="332"/>
+    We let C[h]Wj be the sub vector space spanned by pi1 pi2 · · · pij for 2 ≤ i1, · · · , ij ≤ n and C[h]W≤j = ⊕jℓ=0 C[h]Wℓ . Lemma 3.5. φ ∈ (ai )⊥c ⊂ Lc if and only if for all ψ ∈ C[h]Wi , Φc(ψ)φ = 0.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="336"/>
+    <location value="452"/>
+    <location value="359"/>
+    <![CDATA[Proof. "⇐" is clear. To show "⇒", assume φ ∈ (ai )⊥c but Φc(ψ)φ ̸= 0 for some ψ ∈ C[h]Wi . Then since (-, -)c is non-degenerate on Lc, there exists some ξ ∈ Lc so that (ξ, Φc(ψ)φ)c = (ξψ, φ)c ̸= 0 is a nonzero constant. This contradicts the assumption that φ ∈ (ai )⊥c as ξψ ∈ ai .]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="365"/>
+    <location value="302"/>
+    <location value="373"/>
+    Lemma 3.6. For φ ∈ [(ai+1 )⊥c ]W , (yi - yi+1)φ ∈ (ai )⊥c for all i.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="378"/>
+    <location value="452"/>
+    <location value="393"/>
+    Proof. Take ψ ∈ C[h]Wi . Then Φc(ψ)φ is symmetric and also lies in a⊥c = Hc. Therefore Φc(ψ)φ is a constant and Φc(ψ)(yi - yi+1)φ = 0. Now apply the last lemma.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="403"/>
+    <location value="186"/>
+    <location value="409"/>
+    3.1.2 The Kazhdan filtration
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="414"/>
+    <location value="452"/>
+    <location value="430"/>
+    Definition 3.7. [Gin18, 3.2] The Kazhdan filtration KF on a vector space V associated to an ascending Z-filtration F and a Z-grading V = ⊕k∈ZV (k) is
+  </text>
+  <formula>
+    <location value="207"/>
+    <location value="432"/>
+    <location value="304"/>
+    <location value="456"/>
+  </formula>
+  <text>
+    <thread thread_id="1"/>
+    <location value="60"/>
+    <location value="116"/>
+    <location value="146"/>
+    <location value="122"/>
+    This allows us to define
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    8
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="1"/>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="452"/>
+    <location value="62"/>
+    Definition 3.8. Define the algebraic filtration F alg on Lc to be the Kazhdan filtration associated to F a and the h-grading, i.e.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="84"/>
+    <location value="160"/>
+    <location value="92"/>
+    Lemma 3.9. F alg = F alg′ .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="99"/>
+    <location value="179"/>
+    <location value="105"/>
+    Proof. For fixed i and k we have
+  </text>
+  <formula>
+    <location value="153"/>
+    <location value="108"/>
+    <location value="359"/>
+    <location value="155"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="155"/>
+    <location value="452"/>
+    <location value="172"/>
+    Take P ∈ Φc[(a⌈ i-k+1 2 ⌉ )⊥c ] a polynomial in y1 - y2, . . . , yn-1 - yn of degree µ - k. Take φ ∈ a⌈ i+k+1 2 ⌉ of degree µ + k so that φ ∈ Lc(k). Then
+  </text>
+  <formula>
+    <location value="199"/>
+    <location value="178"/>
+    <location value="313"/>
+    <location value="186"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="193"/>
+    <location value="452"/>
+    <location value="209"/>
+    As a result F alg i (k) = F alg′ i (k) if and only if Φc(a⌈ i+k+1 2 ⌉ )(-k) = a⌈ i-k+1 2 ⌉ (-k). After change of variables, this latter condition is equivalent to Φc(au)(v) = au+v (v).
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="209"/>
+    <location value="452"/>
+    <location value="232"/>
+    <![CDATA[Now by Lemma 3.3, Φc(au)(v) = Φc(au(-v)), which equals to ev (au(-v)) = (ev au)(v) when v > 0 and equals to f -v (au(-v)) = (f -v au)(v) when v < 0. Since (ev au)(v) and f -v (au (-v)) = (f -v au)(v) both lie in au+v (v), we conclude]]>
+  </text>
+  <formula>
+    <location value="218"/>
+    <location value="232"/>
+    <location value="294"/>
+    <location value="240"/>
+  </formula>
+  <formula>
+    <location value="180"/>
+    <location value="252"/>
+    <location value="331"/>
+    <location value="260"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="263"/>
+    <location value="452"/>
+    <location value="278"/>
+    Now applying Φc gives us au+v (v) ⊂ Φc(au(-v)) = Φc(au)(v). Therefore Φc(au )(v) = au+v (v) and F alg = F alg′ .
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="290"/>
+    <location value="201"/>
+    <location value="296"/>
+    3.2 The inductive filtration
+  </heading>
+  <text>
+    <location value="73"/>
+    <location value="302"/>
+    <location value="205"/>
+    <location value="308"/>
+    We have the following isomorphisms
+  </text>
+  <formula>
+    <location value="133"/>
+    <location value="314"/>
+    <location value="452"/>
+    <location value="324"/>
+  </formula>
+  <formula>
+    <location value="146"/>
+    <location value="325"/>
+    <location value="452"/>
+    <location value="334"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="339"/>
+    <location value="452"/>
+    <location value="363"/>
+    To view Hce- as a right eHc-1e-module, one uses the identification e-Hce- ∼= δeHc-1eδ-1 ([BEG03b, an and em ⊗ e- ↦→ em eLc: →֒ Proposition 4.1]). The isomorphism (16) implies an embedding eLc-1 isomorphism
+  </text>
+  <formula>
+    <location value="229"/>
+    <location value="369"/>
+    <location value="452"/>
+    <location value="377"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="385"/>
+    <location value="452"/>
+    <location value="399"/>
+    <![CDATA[when c > 1. Using (15) and (16), we can define two inductive filtrations on Lc when c > 1 and on eLc when c > 0, denoted by F ind and F ind′ respectively.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="400"/>
+    <location value="452"/>
+    <location value="414"/>
+    First we give a partial order on the positive rational numbers in the following way: for coprime pairs (m, n)
+  </text>
+  <formula>
+    <location value="188"/>
+    <location value="420"/>
+    <location value="452"/>
+    <location value="435"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="441"/>
+    <location value="452"/>
+    <location value="465"/>
+    <![CDATA[We can then use the Euclidean algorithm to go from c = mn to 1 n′ for some integer n′ > 1 through a chain of rational numbers decreasing under the order (Q>0, ≺). For example, if c = 13 5 , then we have 13 5 ≻ 3 5 ≻ 53 ≻ 2 3 ≻ 3 2 ≻ 12 .]]>
+  </text>
+  <formula>
+    <location value="200"/>
+    <location value="58"/>
+    <location value="312"/>
+    <location value="82"/>
+  </formula>
+  <text>
+    <thread thread_id="2"/>
+    <location value="60"/>
+    <location value="245"/>
+    <location value="149"/>
+    <location value="251"/>
+    from which we also have
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="480"/>
+    <location value="258"/>
+    <location value="486"/>
+    9
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="2"/>
+    <location value="60"/>
+    <location value="47"/>
+    <location value="452"/>
+    <location value="63"/>
+    Definition 3.10. [GORS14, Theorem 4.1] For the base case when m = 1, F ind and F ind′ are defined trivially on Lc:
+  </text>
+  <formula>
+    <location value="190"/>
+    <location value="62"/>
+    <location value="322"/>
+    <location value="72"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="76"/>
+    <location value="452"/>
+    <location value="92"/>
+    <![CDATA[where ⋆ = ind or ind′ . Next F ind and F ind′ are defined inductively under the order (Q>0, ≺) using the isomorphisms (15) and (16).]]>
+  </text>
+  <list>
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="98"/>
+    <location value="452"/>
+    <location value="112"/>
+    When the filtration on the right hand side of (16) is the tensor product filtration where Hc is endowed with the order filtration F ord such that deg y = 1 and deg x = deg w = 0 we get F ind.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="119"/>
+    <location value="452"/>
+    <location value="133"/>
+    When the filtration on the right hand side of (16) is the tensor product filtration where Hc is endowed with the Bernstein filtration F Bern such that deg y = deg x = 1 and deg w = 0 we obtain F ind′ .
+  </list>
+  <text>
+    <location value="60"/>
+    <location value="138"/>
+    <location value="366"/>
+    <location value="146"/>
+    Lemma 3.11. F ind′ is the Kazhdan filtration associated to F ind and the h-grading.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="151"/>
+    <location value="452"/>
+    <location value="175"/>
+    Proof. It is sufficient to show that the Bernstein filtration F Bern on D(hreg) (containing Hc) defined by deg(xi) = deg(∂xi ) = 1 is the Kazhdan filtration associated to the the h-grading and the order filtration F ord defined by deg(xi) = 0 and deg(∂xi ) = 1.
+  </text>
+  <formula>
+    <location value="183"/>
+    <location value="187"/>
+    <location value="329"/>
+    <location value="211"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="170"/>
+    <location value="448"/>
+    <location value="194"/>
+    By definition, F ord i (D(hreg)) = ∑|α|≤i Ohreg ∂ α x with |α| = ∑i αi whose associated Kazhdan filtration is
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="214"/>
+    <location value="327"/>
+    <location value="221"/>
+    Now note that the h-grading of xi is 1 while that of ∂xi is -1. Therefore
+  </text>
+  <formula>
+    <location value="140"/>
+    <location value="224"/>
+    <location value="372"/>
+    <location value="247"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="251"/>
+    <location value="293"/>
+    <location value="259"/>
+    where ξα,β ∈ C. This is exactly F Bern and the lemma is proved.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="264"/>
+    <location value="365"/>
+    <location value="272"/>
+    Corollary 3.12. The equality F alg = F ind′ is equivalent to the equality F a = F ind.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="278"/>
+    <location value="236"/>
+    <location value="286"/>
+    <![CDATA[Lemma 3.13. (1) f · F a i Lc ⊂ F a i+1Lc, for c > 0]]>
+  </text>
+  <list class="ordered">
+    <ldiv>
+      <marker>(2)</marker>
+    </ldiv>
+    <location value="60"/>
+    <location value="291"/>
+    <location value="317"/>
+    <location value="299"/>
+    <![CDATA[f · F ind i eLc ⊂ F ind i+1 eLc for c > 0 and f · F ind i Lc ⊂ F ind i+1Lc for c > 1.]]>
+    <ldiv>
+      <marker>(3)</marker>
+    </ldiv>
+    <location value="60"/>
+    <location value="304"/>
+    <location value="179"/>
+    <location value="312"/>
+    <![CDATA[e · F a i Lc ⊂ F a i-1Lc, for c > 0]]>
+    <ldiv>
+      <marker>(4)</marker>
+    </ldiv>
+    <location value="60"/>
+    <location value="317"/>
+    <location value="318"/>
+    <location value="325"/>
+    <![CDATA[e · F ind i eLc ⊂ F ind i-1 eLc for c > 0 and e · F ind i Lc ⊂ F ind i-1Lc for c > 1.]]>
+    <ldiv>
+      <marker>(5)</marker>
+    </ldiv>
+    <location value="60"/>
+    <location value="329"/>
+    <location value="452"/>
+    <location value="346"/>
+    Assume v is a highest weight vector with respect to the sl2 triple {e, f, h} and v ∈ F ind j Lc \F ind j-1Lc. Then for i ≥ 0 such that f iv ̸= 0, we have f i v ∈ F ind j+iLc \ F ind j+i-1 Lc. The same holds for F a in place F ind.
+  </list>
+  <text>
+    <location value="60"/>
+    <location value="352"/>
+    <location value="452"/>
+    <location value="366"/>
+    Proof. We will only prove (1) and (2). (3) and (4) can be shown by an analogous argument. (5) follows from (1)-(4).
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="366"/>
+    <location value="452"/>
+    <location value="382"/>
+    By definition, (1) is to say f · Φc((ai+1 )⊥c ) ⊂ Φc((ai+2 )⊥c ), or equivalently e · (ai+1 )⊥c ⊂ (ai+2 )⊥c . By Lemma 3.5 and equation (7): ((xi - xj)φ, ψ)c = (φ, (yi - yj)ψ)c, it suffices to show f · C[h]Wi+2 ⊂ C[h]W≥i+1 .
+  </text>
+  <formula>
+    <location value="116"/>
+    <location value="403"/>
+    <location value="396"/>
+    <location value="442"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="380"/>
+    <location value="452"/>
+    <location value="407"/>
+    <![CDATA[Recall that f = - 1 2n ∑i<j (yi - yj)2 . We write ˜∇f = ( ∂f ∂xi - ∂f ∂xj )i<j and use [Gor13, Corollary 5.3] to compute that for 2 ≤ j1, · · · ji+2 ≤ n]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="433"/>
+    <location value="157"/>
+    <location value="442"/>
+    which does lie in C[h]W≥i+1 .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="442"/>
+    <location value="452"/>
+    <location value="464"/>
+    <![CDATA[Next, we prove (2) by induction. Trivially, part (2) of the lemma holds for eL1/n for all n > 1. Now for c = m/n where m > 1 we assume the statement holds for all (m′ , n′ ) ≺ (m, n). For eLc we may assume c > 1 otherwise we take eL1/c given axiom (1) for F ind . Thus we only need to prove the statement for Lc.]]>
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    10
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="73"/>
+    <location value="43"/>
+    <location value="452"/>
+    <location value="67"/>
+    Take ∑ ξk ⊗ ηk ∈ Hcδe- ⊗e-Hce- eLc-1 so that ξk ∈ FαHcδe- and ηk ∈ F ind β eLc-1 and α + β ≤ i. Apply
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="78"/>
+    <location value="452"/>
+    <location value="86"/>
+    Here [Φc(p2), ξi] ∈ Fα+1 and Φc(p2)ηi ∈ F ind α+1 by the inductive hypothesis. Hence (2) of the lemma follows.
+  </text>
+  <formula>
+    <location value="60"/>
+    <location value="56"/>
+    <location value="356"/>
+    <location value="83"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="98"/>
+    <location value="310"/>
+    <location value="107"/>
+    Corollary 3.14. (1) e(F alg i Lc) ⊂ F alg i Lc and e(F ind′ i Lc) ⊂ F ind′ i Lc.
+  </text>
+  <list class="ordered">
+    <ldiv>
+      <marker>(2)</marker>
+    </ldiv>
+    <location value="60"/>
+    <location value="112"/>
+    <location value="242"/>
+    <location value="121"/>
+    f(F alg i Lc) ⊂ F alg i Lc and f(F ind′ i Lc) ⊂ F ind′ i Lc.
+    <ldiv>
+      <marker>(3)</marker>
+    </ldiv>
+    <location value="60"/>
+    <location value="125"/>
+    <location value="254"/>
+    <location value="134"/>
+    Φc(F alg i Lc) = F alg i Lc and Φc(F ind′ i Lc) = F ind′ i Lc.
+  </list>
+  <text>
+    <location value="60"/>
+    <location value="139"/>
+    <location value="452"/>
+    <location value="157"/>
+    (4) Assume v is a highest weight vector under the sl2 triple {e, f, h} and v ∈ F ind′ j Lc \ F ind′ j-1 Lc. Then for i ≥ 0 such that f i v ̸= 0, f i v ∈ F ind′ j Lc \ F ind′ j-1 Lc. The same holds for F alg in place F ind′ .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="163"/>
+    <location value="452"/>
+    <location value="192"/>
+    Proof. Notice that e · Lc(k) ⊂ Lc(k + 2) while f · Lc ⊂ Lc(k - 2). Hence (1) and (2) of the corollary follow from Lemma 3.13 and the fact that F alg is the Kazhdan filtrations associated to F a and F ind′ is the Kazhdan filtrations associated to F ind. (3) follows from (1) and (2) plus Lemma 3.3. (4) follows from (1),(2) and (3).
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="202"/>
+    <location value="284"/>
+    <location value="210"/>
+    3.3 Some first relations between F a and F ind
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="215"/>
+    <location value="452"/>
+    <location value="237"/>
+    It is discussed in [GORS14, Theorem 4.8] that F alg is compatible with (15) and (17). It is not hard to see that F a is also compatible with (15) and (17): According to [CEE09, 8.2] the isomorphism eL mn ∼= eL nm can be defined by (up to scalars)
+  </text>
+  <formula>
+    <location value="198"/>
+    <location value="239"/>
+    <location value="314"/>
+    <location value="246"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="250"/>
+    <location value="452"/>
+    <location value="265"/>
+    which is clearly a filtered homomorphism under F a . Also, the following lemma shows that F a is compatible with (17):
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="267"/>
+    <location value="303"/>
+    <location value="291"/>
+    Lemma 3.15. δ ((ai )⊥c )W ⊂ (ai )⊥ and Φc(δ) ((ai )⊥)sign ⊂ (ai )⊥.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="282"/>
+    <location value="452"/>
+    <location value="327"/>
+    Proof. We will only show that δ ((ai )⊥)W ⊂ (ai )⊥. The proof of the other statement is similar. Assume there exists φ ∈ C[h]Wi and ψ ∈ ((ai )⊥)W such that Φc(φ)(δψ) ̸= 0. Then since Φc(φ)(δψ) ∈ C[h]sign = δC[h]W , which intersects Hc = a⊥ only at {0}, there exists some symmetric polynomial η (possibly constant) satisfying Φc(η)Φc(φ)(δψ) = δ. From the proof of Lemma 2.6, we see that Φc(δ)δ ̸= 0. As a result, Φc(δηφ)(δψ) is a nonzero constant. As a result,
+  </text>
+  <formula>
+    <location value="161"/>
+    <location value="335"/>
+    <location value="452"/>
+    <location value="342"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="349"/>
+    <location value="452"/>
+    <location value="363"/>
+    where the second identity is proved in [DdJO94, Corollary 4.5]. This contradicts the assumption that ψ ∈ (ai )⊥c . Therefore Φc(φ)(δψ) ̸= 0 and the first statement follows from Lemma 3.5.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="369"/>
+    <location value="177"/>
+    <location value="376"/>
+    Our ultimate goal is to show
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="382"/>
+    <location value="280"/>
+    <location value="390"/>
+    <![CDATA[Theorem 3.16. When c > 1, for all i ≥ 0, F ind i Lc = F a i Lc.]]>
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="395"/>
+    <location value="246"/>
+    <location value="402"/>
+    The containment in one direction is immediate:
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="408"/>
+    <location value="221"/>
+    <location value="416"/>
+    <![CDATA[Lemma 3.17. When c > 1, F ind i Lc ⊂ F a i Lc]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="421"/>
+    <location value="452"/>
+    <location value="448"/>
+    Proof. We do induction on c with respect to the same order as in the proof of Lemma 3.13. Assume F ind i Lc′ ⊂ F a i Lc′ holds for all c′ ≺ c under the order (18). Take ∑k ξk ⊗ ηk ∈ Hcδe- ⊗e-Hce- eLc-1 so that ξk ∈ F ord α Hcδe- and ηk ∈ F ind β eLc-1 and α + β ≤ i. We shall show (ξk ⊗ ηk) ⊥c Φc(ai+1 ).
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    11
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="452"/>
+    <location value="62"/>
+    By Lemma 3.5, it is sufficient to show that pji+1 · · · pj1 (ξk ⊗ ηk) = 0 for 2 ≤ j1, · · · ji+1 ≤ n. For this, we compute that
+  </text>
+  <formula>
+    <location value="141"/>
+    <location value="70"/>
+    <location value="371"/>
+    <location value="116"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="123"/>
+    <location value="452"/>
+    <location value="137"/>
+    Notice that [pji+1 [· · · [pjα+1 , [pjα , [pjα-1 , [· · · [pjℓ+1 , ξk] · · · ] ∈ Fα-i+ℓ-1 when α - i + ℓ - 1 ≥ 0 and equals to 0 otherwise.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="137"/>
+    <location value="452"/>
+    <location value="154"/>
+    On the other hand, by the induction hypothesis, ηk ⊥ Φc(aβ+1 )σc-1. As a result, pjℓ · · · pj1 ηk ∈ F a β-ℓ eLc-1 when ℓ ≤ β and equals to 0 otherwise.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="154"/>
+    <location value="452"/>
+    <location value="168"/>
+    Since α + β ≤ i, we see that either [pji+1 [· · · [pjα+1 , [pjα , [pjα-1 , [· · · [pjℓ+1 , ξk] · · · ] = 0 or pjℓ · · · pj1 ηk = 0 and the lemma follows.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="174"/>
+    <location value="452"/>
+    <location value="189"/>
+    This gives a different proof of [GORS14, Theorem 4.8]. To show the opposite containment, our idea is to do induction on i. For the base case:
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="194"/>
+    <location value="224"/>
+    <location value="202"/>
+    <![CDATA[Lemma 3.18. When c > 1, F ind 0 Lc = F a 0 Lc.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="207"/>
+    <location value="321"/>
+    <location value="215"/>
+    Proof. It suffices to show F ind 0 Lc ⊃ F a 0 Lc. Under the isomorphism (16),
+  </text>
+  <formula>
+    <location value="84"/>
+    <location value="221"/>
+    <location value="428"/>
+    <location value="232"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="239"/>
+    <location value="108"/>
+    <location value="246"/>
+    is mapped to
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="280"/>
+    <location value="329"/>
+    <location value="286"/>
+    This recovers [GORS14, Corollary 4.11] from a different point of view.
+  </text>
+  <formula>
+    <location value="137"/>
+    <location value="250"/>
+    <location value="375"/>
+    <location value="284"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="292"/>
+    <location value="452"/>
+    <location value="334"/>
+    Example 3.19. (See Figure 1) Consider L 43 whose dimension is 43-1 = 16. We compute F a , F ind, F alg on L 4 3 . In this case, Hc = Htriv c ⊕ (Hst c )⊕2 ⊕ Hsign c . Inside, (Hst c )⊕2 = 〈ξ1, ξ2〉 ⊕ 〈α1, α2〉 where ξi = xi - xi+1 and αi = (yi - yi+1)δ. By Lemma 3.18, we have F ind 0 Lc = F a 0 Lc = 〈Φc(1), Φc(ξi), Φc(αi), Φc(δ)〉. Since Φc(1), Φc(ξi), Φc(αi), Φc(δ) are all highest weight vectors under the sl2 triple {e, f, h}, Lemma 3.13 tells us that f i (v) ∈ F ind i Lc ∩ F a i Lc for any v ∈ F a 0 Lc.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="334"/>
+    <location value="452"/>
+    <location value="371"/>
+    It remains to determine where p3 belongs to. Since p3 ∈ (a2 )⊥c and is not c-harmonic, Φc(p3) ∈ F a 1 Lc. On the other hand, by Lemma 3.1, p3 = 19 ∑2i=1 (xi - xi+1)(yi - yi+1)p3. Because (yi - yi+1)p3 ∈ Hc, we conclude that Φc(p3) = 19 ∑2i=1 (yi - yi+1)Φc((yi - yi+1)p3) ∈ F ind 1 Lc.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="373"/>
+    <location value="322"/>
+    <location value="381"/>
+    3.3.1 Orthogonal lifts and the orthogonal complement of I W c-1
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="385"/>
+    <location value="452"/>
+    <location value="418"/>
+    The product Hc · C[h]W≤i denotes the vector space generated by all hψ with h ∈ Hc and ψ ∈ C[h]W≤i . Since Hc · C[h]W≤i ∼= C[h]/ai+1 , there is a unique hψ ∈ Lc so that hψ ∈ (ai+1 )⊥c and hψ ≡ hψ modulo ai+1 . We will use this notation frequently from now on. In the sequel, all polynomials will be homogeneous. Write (aj )⊥c j-1 := (aj )⊥c ∩ aj-1 . Then when j ̸= j ′
+  </text>
+  <formula>
+    <location value="215"/>
+    <location value="424"/>
+    <location value="297"/>
+    <location value="434"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="440"/>
+    <location value="213"/>
+    <location value="450"/>
+    Inside (aj+1 )⊥c j , consider the subspace
+  </text>
+  <formula>
+    <location value="183"/>
+    <location value="456"/>
+    <location value="452"/>
+    <location value="465"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    12
+  </page_footer>
+  <page_break/>
+  <picture>
+    <location value="88"/>
+    <location value="48"/>
+    <location value="423"/>
+    <location value="166"/>
+    <caption>
+      <location value="86"/>
+      <location value="176"/>
+      <location value="426"/>
+      <location value="183"/>
+      Figure 1: Filtrations from example 3.19 where the numbers at the bottom indicate h-weights
+    </caption>
+    <text>
+      <location value="110"/>
+      <location value="160"/>
+      <location value="117"/>
+      <location value="166"/>
+      -3
+    </text>
+    <text>
+      <location value="157"/>
+      <location value="160"/>
+      <location value="164"/>
+      <location value="166"/>
+      -2
+    </text>
+    <text>
+      <location value="205"/>
+      <location value="160"/>
+      <location value="212"/>
+      <location value="166"/>
+      -1
+    </text>
+    <text>
+      <location value="254"/>
+      <location value="160"/>
+      <location value="258"/>
+      <location value="166"/>
+      0
+    </text>
+    <text>
+      <location value="301"/>
+      <location value="160"/>
+      <location value="305"/>
+      <location value="166"/>
+      1
+    </text>
+    <text>
+      <location value="348"/>
+      <location value="160"/>
+      <location value="353"/>
+      <location value="166"/>
+      2
+    </text>
+    <text>
+      <location value="396"/>
+      <location value="160"/>
+      <location value="400"/>
+      <location value="166"/>
+      3
+    </text>
+    <text>
+      <location value="111"/>
+      <location value="123"/>
+      <location value="115"/>
+      <location value="130"/>
+      1
+    </text>
+    <text>
+      <location value="204"/>
+      <location value="122"/>
+      <location value="212"/>
+      <location value="129"/>
+      p2
+    </text>
+    <text>
+      <location value="252"/>
+      <location value="122"/>
+      <location value="259"/>
+      <location value="129"/>
+      p3
+    </text>
+    <text>
+      <location value="299"/>
+      <location value="122"/>
+      <location value="307"/>
+      <location value="130"/>
+      p22
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="122"/>
+      <location value="401"/>
+      <location value="130"/>
+      p32
+    </text>
+    <text>
+      <location value="158"/>
+      <location value="104"/>
+      <location value="163"/>
+      <location value="111"/>
+      ξi
+    </text>
+    <text>
+      <location value="248"/>
+      <location value="104"/>
+      <location value="262"/>
+      <location value="111"/>
+      ξip2
+    </text>
+    <text>
+      <location value="343"/>
+      <location value="104"/>
+      <location value="357"/>
+      <location value="112"/>
+      ξip22
+    </text>
+    <text>
+      <location value="204"/>
+      <location value="85"/>
+      <location value="212"/>
+      <location value="92"/>
+      αi
+    </text>
+    <text>
+      <location value="295"/>
+      <location value="85"/>
+      <location value="311"/>
+      <location value="92"/>
+      αip2
+    </text>
+    <text>
+      <location value="254"/>
+      <location value="68"/>
+      <location value="257"/>
+      <location value="75"/>
+      δ
+    </text>
+    <text>
+      <location value="291"/>
+      <location value="49"/>
+      <location value="306"/>
+      <location value="57"/>
+      F alg
+    </text>
+    <text>
+      <location value="296"/>
+      <location value="54"/>
+      <location value="299"/>
+      <location value="58"/>
+      0
+    </text>
+    <text>
+      <location value="357"/>
+      <location value="65"/>
+      <location value="372"/>
+      <location value="73"/>
+      F alg
+    </text>
+    <text>
+      <location value="362"/>
+      <location value="70"/>
+      <location value="366"/>
+      <location value="74"/>
+      1
+    </text>
+    <text>
+      <location value="404"/>
+      <location value="84"/>
+      <location value="419"/>
+      <location value="91"/>
+      F alg
+    </text>
+    <text>
+      <location value="410"/>
+      <location value="88"/>
+      <location value="413"/>
+      <location value="92"/>
+      2
+    </text>
+    <text>
+      <location value="407"/>
+      <location value="139"/>
+      <location value="417"/>
+      <location value="146"/>
+      F a
+    </text>
+    <text>
+      <location value="412"/>
+      <location value="143"/>
+      <location value="416"/>
+      <location value="147"/>
+      0
+    </text>
+    <text>
+      <location value="286"/>
+      <location value="141"/>
+      <location value="296"/>
+      <location value="148"/>
+      F a
+    </text>
+    <text>
+      <location value="291"/>
+      <location value="145"/>
+      <location value="295"/>
+      <location value="149"/>
+      1
+    </text>
+    <text>
+      <location value="224"/>
+      <location value="143"/>
+      <location value="234"/>
+      <location value="150"/>
+      F a
+    </text>
+    <text>
+      <location value="230"/>
+      <location value="147"/>
+      <location value="233"/>
+      <location value="151"/>
+      2
+    </text>
+  </picture>
+  <text>
+    <location value="60"/>
+    <location value="197"/>
+    <location value="452"/>
+    <location value="238"/>
+    We can go through the Gram-Schmidt process to obtain an orthogonal basis under the nondegenerate form (-, -)c-1 on ((Ic-1)⊥c ∩ (aj+1 )⊥c j )W (mod Ic), which we denote by { ̂ ψ}. Also, we take an orthogonal basis {̂h} of Hc such that ̂h = ̂ P δ with ̂ P ∈ C[y1 - y2, . . . , yn-1 - yn] depending on ̂h. Define Sj,⊥c = 〈hψ ∈ (aj+1 )⊥c j |h ∈ Hc, ψ ∈ (I ⊥c c-1 )W 〉.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="237"/>
+    <location value="413"/>
+    <location value="245"/>
+    Lemma 3.20. For any integer j ≥ 0, suppose F ind j eLc-1 = F a j eLc-1. Then Φc(Sj,⊥c ) ⊂ F ind j Lc.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="247"/>
+    <location value="452"/>
+    <location value="275"/>
+    Proof. For orthogonal basis elements ̂ ψ of ((Ic-1)⊥c ∩ (aj+1 )⊥c j )W and ̂h = ̂ P δ of Hc chosen as above, we claim the following
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="285"/>
+    <location value="452"/>
+    <location value="363"/>
+    (b) Φc( ̂ P (δ ̂ (c) For any pair ( ̂ h′ , ̂ ψ′ ), ( ̂ P (δ ̂ ψ), ̂ h′ ̂ ψ′ )c ̸= 0 if and only if ̂ h′ = ̂h and ̂ ψ′ = ̂ ψ. Here (a) holds because δ ̂ ψ ∈ (aj+1 )⊥c by Lemma 3.15 and so does ̂ P (δ ̂ ψ). For (b), by Lemma 3.3, Φc(δ ̂ ψ) = Φc(δ ̂ ψ)βc for some nonzero highest weight vector βc in Lc, which is mapped to Φc-1( ̂ ψ)βc-1 for some nonzero highest weight vector βc-1 in Lc-1 under the isomorphism e-Lc ∼= δeLc-1. The element Φc-1( ̂ ψ)βc-1 lies in F a j eLc-1 and hence belongs to F ind j Lc-1 by the assumption ψ).
+  </text>
+  <list>
+    <ldiv/>
+    <location value="60"/>
+    <location value="271"/>
+    <location value="151"/>
+    <location value="295"/>
+    (a) ̂ P(δ ̂ ψ) ∈ (aj+1 )⊥c . ψ)) ∈ F ind j Lc.
+  </list>
+  <text>
+    <location value="60"/>
+    <location value="349"/>
+    <location value="452"/>
+    <location value="390"/>
+    of the lemma. Therefore so does Φc( ̂ P (δ ̂ ψ)) = Φc( ̂ P )Φc(δ ̂ To show (c), notice that Φc(δ ̂ ψ′ )(δ ̂ ψ) = (δ, δ)c( ̂ ψ′ , ̂ ψ)c-1 ̸= 0 if and only if ̂ ψ = ̂ ψ′ . Therefore Φc( ̂ ψ′ )(δ ̂ ψ) ̸= 0 if and only if ̂ ψ′ , in which case
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="395"/>
+    <location value="452"/>
+    <location value="419"/>
+    As a consequence, {Φc( ̂ P (δ ̂ ψ))} forms a new basis of Φc(Sj,⊥c ) that is contained in F ind j Lc. Hence the lemma follows.
+  </text>
+  <formula>
+    <location value="89"/>
+    <location value="366"/>
+    <location value="423"/>
+    <location value="404"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="416"/>
+    <location value="215"/>
+    <location value="425"/>
+    Lemma 3.21. Sj,⊥c = (Sj)⊥c ∩ (aj+1 )⊥c j .
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="431"/>
+    <location value="452"/>
+    <location value="464"/>
+    Proof. By Lemma 2.7, Sj,⊥c and Sj together span (aj+1 )⊥c j . Therefore we only need to show Sj,⊥c ⊂ (Sj)⊥c ∩ (aj+1 )⊥c j . To do so, by the proof of Lemma 3.20, it suffices to show that ( ̂ P (δ ̂ ψ), hφ)c = 0 for all hφ ∈ (aj+1 )⊥c j such that h ∈ Hc and φ ∈ I W c-1.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    13
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="46"/>
+    <location value="452"/>
+    <location value="89"/>
+    Because of Lemma 2.4, we have that ( ̂ P (δ ̂ ψ), hφ)c = (δ ̂ ψ, Φc( ̂ P )hφ)c is nonzero if and only if there exists some φ◦ ∈ C[h]W so that (δ ̂ ψ, δφ◦ )c = (δ ̂ ψ, Φc( ̂ P )hφ)c. By Lemma 2.4, δφ◦ ∈ I sign c-1 . Moreover, note that I sign c-1 = δI W c-1 and hence φ◦ ∈ Ic-1. We conclude the lemma by
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="107"/>
+    <location value="180"/>
+    <location value="113"/>
+    3.3.2 Criteria for induction
+  </heading>
+  <formula>
+    <location value="185"/>
+    <location value="89"/>
+    <location value="327"/>
+    <location value="113"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="118"/>
+    <location value="452"/>
+    <location value="133"/>
+    Lemma 3.20 tells us that we can show F ind = F a on Sj,⊥c by induction on c. As for Sj, with doing induction on indexes of the filtrations in question, we prove Proposition 3.23.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="137"/>
+    <location value="353"/>
+    <location value="145"/>
+    Lemma 3.22. (i) The quotient map ∪jSj,⊥c → Lc/(I W c-1 ) is an isomorphism.
+  </text>
+  <formula>
+    <location value="64"/>
+    <location value="148"/>
+    <location value="327"/>
+    <location value="157"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="157"/>
+    <location value="452"/>
+    <location value="181"/>
+    Proof. (i) follows directly from the definition of Sj,⊥c . To see (ii), note that (Lc/(I W c-1))W = eLc/I W c-1 = eLc-1 and so by Lemma 2.7,
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="188"/>
+    <location value="297"/>
+    <location value="197"/>
+    Moreover, F ord 0 (Hce-) ∼= C[x1, · · · , xn]. It remains to notice that
+  </text>
+  <formula>
+    <location value="199"/>
+    <location value="174"/>
+    <location value="313"/>
+    <location value="198"/>
+  </formula>
+  <formula>
+    <location value="137"/>
+    <location value="200"/>
+    <location value="375"/>
+    <location value="208"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="212"/>
+    <location value="438"/>
+    <location value="220"/>
+    Proposition 3.23. For j ≥ 1, suppose F ind j-1Lc = F a j-1 Lc. Then the following statements are equivalent
+  </text>
+  <list>
+    <ldiv/>
+    <location value="67"/>
+    <location value="224"/>
+    <location value="397"/>
+    <location value="232"/>
+    (i) For any nonzero ψ ∈ Sj and k ∈ [1, n - 1] such that (yk - yk+1)ψ /∈ (aj )⊥c , Φc(ψ) = 0.
+    <ldiv/>
+    <location value="64"/>
+    <location value="236"/>
+    <location value="389"/>
+    <location value="243"/>
+    (ii) For any nonzero φ ∈ Sj such that (yk - yk+1)φ ∈ aj for all k ∈ [1, n - 1], Φc(φ) = 0.
+    <ldiv/>
+    <location value="62"/>
+    <location value="245"/>
+    <location value="203"/>
+    <location value="270"/>
+    (iii) Φc(Sj ∩ (∑nk=1 xk(aj )⊥c )⊥c ) = 0. (iv) F ind j Sj = F a j Sj.
+  </list>
+  <text>
+    <location value="60"/>
+    <location value="273"/>
+    <location value="161"/>
+    <location value="279"/>
+    Proof. (i) ⇒ (ii) is obvious.
+  </text>
+  <list>
+    <ldiv/>
+    <location value="73"/>
+    <location value="293"/>
+    <location value="394"/>
+    <location value="317"/>
+    (iii) ⇒ (i): First of all, note that Φc(∑nk=1 xk(aj )⊥c ) is a subspace of Φc((aj+1 )⊥c ). Let
+  </list>
+  <text>
+    <location value="60"/>
+    <location value="277"/>
+    <location value="452"/>
+    <location value="301"/>
+    (ii) ⇔ (iii): The property (7) ((xi - xj)φ, ψ)c = (φ, (yi - yj)ψ)c implies that φ ∈ (∑nk=1 xk(aj )⊥c )⊥c is equivalent to (yk - yk+1)φ ⊥c (aj )⊥c .
+  </text>
+  <formula>
+    <location value="188"/>
+    <location value="308"/>
+    <location value="324"/>
+    <location value="333"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="333"/>
+    <location value="452"/>
+    <location value="339"/>
+    denote the orthogonal projection. Then because of (7), (i) is equivalent to the condition that ψ ̸= pr(ψ).
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="382"/>
+    <location value="452"/>
+    <location value="398"/>
+    <![CDATA[(i) ⇒ (iv): When Φc(ψ) is a lowest weight vector, which lies F a µ , we have already shown ψ ∈ F ind µ by Lemma 3.13. Hence below we assume Φc(ψ) is of weight ν > -µ.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="336"/>
+    <location value="452"/>
+    <location value="393"/>
+    <![CDATA[Take φ = ψ - pr(ψ). Then φ lies in ((∑nk=1 xk(aj )⊥c )⊥c ) ∩ (aj+1 )⊥c , which equals to 0 by assumption (ii). (iv) ⇒ (iii): Take φ ∈ Sj such that Φc(φ) ∈ F a j Lc = F ind j Lc with j > 0. By the definition of F ind, Φc(φ) = ∑α+β=j φα ⊗ φβ where φα ∈ F ord α Hce- and φβ ∈ F ind β eLc-1. Since the image of φ in Lc/(I W c-1) is 0, given Lemma 3.22, we may assume α > 0. As a result, Φc(φ) can be written in the form of ∑k (yk - yk+1)Φc(φk) for some Φc(φk) ∈ F ind j-1 which equals to F a j-1 by our assumption. Therefore Φc(φ) ∈ Φc(∑nk=1 xk(aj )⊥c ).]]>
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="399"/>
+    <location value="246"/>
+    <location value="406"/>
+    Then from hψ = νψ and Lemma 3.1 we deduce
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="431"/>
+    <location value="95"/>
+    <location value="438"/>
+    Therefore
+  </text>
+  <formula>
+    <location value="190"/>
+    <location value="409"/>
+    <location value="322"/>
+    <location value="432"/>
+  </formula>
+  <formula>
+    <location value="173"/>
+    <location value="438"/>
+    <location value="452"/>
+    <location value="462"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="460"/>
+    <location value="437"/>
+    <location value="468"/>
+    By assumption, Φc((yi-yj)ψ) ∈ F a j-1Lc = F ind j-1Lc and hence Φc(ψ) ∈ F ind j Lc. Thus (iv) ⇒ (i) is proved.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    14
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="47"/>
+    <location value="452"/>
+    <location value="76"/>
+    When ψ ∈ eLc, we have (yk - yk+1)ψ ∈ (aj )⊥c by Lemma 3.6. As a consequence of Proposition 3.23, to show F ind = F a we only need to consider elements in the form of ∑ hψ where ψ ∈ C[h]W and h ∈ Hc is not a constant.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="71"/>
+    <location value="452"/>
+    <location value="86"/>
+    Proposition 3.23 also suggests that: to do induction, it is sufficient to show (yk - yk+1)ψ ∈ (aj )⊥c for all k if ψ ∈ (aj+1 )⊥c . This is our goal in the next section.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="99"/>
+    <location value="421"/>
+    <location value="108"/>
+    4 The kernel of the Dunkl form and the coinvariant algebra
+  </heading>
+  <heading level="2">
+    <location value="60"/>
+    <location value="116"/>
+    <location value="232"/>
+    <location value="123"/>
+    4.1 The kernel of the Dunkl form
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="127"/>
+    <location value="452"/>
+    <location value="157"/>
+    <![CDATA[Throughout we assume c = mn > 1 for positive integer m coprime to n. Define ui to be the elementary symmetric polynomials satisfying ∏ni=1 (1 - xiz) = ∑ uiz i (put u1 = 0). Let v(c) i be the polynomials such that the formal Taylor expansion of the following equation holds:]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="174"/>
+    <location value="143"/>
+    <location value="181"/>
+    For i = 1, . . . , n, define
+  </text>
+  <formula>
+    <location value="214"/>
+    <location value="154"/>
+    <location value="298"/>
+    <location value="178"/>
+  </formula>
+  <formula>
+    <location value="85"/>
+    <location value="182"/>
+    <location value="427"/>
+    <location value="240"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="239"/>
+    <location value="183"/>
+    <location value="245"/>
+    <![CDATA[Lemma 4.1. For k < n, one has]]>
+  </text>
+  <formula>
+    <location value="156"/>
+    <location value="247"/>
+    <location value="356"/>
+    <location value="270"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="269"/>
+    <location value="281"/>
+    <location value="293"/>
+    <![CDATA[As a consequence, xki = (-1)k ∑ j1<···<jk,jℓ̸=i xj1 · · · xjk mod a.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="294"/>
+    <location value="452"/>
+    <location value="308"/>
+    <![CDATA[Proof. We do induction on k. When k = 1, it follows from x1 + x2 + · · · + xn ∈ a. When k > 1, assume the lemma is proved for integers less than k. Then by the induction hypothesis]]>
+  </text>
+  <formula>
+    <location value="126"/>
+    <location value="309"/>
+    <location value="386"/>
+    <location value="404"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="406"/>
+    <location value="108"/>
+    <location value="413"/>
+    Therefore
+  </text>
+  <formula>
+    <location value="185"/>
+    <location value="417"/>
+    <location value="452"/>
+    <location value="442"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="444"/>
+    <location value="333"/>
+    <location value="453"/>
+    According to [Gor13, (4.2)], the summand v(c-1) m in fi can be expressed by
+  </text>
+  <formula>
+    <location value="94"/>
+    <location value="459"/>
+    <location value="418"/>
+    <location value="468"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    15
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="47"/>
+    <location value="452"/>
+    <location value="63"/>
+    <![CDATA[Suppose kn < m < (k + 1)n. Then v(c-1) m-l ∈ ak for l = m - nk, · · · , n - 1, and v(c-1) m-l ∈ ak+1 when l = 0, · · · , m - nk - 1. Hence]]>
+  </text>
+  <formula>
+    <location value="195"/>
+    <location value="67"/>
+    <location value="452"/>
+    <location value="92"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="93"/>
+    <location value="407"/>
+    <location value="123"/>
+    Theorem 4.2. [Dun98, Chapter 5][CE03, Proposition 3.1][Gor13, Theorem 4.3] We have that (i) Ic = ∑i C[h]fi and ∑i Cfi form the standard permutation representation of Sn.
+  </text>
+  <formula>
+    <location value="62"/>
+    <location value="129"/>
+    <location value="302"/>
+    <location value="139"/>
+  </formula>
+  <formula>
+    <location value="64"/>
+    <location value="112"/>
+    <location value="226"/>
+    <location value="136"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="142"/>
+    <location value="452"/>
+    <location value="158"/>
+    Given the expression (22) and (iii) of Theorem 4.2, we see that Ic is contained in the ideal generated by I W c-1.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="161"/>
+    <location value="464"/>
+    <location value="178"/>
+    Remark 4.3. The generators v(c-1) m-n+1 , · · · , v(c-1) m-1 of I W c-1 form a regular sequence. As a result, dim(Lc/(I W c-1 )) = (m - n + 1) · · · (m - 1) = dim Hc · dim(eLc-1), which implies that Lc/(I W c-1) ∼= Hc ⊗C eLc-1.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="188"/>
+    <location value="156"/>
+    <location value="195"/>
+    4.2 Equality on F1
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="199"/>
+    <location value="452"/>
+    <location value="215"/>
+    In this section and the next section, we will show F ind 1 = F a 1 . In the process we will acquire all the ingredients needed for proving F ind j = F a j for j ≥ 1.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="212"/>
+    <location value="452"/>
+    <location value="249"/>
+    <![CDATA[Take a nonzero polynomial φ ∈ (a2 )⊥c ∩ a. Assume φ ≡ ∑k hkpk mod a2 for hk ∈ Hc. By Lemma 3.20 and 3.21, we may assume, in addition, pk ∈ I W c-1 mod a2 . From Theorem 4.2, we know that I W c-1 mod a2 is generated by v(c) m-n+1 , · · · , v(c) n . Therefore to have I W c-1 ̸= 0 mod a2 , the integer m has to satisfy n < m < 2n, We will assume n < m < 2n for the rest of Section 4.2 and Section 4.3.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="249"/>
+    <location value="452"/>
+    <location value="277"/>
+    Now to show F ind 1 = F alg 1 , by Lemma 3.18, Lemma 3.20 and Proposition 3.23, we only need to show that if (a lift of) φ := ∑nk=m-n+1 hkpk lying in C[h] ∩ (I W c-1 ) is such that (yi - yi+1)φ ∈ a for all i, then φ ∈ Ic. Here hm-n+1, · · · , hn ∈ Hc.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="274"/>
+    <location value="239"/>
+    <location value="281"/>
+    We know that any element in Ic has the form
+  </text>
+  <formula>
+    <location value="201"/>
+    <location value="284"/>
+    <location value="452"/>
+    <location value="308"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="309"/>
+    <location value="187"/>
+    <location value="316"/>
+    Replacing fi for i = 1, . . . , n by
+  </text>
+  <formula>
+    <location value="173"/>
+    <location value="319"/>
+    <location value="338"/>
+    <location value="329"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="333"/>
+    <location value="187"/>
+    <location value="340"/>
+    and vj for j = m - n + 1, . . . , n by
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="353"/>
+    <location value="178"/>
+    <location value="387"/>
+    we have the further expansionn∑ i=1
+  </text>
+  <formula>
+    <location value="221"/>
+    <location value="341"/>
+    <location value="291"/>
+    <location value="350"/>
+  </formula>
+  <formula>
+    <location value="179"/>
+    <location value="363"/>
+    <location value="452"/>
+    <location value="387"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="388"/>
+    <location value="445"/>
+    <location value="394"/>
+    Let R := C[h]/a be the coinvariant algebra. Using row vector multiplication, we have two linear maps
+  </text>
+  <formula>
+    <location value="190"/>
+    <location value="399"/>
+    <location value="452"/>
+    <location value="409"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="414"/>
+    <location value="181"/>
+    <location value="420"/>
+    defined by the following matrices
+  </text>
+  <formula>
+    <location value="69"/>
+    <location value="421"/>
+    <location value="452"/>
+    <location value="464"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="461"/>
+    <location value="373"/>
+    <location value="468"/>
+    We will simply write A := Am-n,n-1, B := Bm-n,n-1 when there is no ambiguity.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    16
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="43"/>
+    <location value="420"/>
+    <location value="67"/>
+    Lemma 4.4. (a) ∑nm-n+1 hkpk ∈ Ic holds if and only if ((m - n + 1)hm-n+1, · · · , nhn) ∈ Im(A).
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="58"/>
+    <location value="448"/>
+    <location value="82"/>
+    <![CDATA[(b) (yi - yi+1) ∑nk=m-n+1 hkpk ∈ a holds for all i if and only if ((m - n + 1)hm-n+1, · · · , nhn) ∈ Ker(B). Proof. by Newton's identity pk ≡ kuk mod a2, for k = 2, · · · , n. The equation]]>
+  </text>
+  <formula>
+    <location value="76"/>
+    <location value="87"/>
+    <location value="436"/>
+    <location value="111"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="113"/>
+    <location value="363"/>
+    <location value="120"/>
+    then implies ((m - n + 1)hm-n+1, · · · , nhn) = (c - 1)(φ1 · · · φn)A. This proves (a).
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="121"/>
+    <location value="308"/>
+    <location value="128"/>
+    Because pk is symmetric, by [Gor13, Corollary 5.3] we have that
+  </text>
+  <formula>
+    <location value="150"/>
+    <location value="135"/>
+    <location value="362"/>
+    <location value="142"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="144"/>
+    <location value="452"/>
+    <location value="176"/>
+    The element (yi - yi+1) ∑k hkyk is in a if and only if ∑k hk((yi - yi+1)pk) is in a. The latter element is equal to ∑k khk(xk-1 i - xk-1 i+1 ), because yi - yi-1 acts on symmetric polynomials by ∂ ∂xi - ∂ ∂xi+1 . This can be translated to
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="216"/>
+    <location value="323"/>
+    <location value="222"/>
+    We add in a new column to the matrix in the last equation to define
+  </text>
+  <formula>
+    <location value="60"/>
+    <location value="174"/>
+    <location value="464"/>
+    <location value="217"/>
+  </formula>
+  <formula>
+    <location value="137"/>
+    <location value="224"/>
+    <location value="375"/>
+    <location value="267"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="266"/>
+    <location value="452"/>
+    <location value="288"/>
+    As the last column in B′ is 0 mod a, ((m - n + 1)hm-n+1, · · · , nhn)B = 0 mod a is equivalent to ((m - n + 1)hm-n+1, · · · , nhn)B′ = 0 mod a. Finally notice that B can obtained from B′ by elementary column operations. Therefore, Ker(B) = Ker(B′ ).
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="299"/>
+    <location value="202"/>
+    <location value="306"/>
+    4.3 The coinvariant algebra
+  </heading>
+  <text>
+    <location value="73"/>
+    <location value="312"/>
+    <location value="363"/>
+    <location value="326"/>
+    In this subsection, we prove that the sequence (26) is exact at the middle term. Composing A and B gives
+  </text>
+  <formula>
+    <location value="112"/>
+    <location value="328"/>
+    <location value="400"/>
+    <location value="386"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="381"/>
+    <location value="368"/>
+    <location value="388"/>
+    <![CDATA[We will show AB = 0 mod a below, which implies Im(A) ⊂ Ker(B) for n < m < 2n.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="394"/>
+    <location value="235"/>
+    <location value="400"/>
+    <![CDATA[Lemma 4.5. For i ̸= j and k < n - 1, we have]]>
+  </text>
+  <formula>
+    <location value="120"/>
+    <location value="402"/>
+    <location value="392"/>
+    <location value="426"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="429"/>
+    <location value="452"/>
+    <location value="443"/>
+    Proof. We do induction on k. When k = 1, this follows from x1 + x2 + · · · + xn ∈ a. Assume the lemma is proved for integer less than k where k ≥ 2. By Lemma 4.1, we have
+  </text>
+  <formula>
+    <location value="161"/>
+    <location value="445"/>
+    <location value="452"/>
+    <location value="469"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    17
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="173"/>
+    <location value="55"/>
+    On the other hand, notice that
+  </text>
+  <formula>
+    <location value="72"/>
+    <location value="57"/>
+    <location value="452"/>
+    <location value="81"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="85"/>
+    <location value="247"/>
+    <location value="91"/>
+    Now by the induction hypothesis (modulo a below)
+  </text>
+  <formula>
+    <location value="65"/>
+    <location value="94"/>
+    <location value="380"/>
+    <location value="174"/>
+  </formula>
+  <formula>
+    <location value="65"/>
+    <location value="145"/>
+    <location value="447"/>
+    <location value="188"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="191"/>
+    <location value="428"/>
+    <location value="207"/>
+    Corollary 4.6. For m ≥ n, the element φij := xm-n i xn-1 j + xm-n+1 i xn-2 j + · · · + xn-1 i xm-n j is in a. Thus, AB = 0, Im(A) ⊂ Ker(B) and rank(A) + rank(B) ≤ (2n - m)n!.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="213"/>
+    <location value="395"/>
+    <location value="220"/>
+    It remains to show rank(A)+rank(B) = (2n - m)n!. We first show the following lemma.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="225"/>
+    <location value="284"/>
+    <location value="234"/>
+    Lemma 4.7. rank(A) = rank(B) and so rank(A) ≤ 2n-m 2 n!.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="239"/>
+    <location value="367"/>
+    <location value="245"/>
+    Proof. Computing the rank of A by taking the span of its column vectors we obtain
+  </text>
+  <formula>
+    <location value="111"/>
+    <location value="252"/>
+    <location value="401"/>
+    <location value="261"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="267"/>
+    <location value="328"/>
+    <location value="274"/>
+    Computing the rank of B by taking the span of its row vectors we obtain
+  </text>
+  <formula>
+    <location value="110"/>
+    <location value="280"/>
+    <location value="402"/>
+    <location value="289"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="296"/>
+    <location value="175"/>
+    <location value="302"/>
+    As a result, rank(A) =rank(B).
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="307"/>
+    <location value="451"/>
+    <location value="323"/>
+    It remains to show rank(A) ≥ 2n-m 2 n!. Write Vi := R(xn-1 i , · · · xm-n i ), the R-submodule in R2n-m generated by the i-th row vector of A. Then rank(A) = rank(B) = dimC(V1 + · · · + Vn).
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="323"/>
+    <location value="452"/>
+    <location value="338"/>
+    From now on, let Ri denote the coinvariant algebra of i variables and Imn(xn-1 i ) := Im(xn-1 i , Rn → Rn). Note that the composition
+  </text>
+  <formula>
+    <location value="185"/>
+    <location value="339"/>
+    <location value="327"/>
+    <location value="351"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="353"/>
+    <location value="420"/>
+    <location value="362"/>
+    is an isomorphism and Rn/Imn(xi) ∼= Rn-1. Let ιi : Imn(xn-1 i ) → Rn-1 denote this isomorphism.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="369"/>
+    <location value="452"/>
+    <location value="385"/>
+    When m = 2n - 1, Vi = Ker(xi) = Im(xn-1 i ) and from the discussion above we deduce that dim(Vi) = (n - 1)! and dim(Vi ∩ Vj) = (n - 2)! when 1 ≤ i, j ≤ n and i ̸= j. In general:
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="361"/>
+    <location value="339"/>
+    <location value="370"/>
+    Then ι1(Imn(xn-1 1 ) ∩ Imn(xn-1 2 )) = Kern-1(x2) = Imn-1(xn-2 2 ) ∼= Rn-2.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="391"/>
+    <location value="308"/>
+    <location value="397"/>
+    <![CDATA[Lemma 4.8. · When n < m < 2n, dim(Vi) = (2n - m)(n - 1)!]]>
+  </text>
+  <list>
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="403"/>
+    <location value="308"/>
+    <location value="410"/>
+    When 1 ≤ i, j ≤ n and i ̸= j, dim(Vi ∩ Vj) = (2n - m)(n - 2)!
+  </list>
+  <text>
+    <location value="60"/>
+    <location value="415"/>
+    <location value="438"/>
+    <location value="424"/>
+    Proof. Define an operator Ji : R2n-m n → R2n-m n given by the following matrix using row multiplication
+  </text>
+  <formula>
+    <location value="184"/>
+    <location value="425"/>
+    <location value="328"/>
+    <location value="476"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    18
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="46"/>
+    <location value="452"/>
+    <location value="83"/>
+    For example Ji = xi when m = 2n - 1. Then Vi = Ker(Ji) ∼= Ker(x2n-m i ) is of dimension (2n - m)(n - 1)!. Let (Ji Jj.) denote concatenation of the matrices Ji and Jj. When i ̸= j, dim(Vi ∩Vj) = dim Ker (Ji Jj.) Using elementary matrix transformations, (Ji Jj ) can be transformed into
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="109"/>
+    <location value="292"/>
+    <location value="133"/>
+    Therefore, dim Ker (Ji Jj ) = dim Ker(x2n-m i xi - xj x2n-m j Since (xi - xj)|(x2n-m i - x2n-m j ), we get
+  </text>
+  <formula>
+    <location value="164"/>
+    <location value="72"/>
+    <location value="348"/>
+    <location value="116"/>
+  </formula>
+  <text>
+    <location value="292"/>
+    <location value="114"/>
+    <location value="298"/>
+    <location value="121"/>
+    ).
+  </text>
+  <formula>
+    <location value="159"/>
+    <location value="136"/>
+    <location value="353"/>
+    <location value="145"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="149"/>
+    <location value="320"/>
+    <location value="176"/>
+    Without loss of generality, we may assume i = 1 and j = 2. By Lemma 4.9 below, one has Ker(x1 - x2) = ∑n-1 j=1 ψjRn-2 where
+  </text>
+  <formula>
+    <location value="132"/>
+    <location value="170"/>
+    <location value="380"/>
+    <location value="179"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="182"/>
+    <location value="452"/>
+    <location value="207"/>
+    In particular, ψm-n, ψm-n+1, · · · , ψn-1 ∈ Ker(x2n-m 1 ). Since multiplication by x2n-m 1 preserves the basis xa1 1 xa2 2 · · · xan-1 n-1 (0 ≤ ai ≤ n - i) (possibly sending some elements to 0), we conclude that
+  </text>
+  <formula>
+    <location value="144"/>
+    <location value="211"/>
+    <location value="368"/>
+    <location value="220"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="223"/>
+    <location value="408"/>
+    <location value="232"/>
+    and so dim(V1 ∩ V2) = dim Ker(J1 J2) = dim(Ker(x2n-m 1 ) ∩ Ker(x1 - x2)) = (2n - m)(n - 2)!.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="235"/>
+    <location value="441"/>
+    <location value="245"/>
+    Lemma 4.9. Let Rn-2 ⊂ Rn be generated by xa3 3 xa4 4 · · · xan-1 n-1 , 0 ≤ ai ≤ n - i. For 1 ≤ j ≤ n - 1, write
+  </text>
+  <formula>
+    <location value="162"/>
+    <location value="249"/>
+    <location value="349"/>
+    <location value="259"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="260"/>
+    <location value="235"/>
+    <location value="283"/>
+    Then ∑n-1 j=1 ψjRn-2 = Ker(x1 - x2, Rn → Rn). Proof. We compute
+  </text>
+  <formula>
+    <location value="91"/>
+    <location value="287"/>
+    <location value="420"/>
+    <location value="318"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="322"/>
+    <location value="272"/>
+    <location value="329"/>
+    The element in the last line belongs to a by Corollary 4.6.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="328"/>
+    <location value="452"/>
+    <location value="345"/>
+    Next, consider the basis xa1 1 · · · xan-1 n-1 ordered by lexicographic order on the powers. With respect to this basis, multiplication by x1 can be expressed by
+  </text>
+  <formula>
+    <location value="235"/>
+    <location value="350"/>
+    <location value="276"/>
+    <location value="358"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="363"/>
+    <location value="242"/>
+    <location value="370"/>
+    where Ik stands for the k × k identity matrix and
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="419"/>
+    <location value="210"/>
+    <location value="425"/>
+    Multiplication by x2 can be expressed by
+  </text>
+  <formula>
+    <location value="201"/>
+    <location value="370"/>
+    <location value="310"/>
+    <location value="421"/>
+  </formula>
+  <formula>
+    <location value="190"/>
+    <location value="426"/>
+    <location value="321"/>
+    <location value="476"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    19
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="451"/>
+    <location value="55"/>
+    Observe that, using elementary row operations, the following matrix that represents multiplication by x2 -x1
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="106"/>
+    <location value="141"/>
+    <location value="112"/>
+    can be transformed to
+  </text>
+  <formula>
+    <location value="180"/>
+    <location value="56"/>
+    <location value="331"/>
+    <location value="107"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="154"/>
+    <location value="209"/>
+    <location value="160"/>
+    By column operations we transform it to
+  </text>
+  <formula>
+    <location value="177"/>
+    <location value="107"/>
+    <location value="334"/>
+    <location value="157"/>
+  </formula>
+  <formula>
+    <location value="188"/>
+    <location value="162"/>
+    <location value="324"/>
+    <location value="212"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="211"/>
+    <location value="381"/>
+    <location value="218"/>
+    Since rank(N n-1) = 1, we see dim(Ker(x1 - x2)) = (n - 1)(n - 2)!. The lemma follows.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="224"/>
+    <location value="308"/>
+    <location value="231"/>
+    Lemma 4.10. dim(V1 ∩ (V2 + · · · + Vi)) ≤ (i - 1)(2n - m)(n - 2)!.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="237"/>
+    <location value="452"/>
+    <location value="251"/>
+    Proof. Define Ji as in the proof of Lemma 4.8 and for β ≥ 2 put J[2,β] = J2J3 · · · Jβ. Consider the following short exact sequences:
+  </text>
+  <formula>
+    <location value="131"/>
+    <location value="258"/>
+    <location value="381"/>
+    <location value="267"/>
+  </formula>
+  <formula>
+    <location value="307"/>
+    <location value="273"/>
+    <location value="313"/>
+    <location value="278"/>
+  </formula>
+  <formula>
+    <location value="79"/>
+    <location value="275"/>
+    <location value="433"/>
+    <location value="293"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="296"/>
+    <location value="452"/>
+    <location value="317"/>
+    0 → [(V1 ∩ (V2 + · · · + Vi))J[2,i-2]] ∩ Vi → (V1 ∩ (V2 + · · · + Vi))J[2,i-2] Ji-1 ---→ (V1 ∩ (V2 + · · · + Vi))J[2,i-1] → 0. We claim that when j = 1, 2, . . . , i - 1
+  </text>
+  <formula>
+    <location value="126"/>
+    <location value="324"/>
+    <location value="452"/>
+    <location value="331"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="337"/>
+    <location value="452"/>
+    <location value="352"/>
+    First of all, Ker(J[2,j])J[2,j-1] ⊂ Ker(Jj) = Vj, from which the second containment follows. As for the first containment, take v1 = v2 + · · · + vi ∈ V1 ∩ (V2 + · · · + Vi) where vj ∈ Vj for all j. If v1J[2,j-1] ∈ Vj, then
+  </text>
+  <formula>
+    <location value="209"/>
+    <location value="359"/>
+    <location value="303"/>
+    <location value="366"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="372"/>
+    <location value="452"/>
+    <location value="387"/>
+    i.e. vj+1 + · · · + vi ∈ Ker(J[2,j]). As a result, v1 ∈ V1 ∩ (V2 + · · · + Vj + Ker(J[2,j])) = V1 ∩ Ker(J[2,j]) and v1J[2,j-1] ∈ [V1 ∩ Ker(J[2,j])]J[2,j-1]. Hence the claim is proved.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="388"/>
+    <location value="296"/>
+    <location value="394"/>
+    As a consequence of the short exact sequences and the claim,
+  </text>
+  <formula>
+    <location value="114"/>
+    <location value="401"/>
+    <location value="452"/>
+    <location value="428"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="434"/>
+    <location value="286"/>
+    <location value="441"/>
+    The last line equals to (i - 1)(2n - m)(n - 2)! by Lemma 4.8.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="447"/>
+    <location value="277"/>
+    <location value="453"/>
+    Proposition 4.11. We have a vector space decomposition:
+  </text>
+  <formula>
+    <location value="166"/>
+    <location value="459"/>
+    <location value="452"/>
+    <location value="468"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    20
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="132"/>
+    <location value="55"/>
+    Proof. We compute
+  </text>
+  <formula>
+    <location value="75"/>
+    <location value="62"/>
+    <location value="437"/>
+    <location value="125"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="130"/>
+    <location value="453"/>
+    <location value="159"/>
+    Here the second equality follows from Lemma 4.8 and the third equality follows from Lemma 4.10. By Corollary 4.7, we conclude that dim(V1 + · · · + Vn) = 2n-m 2 n!. Therefore, (31) is actually an equality for i = 1, · · · , n, the inclusions (30) are equalities. Thus the short exact sequences in the proof of Lemma 4.10 yields (32). □
+  </text>
+  <formula>
+    <location value="60"/>
+    <location value="165"/>
+    <location value="377"/>
+    <location value="182"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="186"/>
+    <location value="132"/>
+    <location value="193"/>
+    Proof. We compute
+  </text>
+  <formula>
+    <location value="60"/>
+    <location value="201"/>
+    <location value="456"/>
+    <location value="249"/>
+  </formula>
+  <formula>
+    <location value="134"/>
+    <location value="242"/>
+    <location value="297"/>
+    <location value="253"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="259"/>
+    <location value="452"/>
+    <location value="273"/>
+    Remark 4.13. The dimension count of Corollary 4.12 implies that Im(A) = Ker(B) is a Lagrangian subspace in H∗ (B)⊕(2n-m) (where B is the flag variety) with respect to the Poincare form defined by
+  </text>
+  <formula>
+    <location value="189"/>
+    <location value="279"/>
+    <location value="323"/>
+    <location value="287"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="290"/>
+    <location value="452"/>
+    <location value="314"/>
+    Corollary 4.14. If ∑ hkpk ∈ Hc ·(I W c-1 ∩C[h]W1 ) and (yi -yi+1)(∑ hkpk) ∈ a holds for all i, then ∑ hkpk ∈ Ic.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="315"/>
+    <location value="213"/>
+    <location value="322"/>
+    Proof. By Lemma 4.4 and Corollary 4.12.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="328"/>
+    <location value="266"/>
+    <location value="336"/>
+    <![CDATA[Corollary 4.15. We have F ind 1 Lc = F a 1 Lc for all c > 1.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="341"/>
+    <location value="452"/>
+    <location value="364"/>
+    Proof. Lemma 3.17 says F ind 1 Lc ⊂ F a 1 Lc. Lemma 3.18 guarantees that the assumptions of Lemma 3.20 and Proposition 3.23 hold. Lemma 3.20 implies Φc(S1,⊥c ) ⊂ F ind 1 Lc. Corollary 4.14 implies part (iii) of Proposition 3.23 and therefore Φc(S1) ⊂ F ind 1 Lc. □
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="369"/>
+    <location value="452"/>
+    <location value="408"/>
+    Example 4.16. (See figure 2) Consider c = 5 3 , where dim(L) = 53-1 = 25. Based on Example 3.19, it remains to determine where p3ξi lies (recall that ξi = xi - xi+1). Note that Φc(p2)(p3ξi) ∈ estLc is of weight -2 and hence can not be symmetric. Therefore Φc(p22 )(p3ξi) must be 0 and thus p3ξi ∈ (a2 )⊥c . Since p3 ∈ I W23 , it follows from Corollary 4.12 that (yk - yk+1)(p3ξi) ∈ Hc for k = 1, 2. This is not obvious by direct computation.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="421"/>
+    <location value="278"/>
+    <location value="427"/>
+    4.3.1 Springer fiber at the minimal nilpotent orbit
+  </heading>
+  <text>
+    <location value="73"/>
+    <location value="432"/>
+    <location value="415"/>
+    <location value="439"/>
+    There is a mysterious relationship between the matrices A, B and the minimal Springer fiber.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="440"/>
+    <location value="452"/>
+    <location value="454"/>
+    Let G = SLn with Lie algebra g and B ⊂ G the Borel consisting of upper triangular matrices. Let b be the Lie algebra of B with nilpotent radical n = [b, b].
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    21
+  </page_footer>
+  <page_break/>
+  <picture>
+    <location value="71"/>
+    <location value="49"/>
+    <location value="440"/>
+    <location value="179"/>
+    <caption>
+      <location value="85"/>
+      <location value="189"/>
+      <location value="427"/>
+      <location value="196"/>
+      Figure 2: Filtrations from example 4.16 where the numbers on the bottom indicate h-weights
+    </caption>
+    <text>
+      <location value="93"/>
+      <location value="173"/>
+      <location value="100"/>
+      <location value="180"/>
+      -4
+    </text>
+    <text>
+      <location value="134"/>
+      <location value="173"/>
+      <location value="141"/>
+      <location value="180"/>
+      -3
+    </text>
+    <text>
+      <location value="174"/>
+      <location value="173"/>
+      <location value="181"/>
+      <location value="180"/>
+      -2
+    </text>
+    <text>
+      <location value="214"/>
+      <location value="173"/>
+      <location value="221"/>
+      <location value="180"/>
+      -1
+    </text>
+    <text>
+      <location value="256"/>
+      <location value="173"/>
+      <location value="260"/>
+      <location value="180"/>
+      0
+    </text>
+    <text>
+      <location value="296"/>
+      <location value="173"/>
+      <location value="300"/>
+      <location value="180"/>
+      1
+    </text>
+    <text>
+      <location value="337"/>
+      <location value="173"/>
+      <location value="341"/>
+      <location value="180"/>
+      2
+    </text>
+    <text>
+      <location value="377"/>
+      <location value="173"/>
+      <location value="381"/>
+      <location value="180"/>
+      3
+    </text>
+    <text>
+      <location value="417"/>
+      <location value="173"/>
+      <location value="421"/>
+      <location value="180"/>
+      4
+    </text>
+    <text>
+      <location value="95"/>
+      <location value="129"/>
+      <location value="99"/>
+      <location value="136"/>
+      1
+    </text>
+    <text>
+      <location value="173"/>
+      <location value="128"/>
+      <location value="181"/>
+      <location value="135"/>
+      p2
+    </text>
+    <text>
+      <location value="214"/>
+      <location value="128"/>
+      <location value="221"/>
+      <location value="135"/>
+      p3
+    </text>
+    <text>
+      <location value="254"/>
+      <location value="128"/>
+      <location value="262"/>
+      <location value="136"/>
+      p22
+    </text>
+    <text>
+      <location value="290"/>
+      <location value="128"/>
+      <location value="306"/>
+      <location value="135"/>
+      p2p3
+    </text>
+    <text>
+      <location value="335"/>
+      <location value="128"/>
+      <location value="342"/>
+      <location value="136"/>
+      p32
+    </text>
+    <text>
+      <location value="415"/>
+      <location value="128"/>
+      <location value="423"/>
+      <location value="136"/>
+      p42
+    </text>
+    <text>
+      <location value="134"/>
+      <location value="107"/>
+      <location value="140"/>
+      <location value="114"/>
+      ξi
+    </text>
+    <text>
+      <location value="211"/>
+      <location value="107"/>
+      <location value="224"/>
+      <location value="114"/>
+      ξip2
+    </text>
+    <text>
+      <location value="251"/>
+      <location value="107"/>
+      <location value="265"/>
+      <location value="114"/>
+      ξip3
+    </text>
+    <text>
+      <location value="291"/>
+      <location value="106"/>
+      <location value="305"/>
+      <location value="114"/>
+      ξip22
+    </text>
+    <text>
+      <location value="372"/>
+      <location value="106"/>
+      <location value="386"/>
+      <location value="114"/>
+      ξip32
+    </text>
+    <text>
+      <location value="173"/>
+      <location value="84"/>
+      <location value="181"/>
+      <location value="91"/>
+      αi
+    </text>
+    <text>
+      <location value="250"/>
+      <location value="84"/>
+      <location value="266"/>
+      <location value="91"/>
+      αip2
+    </text>
+    <text>
+      <location value="331"/>
+      <location value="84"/>
+      <location value="346"/>
+      <location value="92"/>
+      αip22
+    </text>
+    <text>
+      <location value="216"/>
+      <location value="63"/>
+      <location value="219"/>
+      <location value="70"/>
+      δ
+    </text>
+    <text>
+      <location value="292"/>
+      <location value="63"/>
+      <location value="304"/>
+      <location value="69"/>
+      δp2
+    </text>
+    <text>
+      <location value="416"/>
+      <location value="93"/>
+      <location value="431"/>
+      <location value="101"/>
+      F alg
+    </text>
+    <text>
+      <location value="421"/>
+      <location value="98"/>
+      <location value="424"/>
+      <location value="102"/>
+      3
+    </text>
+    <text>
+      <location value="375"/>
+      <location value="71"/>
+      <location value="390"/>
+      <location value="79"/>
+      F alg
+    </text>
+    <text>
+      <location value="381"/>
+      <location value="76"/>
+      <location value="384"/>
+      <location value="80"/>
+      2
+    </text>
+    <text>
+      <location value="335"/>
+      <location value="49"/>
+      <location value="350"/>
+      <location value="57"/>
+      F alg
+    </text>
+    <text>
+      <location value="340"/>
+      <location value="54"/>
+      <location value="344"/>
+      <location value="58"/>
+      1
+    </text>
+    <text>
+      <location value="426"/>
+      <location value="151"/>
+      <location value="436"/>
+      <location value="158"/>
+      F a
+    </text>
+    <text>
+      <location value="431"/>
+      <location value="155"/>
+      <location value="435"/>
+      <location value="159"/>
+      0
+    </text>
+    <text>
+      <location value="329"/>
+      <location value="153"/>
+      <location value="339"/>
+      <location value="160"/>
+      F a
+    </text>
+    <text>
+      <location value="335"/>
+      <location value="157"/>
+      <location value="338"/>
+      <location value="161"/>
+      1
+    </text>
+    <text>
+      <location value="253"/>
+      <location value="155"/>
+      <location value="263"/>
+      <location value="162"/>
+      F a
+    </text>
+    <text>
+      <location value="258"/>
+      <location value="159"/>
+      <location value="261"/>
+      <location value="163"/>
+      2
+    </text>
+    <text>
+      <location value="176"/>
+      <location value="158"/>
+      <location value="186"/>
+      <location value="165"/>
+      F a
+    </text>
+    <text>
+      <location value="182"/>
+      <location value="161"/>
+      <location value="185"/>
+      <location value="166"/>
+      3
+    </text>
+  </picture>
+  <text>
+    <location value="60"/>
+    <location value="210"/>
+    <location value="452"/>
+    <location value="232"/>
+    Let N be the nilpotent cone in g, there is a unique minimal nilpotent G-orbit consisting of nilpotent elements in g of rank 1. Let emin be an element of this orbit and Bmin the fiber of the Springer map G ×B n → N over emin. By [DCP81] one knows that
+  </text>
+  <formula>
+    <location value="169"/>
+    <location value="238"/>
+    <location value="343"/>
+    <location value="247"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="251"/>
+    <location value="452"/>
+    <location value="275"/>
+    <![CDATA[In the case of m = 2n - 1, the right hand side is exactly R/Im(A) = R/Ker(B) ∼= Im(B). Now because H∗ (Bmin) ∼= indSn S2 triv, its dimension is exactly n! 2 . This gives a different proof of Corollary 4.12 when m = 2n - 1. We do not know how to generalize it to arbitrary n < m < 2n.]]>
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="286"/>
+    <location value="139"/>
+    <location value="293"/>
+    4.4 Fℓ for ℓ ≥ 1
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="297"/>
+    <location value="452"/>
+    <location value="321"/>
+    Recall the subspace Sℓ := 〈hψ ∈ (aℓ+1)⊥c ℓ |h ∈ Hc, ψ ∈ I W c-1 ∩aℓ〉 which satisfies Φc(Sℓ) ⊂ F a ℓ Lc. Our goal in this section is to show that Φc(Sℓ) ⊂ F ind ℓ Lc. The following lemma is the easiest case of Lemma 4.18. It is stated separately to demonstrate the proof method in general.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="327"/>
+    <location value="420"/>
+    <location value="334"/>
+    <![CDATA[Lemma 4.17. Suppose kn < m < (k + 1)n. If φ ∈ Sk and (yi - yi+1)φ ∈ ak for all i, then φ ∈ Ic.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="340"/>
+    <location value="452"/>
+    <location value="356"/>
+    Proof. We simplify the notation vi := v(c-1) i . From Theorem 4.2, we know that I W c-1 mod ak+1 is spanned by vm-n+1, · · · , vkn. Therefore
+  </text>
+  <formula>
+    <location value="200"/>
+    <location value="363"/>
+    <location value="452"/>
+    <location value="387"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="389"/>
+    <location value="116"/>
+    <location value="396"/>
+    where gα ∈ Hc.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="397"/>
+    <location value="221"/>
+    <location value="404"/>
+    For α = m - n + 1, · · · , kn, by definition
+  </text>
+  <formula>
+    <location value="173"/>
+    <location value="406"/>
+    <location value="339"/>
+    <location value="432"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="435"/>
+    <location value="452"/>
+    <location value="450"/>
+    We can order uj1 · · · ujk so that j1 ≥ j2 ≥ · · · ≥ jk and use the lexicographic order. Under this order, uk-1 n uα-(k-1)n is the maximal term. Since pk ≡ kuk mod a, we have that
+  </text>
+  <formula>
+    <location value="77"/>
+    <location value="454"/>
+    <location value="435"/>
+    <location value="470"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    22
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="47"/>
+    <location value="410"/>
+    <location value="56"/>
+    Then modulo ak+1 , the part in (yi - yi+1)φ that is divisible by uk-1 n is the product of uk-1 n and
+  </text>
+  <formula>
+    <location value="113"/>
+    <location value="57"/>
+    <location value="452"/>
+    <location value="81"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="84"/>
+    <location value="410"/>
+    <location value="92"/>
+    Hence (yi - yi+1)φ ∈ ak implies that for all i, the polynomial (34) lies in a. This means that
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="76"/>
+    <location value="361"/>
+    <location value="85"/>
+    The factor k in the last summand comes from the multiplicity of pn in pkn being k.
+  </text>
+  <formula>
+    <location value="151"/>
+    <location value="99"/>
+    <location value="361"/>
+    <location value="106"/>
+  </formula>
+  <text>
+    <location value="73"/>
+    <location value="113"/>
+    <location value="323"/>
+    <location value="120"/>
+    By Corollary 4.12, there exist hj ∈ Hc such that one has an equality
+  </text>
+  <formula>
+    <location value="138"/>
+    <location value="127"/>
+    <location value="374"/>
+    <location value="134"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="142"/>
+    <location value="192"/>
+    <location value="148"/>
+    Therefore, by (22) and (33) we have
+  </text>
+  <formula>
+    <location value="123"/>
+    <location value="151"/>
+    <location value="389"/>
+    <location value="193"/>
+  </formula>
+  <formula>
+    <location value="175"/>
+    <location value="208"/>
+    <location value="337"/>
+    <location value="232"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="193"/>
+    <location value="349"/>
+    <location value="217"/>
+    Combining with equation (23): fi ≡ ∑n-1 j=m-nk xji vm-j mod ak+1 , we see that
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="231"/>
+    <location value="452"/>
+    <location value="271"/>
+    It remains to show gknvkn ∈ Ic. Notice that (k - 1)(yi - yi+1)(gknvkn) = (yi - yi+1)(φ - ∑ hjfj) ∈ ak for all i implies that (0, · · · , 0, gkn) ∈ Ker(Bm-kn,n-1). Applying Proposition 4.12, we deduce that there exists h′i ∈ Hc such that (0, · · · , 0, gkn) = (h′1 , · · · , h′n)Am-kn,n-1. Therefore gknvkn ≡ ∑ h′ifi mod ak and gknvkn ∈ Ic.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="272"/>
+    <location value="452"/>
+    <location value="288"/>
+    <![CDATA[Proposition 4.18. Suppose kn < m < (k + 1)n and ℓ ≥ k. If φ ∈ Sℓ and (yj - yj+1)φ ∈ aℓ for all j, then φ ∈ Ic.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="291"/>
+    <location value="452"/>
+    <location value="325"/>
+    Proof. Write φ = ∑m-1 i=m-n+1 φivi where φm-n+1, · · · , φnk ∈ aℓ-k and φnk+1, · · · , φm-1 ∈ aℓ-k+1 . Assume (i1, · · · , iℓ) (i1 ≥ i2 · · · ≥ iℓ) is the largest sequence under the lexicographic order such that ui1 · · · uiℓ shows up in φ with a nonzero coefficient in Hc. We will use fi to kill this nonzero term in φ without adding higher order terms and as a result, the lemma will follow from induction on (i1, · · · , iℓ).
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="326"/>
+    <location value="153"/>
+    <location value="333"/>
+    By definition, one has
+  </text>
+  <formula>
+    <location value="174"/>
+    <location value="335"/>
+    <location value="337"/>
+    <location value="362"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="365"/>
+    <location value="452"/>
+    <location value="387"/>
+    where s = k when m - n + 1 ≤ α ≤ nk and s = k + 1 when nk + 1 ≤ i ≤ m - 1. The largest term is either case 1: uα-nkukn when nk + 2 ≤ i ≤ m - 1; case 2: u2un-1uk-1 n when i = nk + 1 or case 3: uα-n(k-1)uk-1 n when m - n + 1 ≤ i ≤ nk.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="394"/>
+    <location value="452"/>
+    <location value="440"/>
+    <![CDATA[Case 1: Suppose ui1 · · · uiℓ shows up in φαvα with nonzero coefficient with nk +1 < j ≤ m-1. We may assume ui1 · · · uiℓ = ui1 · · · uiℓ-k-1 uknuα-nk. Up to some linear rearranging, we may also assume the nonzero coefficient of this term completely comes from φαvα. In other words, the coefficients of ui1 · · · uiℓ in φγvγ for γ ̸= α add up to be 0. Similarly, if the coefficient of ui1 · · · uiℓ-k-1 uknuβ in φ is nonzero for β < α - nk, we may assume the coefficient is completely contributed by ui1 · · · uiℓ-k-1 vi for nk + 2 ≤ i ≤ m - 1 or ui1 · · · uiℓ-k-1 unvi for m - n + 1 ≤ i ≤ nk (depending on the size of β).]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="436"/>
+    <location value="452"/>
+    <location value="468"/>
+    <![CDATA[Inside (yj - yj+1)φ, ((yj - yj+1)uα-nk )ui1 · · · uiℓ-k-1 ukn can only be combined with like terms in the form of ((yj - yj+1)uβ )ui1 · · · uiℓ-k-1 ukn for β < α - nk.]]>
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    23
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="452"/>
+    <location value="70"/>
+    Assume the coefficients of ui1 · · · uiℓ-k-1 unvi for m - n + 1 ≤ i ≤ nk and ui1 · · · uiℓ-k-1 vi for nk + 2 ≤ i ≤ m-1 are hm-n+1, · · · hnk, hnk+2, · · · , hm-1(with some of them being possibly 0.). To have (yj -yj+1)φ ∈ aℓ , by Lemma 4.4, there has to be
+  </text>
+  <formula>
+    <location value="102"/>
+    <location value="76"/>
+    <location value="410"/>
+    <location value="83"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="88"/>
+    <location value="452"/>
+    <location value="102"/>
+    for some positive integers zm-n+1, · · · , znk, znk+2, · · · , zm-1 due to possible nontrivial multiplicities (as in (34)).
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="104"/>
+    <location value="386"/>
+    <location value="111"/>
+    Since Ker(B1,n-1) = Im(A1,n-1), by Corollary 4.12 there exists (g1, · · · , gn) such that
+  </text>
+  <formula>
+    <location value="91"/>
+    <location value="116"/>
+    <location value="421"/>
+    <location value="123"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="125"/>
+    <location value="452"/>
+    <location value="149"/>
+    Recall that by Lemma 4.1, un ≡ xni mod a while (22) says fi = ∑n-1 j=0 (xji +xj-2 i u2 +· · ·+uj)v(c-1) m-j . Therefore modulo ak+2 we have
+  </text>
+  <formula>
+    <location value="86"/>
+    <location value="151"/>
+    <location value="425"/>
+    <location value="198"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="196"/>
+    <location value="452"/>
+    <location value="224"/>
+    Now write (∗) := φ - 1 zα ui1 · · · uiℓ-k+1 ∑ gixn(k+1)-m+1 i fi. Then (∗) still satisfies that (yj - yj+1)(∗) ∈ aℓ for all j and the coefficient of ui1 · · · uiℓ-k-1 uknuα-nk in (∗) is 0 with no higher-order summand added compared to φ. Our goal is achieved.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="232"/>
+    <location value="452"/>
+    <location value="266"/>
+    <![CDATA[Case 2: Suppose the nonzero coefficient of ui1 · · · uiℓ in φ comes from φnk+1vnk+1 and so ui1 · · · uiℓ = ui1 · · · uiℓ-k-1 u2un-1uk-1 n . Similar as case 1, inside (yj - yj+1)φ, terms ((yj - yj+1)u2 )ui1 · · · uiℓ-k-1 ukn can only be combined with like terms in the form of ((yj - yj+1)uβ )ui1 · · · uiℓ-k-1 un-1uk-1 n for β < 2, which are 0. Set the coefficient of uℓ1 uiℓ-k-1 u2un-1uk-1 n to be hnk+1. Then]]>
+  </text>
+  <formula>
+    <location value="155"/>
+    <location value="268"/>
+    <location value="356"/>
+    <location value="275"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="280"/>
+    <location value="396"/>
+    <location value="287"/>
+    Here hnk+1 lies in the (n(k + 1) - m + 1)-th entry. Therefore there exists gi ∈ Hc such that
+  </text>
+  <formula>
+    <location value="85"/>
+    <location value="288"/>
+    <location value="427"/>
+    <location value="311"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="321"/>
+    <location value="452"/>
+    <location value="352"/>
+    <![CDATA[Case 3: Suppose the nonzero coefficient of ui1 · · · uiℓ in φ comes from φαvα for m-n+1 ≤ α ≤ nk. Then ui1 · · · uiℓ = ui1 · · · uiℓ-k uk-1 n uα-n(k-1). Given case 1, we may assume i1, · · · , iℓ < n. If the coefficient of ui1 · · · uiℓ-k uk-1 n uβ in φ is nonzero, we may assume the coefficient is completely contributed by ui1 · · · uiℓ-k vi for m - n + 1 ≤ i ≤ nk.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="302"/>
+    <location value="385"/>
+    <location value="326"/>
+    Now the highest degree in φ - ui1 · · · uiℓ-k-1 ∑ gifi is lower than the original (i1, · · · , iℓ).
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="348"/>
+    <location value="452"/>
+    <location value="380"/>
+    <![CDATA[Inside (yj - yj+1)φ, ((yj - yj+1)uα-nk )ui1 · · · uiℓ-k uk-1 n can only be combined with like terms in the form of ((yj - yj+1)uβ )ui1 · · · uiℓ-k uk-1 n for β < α - nk. Assume the coefficient of ui1 · · · uiℓ-k vi is hi, i = m - n + 1, · · · , nk (with some of the hi possibly being 0). Then]]>
+  </text>
+  <formula>
+    <location value="132"/>
+    <location value="381"/>
+    <location value="380"/>
+    <location value="388"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="394"/>
+    <location value="452"/>
+    <location value="408"/>
+    for some positive rational numbers zm-n+1, · · · , znk due to possible nontrivial multiplicities. Therefore there exists gi ∈ Hc such that
+  </text>
+  <formula>
+    <location value="70"/>
+    <location value="409"/>
+    <location value="442"/>
+    <location value="433"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="428"/>
+    <location value="74"/>
+    <location value="434"/>
+    and
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="448"/>
+    <location value="452"/>
+    <location value="472"/>
+    Similar to the previous cases the highest degree in φ - 1 zα ui1 · · · uiℓ-k ∑i gifi is lower than the original (i1, · · · , iℓ).
+  </text>
+  <formula>
+    <location value="92"/>
+    <location value="430"/>
+    <location value="420"/>
+    <location value="454"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    24
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="60"/>
+    <location value="48"/>
+    <location value="202"/>
+    <location value="54"/>
+    4.4.1 Proof of the main theorem
+  </heading>
+  <text>
+    <location value="73"/>
+    <location value="60"/>
+    <location value="358"/>
+    <location value="66"/>
+    With all the puzzle pieces collected, we summarize the proof of Theorem 3.16.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="72"/>
+    <location value="452"/>
+    <location value="88"/>
+    <![CDATA[Proof. By Corollary 3.12 and Lemma 3.17, we need to show F a ℓ Lc ⊃ F ind ℓ Lc for all ℓ ≥ 0 and c = mn > 1 with (m, n) = 1. We do so by induction on both c using the order in the proof of Lemma 3.13 and Fℓ.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="88"/>
+    <location value="408"/>
+    <location value="104"/>
+    <![CDATA[The base case of F0 is shown in Lemma 3.18 for any c > 1. On the other hand, for all c > 0 F a 0 eLc = C · 1 = F ind 0 eLc.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="103"/>
+    <location value="452"/>
+    <location value="136"/>
+    <![CDATA[For c > 1 and ℓ > 0, assume we have shown that F a i eLc′ = F ind i eLc′ for all i ≥ 0 and c′ such that c′ ≺ c, and assume also that F a ℓ′ Lc = F ind ℓ′ Lc for 0 ≤ ℓ′ < ℓ. Note that because F a and F ind are both compatible with the isomorphism eL mn = eL nm when n, m > 1, and that nm ≺ mn when n > m, our assumptions also imply that F a i eLc-1 = F ind i eLc-1 for all i ≥ 0.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="134"/>
+    <location value="452"/>
+    <location value="151"/>
+    Now take a homogeneous φ ∈ (aℓ+1)⊥c such that 0 ̸= Φc(φ) ∈ F a ℓ Lc. If φ ∈ S ⊥c ℓ , by Lemma 3.20, we conclude from the induction hypothesis on c that Φc(φ) ∈ F ind ℓ Lc.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="150"/>
+    <location value="452"/>
+    <location value="181"/>
+    <![CDATA[Hence we may assume φ ∈ Sℓ, in which case ℓ ≥ ⌊c⌋. If φ ∈ C[h]W , then by Lemma 3.6, (yi - yi+1)φ ∈ (aℓ )⊥c ; if φ /∈ C[h]W , Proposition 4.18 implies that (yi - yi+1)φ ∈ (aℓ )⊥c . Because ℓ > 0, Φc(φ) is not a highest weight vector. Now the equality (21) and the inductive hypothesis on Fℓ implies that Φc(φ) ∈ F ind ℓ Lc. This concludes the proof of Theorem 3.16.]]>
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="191"/>
+    <location value="214"/>
+    <location value="199"/>
+    <![CDATA[4.5 Description of F a for c < 1]]>
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="203"/>
+    <location value="452"/>
+    <location value="219"/>
+    <![CDATA[Let c = mn < 1 for positive integer m coprime to n. Inside Lc one can define Hc := a⊥c and it still holds that Lc = Hc · eLc. In this setting, Hc is now only a proper submodule of the regular representation of Sn.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="224"/>
+    <location value="445"/>
+    <location value="233"/>
+    <![CDATA[Proposition 4.19. For all 1 ≤ k ≤ n - 1, ℓ > 0 and Φc(φ) ∈ F a ℓ Lc, we have Φc((yk - yk+1)φ) ∈ F a ℓ-1Lc.]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="238"/>
+    <location value="452"/>
+    <location value="260"/>
+    <![CDATA[Proof. We first note that when c < 1 the equivalence of statements in Proposition 3.23 holds for the whole Lc rather than merely Sℓ. Therefore we only need to show that if φ ∈ (aℓ+1 )⊥c ∩aℓ satisfies (yk -yk+1)φ ∈ aℓ for all k = 1, . . . , n - 1 then φ ∈ Ic.]]>
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="261"/>
+    <location value="356"/>
+    <location value="268"/>
+    We first prove the case when ℓ = 1. Recall the ideal Ic ⊂ C[h] is generated by
+  </text>
+  <formula>
+    <location value="199"/>
+    <location value="273"/>
+    <location value="313"/>
+    <location value="298"/>
+  </formula>
+  <formula>
+    <location value="194"/>
+    <location value="307"/>
+    <location value="318"/>
+    <location value="316"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="301"/>
+    <location value="82"/>
+    <location value="307"/>
+    where
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="316"/>
+    <location value="452"/>
+    <location value="352"/>
+    Take φ := ∑ni=2 hipi ∈ (a2 )⊥c where hi ∈ Hc. Since the proposition holds when φ is symmetric by Lemma 3.6, we may assume that h2, . . . , hn are non-constant. By Lemma 4.4, (yk - yk+1)φ ∈ a for all k = 1, · · · , n - 1 if and only if (2h2, · · · , nhn) ∈ Ker(B2,n-1). By Corollary 4.12, there exists g1, · · · , gn such that (2h2, · · · , nhn) = (g1, · · · , gn)A2,n-1. Therefore,
+  </text>
+  <formula>
+    <location value="165"/>
+    <location value="358"/>
+    <location value="347"/>
+    <location value="382"/>
+  </formula>
+  <formula>
+    <location value="99"/>
+    <location value="398"/>
+    <location value="412"/>
+    <location value="447"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="382"/>
+    <location value="339"/>
+    <location value="406"/>
+    Note that c ∑mi=2 xn+1-i j ui ≡ xn+1-m j (fj - xmj ) mod a. Thus we obtain that
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="450"/>
+    <location value="452"/>
+    <location value="480"/>
+    The second equality follows as xn+1 j ∈ a. Since the ideal I W c ⊂ C[h]W is generated by v(c) m+1 , . . . , v(c) m+n-1 , we conclude that ∑ni=2 hipi ∈ Ic.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    25
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="60"/>
+    <location value="47"/>
+    <location value="452"/>
+    <location value="78"/>
+    <![CDATA[When ℓ > 1, suppose (yk - yk+1)φ ∈ aℓ+1 for all k. Assume (i1, · · · , iℓ) (i1 ≥ i2 · · · ≥ iℓ) is the largest sequence under the lexicographic order such that ui1 · · · uiℓ shows up in φ with a nonzero coefficient in Hc. Similar to the proof of Proposition 4.18, we will use fi to kill this nonzero term in φ without adding higher-order terms, and as a result, the proposition will follow from induction on (i1, · · · , iℓ).]]>
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="74"/>
+    <location value="452"/>
+    <location value="106"/>
+    For γ = 2, . . . , iℓ, let hγ ∈ Hc be the coefficient of ui1 · · · uiℓ-1 uγ in φ. Inside (yk - yk+1)φ, hiℓ ((yk - yk+1)uiℓ )ui1 · · · uiℓ-1 can only be combined with like terms in the form of hγ ((yk - yk+1)uγ )ui1 · · · uiℓ-1 for γ = 2, . . . , iℓ - 1. Therefore (yk - yk+1)φ ∈ aℓ+1 for all k implies that
+  </text>
+  <formula>
+    <location value="183"/>
+    <location value="109"/>
+    <location value="329"/>
+    <location value="116"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="123"/>
+    <location value="452"/>
+    <location value="156"/>
+    <![CDATA[where zi's are integers with ziℓ ̸= 0 and zγ = 0 for γ > iℓ. By the discussion above in the case of ℓ = 1, we can express ∑nγ=2 zγhγuγ by f1, . . . , fn. Write (∗) := φ - 1 ziℓ (∑nγ=2 zγhγuγ)ui1 · · · uiℓ-1 . Then (∗) still satisfies (yk - yk+1)(∗) ∈ aℓ for all k and the coefficients of ui1 · · · uiℓ in (∗) is 0 with no higher-order term added compared to φ. This concludes the proof of the proposition.]]>
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="169"/>
+    <location value="201"/>
+    <location value="177"/>
+    A Distributive lattices
+  </heading>
+  <text>
+    <location value="60"/>
+    <location value="185"/>
+    <location value="452"/>
+    <location value="199"/>
+    One can use the language of distributive lattice to further describe the structure captured by (32) in Proposition 4.11.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="200"/>
+    <location value="289"/>
+    <location value="206"/>
+    Following [BGS88] [Bez95], we define the following notions:
+  </text>
+  <list>
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="213"/>
+    <location value="452"/>
+    <location value="219"/>
+    A set of subspaces of vector space U is called a lattice if it is closed under taking sum and intersections.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="226"/>
+    <location value="452"/>
+    <location value="240"/>
+    A lattice is called distributive if U1 ∩ (U2 + U3) = (U1 ∩ U2) + (U1 ∩ U3) for any elements U1, U2, U3 in the lattice.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="246"/>
+    <location value="451"/>
+    <location value="261"/>
+    A n-tuple (U1, · · · , Un) of subspaces in U is called distributive if the lattice generated by U1, · · · , Un is distributive.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="265"/>
+    <location value="452"/>
+    <location value="281"/>
+    A n-tuple is called predistributive if all the (n - 1)-tuples (U1, . . . , ˆ Ui, · · · , Un), i = 1, · · · , n, are distributive.
+    <ldiv>
+      <marker>·</marker>
+    </ldiv>
+    <location value="73"/>
+    <location value="288"/>
+    <location value="452"/>
+    <location value="302"/>
+    A n-tuple is called acyclic if all the 3-triples (U1 ∩ · · · ∩ Ui, Ui+1, Ui+2 + · · · + Un), i = 1, · · · , n - 2, are distributive.
+  </list>
+  <text>
+    <location value="60"/>
+    <location value="308"/>
+    <location value="452"/>
+    <location value="322"/>
+    Lemma A.1. [BGS88, Lemma 4.5.2] A n-tuple (U1, · · · , Un) of subspaces in U is distributive if and only if it is both predistributive and acyclic.
+  </text>
+  <formula>
+    <location value="73"/>
+    <location value="328"/>
+    <location value="418"/>
+    <location value="337"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="342"/>
+    <location value="278"/>
+    <location value="349"/>
+    Proposition A.2. The n-tuple (V1, · · · , Vn) is distributive.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="355"/>
+    <location value="266"/>
+    <location value="361"/>
+    To prove this, we first establish the following lemma:
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="367"/>
+    <location value="214"/>
+    <location value="374"/>
+    <![CDATA[Lemma A.3. For any 1 ≤ j < i, we have]]>
+  </text>
+  <formula>
+    <location value="60"/>
+    <location value="382"/>
+    <location value="451"/>
+    <location value="389"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="396"/>
+    <location value="214"/>
+    <location value="402"/>
+    Proof. Consider the short exact sequences
+  </text>
+  <formula>
+    <location value="60"/>
+    <location value="409"/>
+    <location value="451"/>
+    <location value="419"/>
+  </formula>
+  <formula>
+    <location value="76"/>
+    <location value="433"/>
+    <location value="435"/>
+    <location value="453"/>
+  </formula>
+  <text>
+    <location value="246"/>
+    <location value="460"/>
+    <location value="266"/>
+    <location value="466"/>
+    ······
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    26
+  </page_footer>
+  <page_break/>
+  <formula>
+    <location value="72"/>
+    <location value="48"/>
+    <location value="440"/>
+    <location value="69"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="74"/>
+    <location value="139"/>
+    <location value="80"/>
+    from which we obtain
+  </text>
+  <formula>
+    <location value="80"/>
+    <location value="87"/>
+    <location value="432"/>
+    <location value="114"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="120"/>
+    <location value="323"/>
+    <location value="127"/>
+    <![CDATA[On the other hand, for 1 ≤ j < 1 and 1 ≤ k ≤ i - j, there are inclusions]]>
+  </text>
+  <formula>
+    <location value="120"/>
+    <location value="134"/>
+    <location value="392"/>
+    <location value="151"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="158"/>
+    <location value="124"/>
+    <location value="164"/>
+    As a consequence
+  </text>
+  <formula>
+    <location value="134"/>
+    <location value="171"/>
+    <location value="378"/>
+    <location value="195"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="197"/>
+    <location value="144"/>
+    <location value="204"/>
+    Therefore the inclusion
+  </text>
+  <formula>
+    <location value="60"/>
+    <location value="211"/>
+    <location value="451"/>
+    <location value="218"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="225"/>
+    <location value="139"/>
+    <location value="231"/>
+    has to be an equality.
+  </text>
+  <text>
+    <location value="73"/>
+    <location value="237"/>
+    <location value="233"/>
+    <location value="244"/>
+    Now we are ready to prove Proposition A.2.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="250"/>
+    <location value="452"/>
+    <location value="273"/>
+    Proof of Proposition A.2. We show the lemma by induction. The cases of n = 1 or 2 is trivial. When n = 3, a 3-tuple (U1, U2, U3) is distributive if and only if U1 ∩ (U2 + U3) = (U1 ∩ U2) + (U1 ∩ U3) ([BGS88, example after Lemma 4.5.1]). Our (V1, V2, V3) satisfies this property.
+  </text>
+  <text>
+    <location value="60"/>
+    <location value="273"/>
+    <location value="452"/>
+    <location value="296"/>
+    Now assume any (n - 1)-subtuple of (V1, · · · , Vn) is distributive. In other words, (V1, · · · , Vn) is predistributive. By Lemma A.1, it only remains to show that (V1, · · · , Vn) is acyclic, i.e. all the 3-triples (V1 ∩ · · · ∩ Vi, Vi+1, Vi+2 + · · · + Vn), i = 1, · · · , n - 2, are distributive. But this follows from the identity
+  </text>
+  <formula>
+    <location value="121"/>
+    <location value="303"/>
+    <location value="390"/>
+    <location value="329"/>
+  </formula>
+  <text>
+    <location value="60"/>
+    <location value="336"/>
+    <location value="148"/>
+    <location value="342"/>
+    using Lemma A.3 twice.
+  </text>
+  <heading level="2">
+    <location value="60"/>
+    <location value="355"/>
+    <location value="123"/>
+    <location value="364"/>
+    References
+  </heading>
+  <list>
+    <ldiv/>
+    <location value="60"/>
+    <location value="371"/>
+    <location value="452"/>
+    <location value="385"/>
+    [BEG03a] Yuri Berest, Pavel Etingof, and Victor Ginzburg, Cherednik algebras and differential operators on quasi-invariants, Duke Math. J. 118 (2003), no. 2, 279-337.
+    <ldiv/>
+    <location value="60"/>
+    <location value="392"/>
+    <location value="452"/>
+    <location value="406"/>
+    [BEG03b] , Finite-dimensional representations of rational Cherednik algebras, International Mathematics Research Notices 2003 (2003), no. 19, 1053-1088.
+    <ldiv/>
+    <location value="60"/>
+    <location value="412"/>
+    <location value="452"/>
+    <location value="426"/>
+    [Bez95] Roman Bezrukavnikov, Koszul property and frobenius splitting of schubert varieties, arXiv preprint alg-geom/9502021 (1995).
+    <ldiv/>
+    <location value="60"/>
+    <location value="432"/>
+    <location value="452"/>
+    <location value="447"/>
+    [BGS88] A. A. Be˘ılinson, V. A. Ginsburg, and V. V. Schechtman, Koszul duality, J. Geom. Phys. 5 (1988), no. 3, 317-350.
+    <ldiv/>
+    <location value="60"/>
+    <location value="453"/>
+    <location value="452"/>
+    <location value="467"/>
+    [CE03] Tatyana Chmutova and Pavel Etingof, On some representations of the rational Cherednik algebra, Represent. Theory 7 (2003), 641-650.
+  </list>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    27
+  </page_footer>
+  <page_break/>
+  <list>
+    <ldiv/>
+    <location value="60"/>
+    <location value="48"/>
+    <location value="452"/>
+    <location value="70"/>
+    [CEE09] Damien Calaque, Benjamin Enriquez, and Pavel Etingof, Universal KZB equations: the elliptic case, Algebra, arithmetic, and geometry: in honor of Yu. I. Manin. Vol. I, Progr. Math., vol. 269, Birkh¨auser Boston, Boston, MA, 2009, pp. 165-266.
+    <ldiv/>
+    <location value="60"/>
+    <location value="75"/>
+    <location value="452"/>
+    <location value="90"/>
+    [CG10] Neil Chriss and Victor Ginzburg, Representation theory and complex geometry, Modern Birkh¨auser Classics, Birkh¨auser Boston, Ltd., Boston, MA, 2010.
+    <ldiv/>
+    <location value="60"/>
+    <location value="95"/>
+    <location value="452"/>
+    <location value="109"/>
+    [DCP81] Corrado De Concini and Claudio Procesi, Symmetric functions, conjugacy classes and the flag variety, Invent. Math. 64 (1981), no. 2, 203-219.
+    <ldiv/>
+    <location value="60"/>
+    <location value="114"/>
+    <location value="452"/>
+    <location value="128"/>
+    [DdJO94] C. F. Dunkl, M. F. E. de Jeu, and E. M. Opdam, Singular polynomials for finite reflection groups, Trans. Amer. Math. Soc. 346 (1994), no. 1, 237-256.
+    <ldiv/>
+    <location value="60"/>
+    <location value="134"/>
+    <location value="452"/>
+    <location value="148"/>
+    [DO03] C. F. Dunkl and E. M. Opdam, Dunkl operators for complex reflection groups, Proc. London Math. Soc. (3) 86 (2003), no. 1, 70-108.
+    <ldiv/>
+    <location value="60"/>
+    <location value="153"/>
+    <location value="452"/>
+    <location value="167"/>
+    [Dun98] Charles F. Dunkl, Intertwining operators and polynomials associated with the symmetric group, Monatsh. Math. 126 (1998), no. 3, 181-209.
+    <ldiv/>
+    <location value="60"/>
+    <location value="173"/>
+    <location value="452"/>
+    <location value="187"/>
+    [FGvS99] B. Fantechi, L. G¨ottsche, and D. van Straten, Euler number of the compactified Jacobian and multiplicity of rational curves, J. Algebraic Geom. 8 (1999), no. 1, 115-133.
+    <ldiv/>
+    <location value="60"/>
+    <location value="192"/>
+    <location value="452"/>
+    <location value="206"/>
+    [Gin18] Victor Ginzburg, Nil-Hecke algebras and Whittaker D-modules, Lie groups, geometry, and representation theory, Progr. Math., vol. 326, Birkh¨auser/Springer, Cham, 2018, pp. 137-184.
+    <ldiv/>
+    <location value="60"/>
+    <location value="211"/>
+    <location value="452"/>
+    <location value="226"/>
+    [GK23] Niklas Garner and Oscar Kivinen, Generalized affine Springer theory and Hilbert schemes on planar curves, Int. Math. Res. Not. IMRN (2023), no. 8, 6402-6460.
+    <ldiv/>
+    <location value="60"/>
+    <location value="231"/>
+    <location value="452"/>
+    <location value="245"/>
+    [GKS23] Eugene Gorsky, Oscar Kivinen, and Jos´e Simental, Algebra and geometry of link homology: lecture notes from the IHES 2021 Summer School, Bull. Lond. Math. Soc. 55 (2023), no. 2, 537-591.
+    <ldiv/>
+    <location value="60"/>
+    <location value="250"/>
+    <location value="452"/>
+    <location value="265"/>
+    [GM13] Evgeny Gorsky and Mikhail Mazin, Compactified Jacobians and q, t-Catalan numbers, I, J. Combin. Theory Ser. A 120 (2013), no. 1, 49-63.
+    <ldiv/>
+    <location value="60"/>
+    <location value="270"/>
+    <location value="452"/>
+    <location value="284"/>
+    [Gor13] Evgeny Gorsky, Arc spaces and DAHA representations, Selecta Math. (N.S.) 19 (2013), no. 1, 125-140.
+    <ldiv/>
+    <location value="60"/>
+    <location value="289"/>
+    <location value="452"/>
+    <location value="303"/>
+    [GORS14] Eugene Gorsky, Alexei Oblomkov, Jacob Rasmussen, and Vivek Shende, Torus knots and the rational DAHA, Duke Math. J. 163 (2014), no. 14, 2709-2794.
+    <ldiv/>
+    <location value="60"/>
+    <location value="309"/>
+    <location value="452"/>
+    <location value="323"/>
+    [GS05] I. Gordon and J. T. Stafford, Rational Cherednik algebras and Hilbert schemes, Adv. Math. 198 (2005), no. 1, 222-274.
+    <ldiv/>
+    <location value="60"/>
+    <location value="328"/>
+    <location value="452"/>
+    <location value="342"/>
+    [Hai98] Mark Haiman, t, q-Catalan numbers and the Hilbert scheme, Discrete Math. 193 (1998), no. 1-3, 201-224.
+    <ldiv/>
+    <location value="60"/>
+    <location value="348"/>
+    <location value="441"/>
+    <location value="354"/>
+    [Kho06] Mikhail Khovanov, Link homology and categorification, arXiv preprint math/0605339 (2006).
+    <ldiv/>
+    <location value="60"/>
+    <location value="359"/>
+    <location value="452"/>
+    <location value="374"/>
+    [Kho07] , Triply-graded link homology and Hochschild homology of Soergel bimodules, Internat. J. Math. 18 (2007), no. 8, 869-885.
+    <ldiv/>
+    <location value="60"/>
+    <location value="379"/>
+    <location value="452"/>
+    <location value="393"/>
+    [KR08] Mikhail Khovanov and Lev Rozansky, Matrix factorizations and link homology. II, Geom. Topol. 12 (2008), no. 3, 1387-1425.
+    <ldiv/>
+    <location value="60"/>
+    <location value="398"/>
+    <location value="452"/>
+    <location value="412"/>
+    [Mel21] Anton Mellit, Toric braids and (m, n)-parking functions, Duke Math. J. 170 (2021), no. 18, 4123-4169.
+    <ldiv/>
+    <location value="60"/>
+    <location value="418"/>
+    <location value="452"/>
+    <location value="432"/>
+    [OY16] Alexei Oblomkov and Zhiwei Yun, Geometric representations of graded and rational Cherednik algebras, Adv. Math. 292 (2016), 601-706.
+    <ldiv/>
+    <location value="60"/>
+    <location value="437"/>
+    <location value="452"/>
+    <location value="451"/>
+    [OY17] , The cohomology ring of certain compactified jacobians, arXiv preprint arXiv:1710.05391 (2017).
+  </list>
+  <footnote>
+    <location value="73"/>
+    <location value="456"/>
+    <location value="309"/>
+    <location value="460"/>
+    University of Chicago, 5734 S. University Avenue, Chicago, IL 60637
+  </footnote>
+  <footnote>
+    <location value="73"/>
+    <location value="462"/>
+    <location value="184"/>
+    <location value="467"/>
+    E-mail address: xcma@uchicago.edu
+  </footnote>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="480"/>
+    <location value="260"/>
+    <location value="486"/>
+    28
+  </page_footer>
+</doclang>

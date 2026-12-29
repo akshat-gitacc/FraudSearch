@@ -1,0 +1,107 @@
+<doclang version="0.11">
+  <page_header>
+    <layer value="furniture"/>
+    <location value="16"/>
+    <location value="138"/>
+    <location value="30"/>
+    <location value="362"/>
+    arXiv:2305.18803v2 [cs.LG] 18 Oct 2023
+  </page_header>
+  <heading level="2">
+    <location value="117"/>
+    <location value="65"/>
+    <location value="395"/>
+    <location value="88"/>
+    Koopa: Learning Non-stationary Time Series Dynamics with Koopman Predictors
+  </heading>
+  <text>
+    <location value="157"/>
+    <location value="116"/>
+    <location value="357"/>
+    <location value="124"/>
+    Yong Liu∗, Chenyu Li∗, Jianmin Wang, Mingsheng Long �
+  </text>
+  <text>
+    <location value="161"/>
+    <location value="125"/>
+    <location value="351"/>
+    <location value="130"/>
+    School of Software, BNRist, Tsinghua University, China
+  </text>
+  <text>
+    <location value="98"/>
+    <location value="133"/>
+    <location value="414"/>
+    <location value="137"/>
+    {liuyong21,lichenyu20}@mails.tsinghua.edu.cn, {jimwang,mingsheng}@tsinghua.edu.cn
+  </text>
+  <heading level="2">
+    <location value="237"/>
+    <location value="157"/>
+    <location value="275"/>
+    <location value="164"/>
+    Abstract
+  </heading>
+  <text>
+    <location value="120"/>
+    <location value="174"/>
+    <location value="393"/>
+    <location value="307"/>
+    Real-world time series are characterized by intrinsic non-stationarity that poses a principal challenge for deep forecasting models. While previous models suffer from complicated series variations induced by changing temporal distribution, we tackle non-stationary time series with modern Koopman theory that fundamentally considers the underlying time-variant dynamics. Inspired by Koopman theory that portrays complex dynamical systems, we disentangle time-variant and timeinvariant components from intricate non-stationary series by Fourier Filter and design Koopman Predictor to advance respective dynamics forward. Technically, we propose Koopa as a novel Koopman forecaster composed of stackable blocks that learn hierarchical dynamics. Koopa seeks measurement functions for Koopman embedding and utilizes Koopman operators as linear portraits of implicit transition. To cope with time-variant dynamics that exhibits strong locality, Koopa calculates context-aware operators in the temporal neighborhood and is able to utilize incoming ground truth to scale up forecast horizon. Besides, by integrating Koopman Predictors into deep residual structure, we ravel out the binding reconstruction loss in previous Koopman forecasters and achieve end-to-end forecasting objective optimization. Compared with the state-of-the-art model, Koopa achieves competitive performance while saving 77.3% training time and 76.0% memory. Code is available at this repository: https://github.com/thuml/Koopa.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="323"/>
+    <location value="160"/>
+    <location value="330"/>
+    1 Introduction
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="340"/>
+    <location value="423"/>
+    <location value="394"/>
+    Time series forecasting has become an essential part of real-world applications, such as weather forecasting, energy consumption, and financial assessment. With numerous available observations, deep learning approaches exhibit superior performance and bring the boom of deep forecasting models. TCNs [4, 43, 47] utilize convolutional kernels and RNNs [12, 22, 37] leverage the recurrent structure to capture underlying temporal patterns. Afterward, attention mechanism [42] becomes the mainstream of sequence modeling and Transformers [31, 48, 53] show great predictive power with the capability of learning point-wise temporal dependencies. And the recent revival of MLPs [32, 51, 52] presents a simple but effective approach to exhibit temporal dependencies by dense weighting.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="400"/>
+    <location value="422"/>
+    <location value="447"/>
+    In spite of elaboratively designed models, it is a fundamental problem for deep models to generalize on varying distribution [1, 25, 33], which is widely reflected in real-world time series because of inherent non-stationarity. Non-stationary time series is characterized by time-variant statistics and temporal dependencies in different periods [2, 14], inducing a huge distribution gap between training and inference and even among each lookback window. While previous methods [16, 28] tailor existing architectural design to attenuate the adverse effect of non-stationarity, few works research on the theoretical basis that can be applied to deal with time-variant temporal patterns naturally.
+  </text>
+  <footnote>
+    <location value="100"/>
+    <location value="454"/>
+    <location value="161"/>
+    <location value="460"/>
+    ∗Equal Contribution
+  </footnote>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="90"/>
+    <location value="475"/>
+    <location value="322"/>
+    <location value="480"/>
+    37th Conference on Neural Information Processing Systems (NeurIPS 2023).
+  </page_footer>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+  <page_break/>
+</doclang>

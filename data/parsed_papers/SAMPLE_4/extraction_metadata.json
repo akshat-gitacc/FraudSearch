@@ -1,0 +1,93 @@
+{
+    "classification": {
+        "status": "success",
+        "classification": "digital",
+        "page_count": 31,
+        "pages_with_text": 31,
+        "pages_without_text": 0,
+        "page_char_counts": [
+            2974,
+            4579,
+            4055,
+            4561,
+            5058,
+            4894,
+            4444,
+            5132,
+            5263,
+            3569,
+            4651,
+            4742,
+            944,
+            4664,
+            196,
+            207,
+            179,
+            181,
+            1390,
+            3296,
+            3453,
+            3577,
+            3920,
+            4256,
+            3843,
+            3927,
+            4268,
+            3888,
+            4373,
+            4546,
+            2348
+        ],
+        "min_text_chars_per_page": 20,
+        "error": null
+    },
+    "document_id": "SAMPLE_4",
+    "source": {
+        "file_name": "sample_4.pdf",
+        "file_path": "/Users/manasvisharma/FraudSearch/data/raw_papers/sample_4.pdf",
+        "file_size_bytes": 30298495,
+        "page_count": 31,
+        "sha256": "e5bccc82d6bcf5958c65d828795a956d9c354e3ae1dc8e58ab116818b22e895b"
+    },
+    "processing": {
+        "started_at": "2026-12-29T14:14:01.790199+00:00",
+        "completed_at": "2026-12-29T14:15:22.777551+00:00",
+        "overall_status": "success"
+    },
+    "extractors": {
+        "grobid": {
+            "status": "success",
+            "output_path": "grobid/SAMPLE_4.tei.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "TEI",
+                "character_count": 189395,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-29T14:14:03.256531+00:00",
+            "completed_at": "2026-12-29T14:14:28.819260+00:00"
+        },
+        "docling": {
+            "status": "success",
+            "output_path": "docling/SAMPLE_4.doclang.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "doclang",
+                "character_count": 217035,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-29T14:14:28.819308+00:00",
+            "completed_at": "2026-12-29T14:15:22.775267+00:00"
+        }
+    },
+    "tool_versions": {
+        "grobid_service_url": "http://127.0.0.1:8070",
+        "docling": "2.159.2",
+        "pypdf": "7.4.2"
+    },
+    "updated_at": "2026-12-29T14:15:22.777643+00:00"
+}

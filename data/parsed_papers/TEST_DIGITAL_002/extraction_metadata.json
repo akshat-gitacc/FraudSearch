@@ -1,0 +1,51 @@
+{
+    "document_id": "TEST_DIGITAL_002",
+    "source": {
+        "file_name": "digital_research_paper.pdf",
+        "file_path": "/Users/manasvisharma/FraudSearch/data/raw_papers/test_fixtures/digital_research_paper.pdf",
+        "file_size_bytes": 430745,
+        "page_count": 28,
+        "sha256": "2b22841d8a64b271d7def6fa15aa0b5b98f533ae259e4108eb7104320f07cf10"
+    },
+    "processing": {
+        "started_at": "2026-12-28T13:59:39.796722+00:00",
+        "completed_at": "2026-12-28T14:02:34.490863+00:00",
+        "overall_status": "success"
+    },
+    "extractors": {
+        "grobid": {
+            "status": "success",
+            "output_path": "grobid/TEST_DIGITAL_002.tei.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "TEI",
+                "character_count": 108700,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-28T13:59:39.805191+00:00",
+            "completed_at": "2026-12-28T13:59:53.987264+00:00"
+        },
+        "docling": {
+            "status": "success",
+            "output_path": "docling/TEST_DIGITAL_002.doclang.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "doclang",
+                "character_count": 154817,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-28T13:59:53.988046+00:00",
+            "completed_at": "2026-12-28T14:02:34.490780+00:00"
+        }
+    },
+    "tool_versions": {
+        "grobid_service_url": "http://127.0.0.1:8070",
+        "docling": "2.159.2",
+        "pypdf": "7.4.2"
+    },
+    "updated_at": "2026-12-28T14:02:34.490899+00:00"
+}

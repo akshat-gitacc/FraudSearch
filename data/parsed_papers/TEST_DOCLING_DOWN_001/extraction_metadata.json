@@ -1,0 +1,45 @@
+{
+    "document_id": "TEST_DOCLING_DOWN_001",
+    "source": {
+        "file_name": "digital_research_paper.pdf",
+        "file_path": "/Users/manasvisharma/FraudSearch/data/raw_papers/test_fixtures/digital_research_paper.pdf",
+        "file_size_bytes": 430745,
+        "page_count": 28,
+        "sha256": "2b22841d8a64b271d7def6fa15aa0b5b98f533ae259e4108eb7104320f07cf10"
+    },
+    "processing": {
+        "started_at": "2026-12-28T13:54:51.369975+00:00",
+        "completed_at": "2026-12-28T13:55:12.611856+00:00",
+        "overall_status": "partial_success"
+    },
+    "extractors": {
+        "grobid": {
+            "status": "success",
+            "output_path": "grobid/TEST_DOCLING_DOWN_001.tei.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "TEI",
+                "character_count": 108700,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-28T13:54:51.419645+00:00",
+            "completed_at": "2026-12-28T13:55:12.609845+00:00"
+        },
+        "docling": {
+            "status": "failed",
+            "output_path": null,
+            "validation": null,
+            "error": "Intentional test failure: Docling isolation test",
+            "started_at": "2026-12-28T13:55:12.609883+00:00",
+            "completed_at": "2026-12-28T13:55:12.611846+00:00"
+        }
+    },
+    "tool_versions": {
+        "grobid_service_url": "http://127.0.0.1:8070",
+        "docling": "2.159.2",
+        "pypdf": "7.4.2"
+    },
+    "updated_at": "2026-12-28T13:55:12.611896+00:00"
+}

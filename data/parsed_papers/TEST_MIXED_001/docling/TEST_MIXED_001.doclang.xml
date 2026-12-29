@@ -1,0 +1,146 @@
+<doclang version="0.11">
+  <heading level="2">
+    <location value="48"/>
+    <location value="32"/>
+    <location value="232"/>
+    <location value="41"/>
+    Sample document - 1 page
+  </heading>
+  <text>
+    <location value="48"/>
+    <location value="47"/>
+    <location value="92"/>
+    <location value="52"/>
+    Page 1 of 1
+  </text>
+  <text>
+    <location value="48"/>
+    <location value="73"/>
+    <location value="462"/>
+    <location value="201"/>
+    This document is a machine-generated sample file. It contains no real data: every name, number, and figure on this page is placeholder content produced for software testing. Use it to exercise PDF tooling - text extraction, page manipulation, rendering, compression - without worrying about licensing or privacy. The file is dedicated to the public domain under CC0. Text on this page is real, extractable text set in a standard font, not an image. A text-extraction tool should recover these paragraphs verbatim, in reading order, with no OCR involved. Page boundaries matter for testing. Each page carries a heading with its own page number so that split, extract, reorder, and delete operations can be verified against what the output claims. If a tool you are testing reports a different page count, a different order, or drops one of these paragraphs, the tool - not this file - is the thing to investigate next. A reasonable test suite checks the boring cases first: one page, ten pages, a page with nothing on it, a
+  </text>
+  <text>
+    <location value="48"/>
+    <location value="204"/>
+    <location value="372"/>
+    <location value="210"/>
+    page rotated sideways. The files in this collection cover each of those separately.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="48"/>
+    <location value="479"/>
+    <location value="227"/>
+    <location value="484"/>
+    CC0 / public domain - generated sample, no real data
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="46"/>
+    <location value="30"/>
+    <location value="323"/>
+    <location value="42"/>
+    Scanned-style sample (image-only pages)
+  </heading>
+  <text>
+    <location value="46"/>
+    <location value="45"/>
+    <location value="94"/>
+    <location value="53"/>
+    Page 1 of 3
+  </text>
+  <picture>
+    <location value="47"/>
+    <location value="55"/>
+    <location value="464"/>
+    <location value="62"/>
+  </picture>
+  <text>
+    <location value="46"/>
+    <location value="72"/>
+    <location value="463"/>
+    <location value="211"/>
+    This document is a machine-generated sample file. It contains no real data: every name, number, and figure on this page is placeholder content produced for software testing. Use it to exercise PDF tooling — text extraction, page manipulation, rendering, compression — without worrying about licensing or privacy. The file is dedicated to the public domain under CCo. Text on this page is real, extractable text set in a standard font, not an image. A text-extraction tool should recover these paragraphs verbatim, in reading order, with no OCR involved. Page boundaries matter for testing. Each page carries a heading with its own page number so that split, extract, reorder, and delete operations can be verified against what the output claims. If a tool you are testing reports a different page count, a different order, or drops one of these paragraphs, the tool — not this file — is the thing to investigate next. A reasonable test suite checks the boring cases first: one page, ten pages, a page with nothing on it, a page rotated sideways. The files in this collection cover each of those separately.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="46"/>
+    <location value="476"/>
+    <location value="228"/>
+    <location value="486"/>
+    CC0 / public domain — generated sample, no real data
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="46"/>
+    <location value="31"/>
+    <location value="323"/>
+    <location value="42"/>
+    Scanned-style sample (image-only pages)
+  </heading>
+  <text>
+    <location value="46"/>
+    <location value="45"/>
+    <location value="94"/>
+    <location value="53"/>
+    Page 2 of 3
+  </text>
+  <picture>
+    <location value="47"/>
+    <location value="54"/>
+    <location value="464"/>
+    <location value="62"/>
+  </picture>
+  <text>
+    <location value="46"/>
+    <location value="72"/>
+    <location value="462"/>
+    <location value="211"/>
+    Use it to exercise PDF tooling — text extraction, page manipulation, rendering, compression — without worrying about licensing or privacy. The file is dedicated to the public domain under CCo. Text on this page is real, extractable text set in a standard font, not an image. A text-extraction tool should recover these paragraphs verbatim, in reading order, with no OCR involved. Page boundaries matter for testing. Each page carries a heading with its own page number so that split, extract, reorder, and delete operations can be verified against what the output claims. If a tool you are testing reports a different page count, a different order, or drops one of these paragraphs, the tool — not this file — is the thing to investigate next. A reasonable test suite checks the boring cases first: one page, ten pages, a page with nothing on it, a page rotated sideways. The files in this collection cover each of those separately. This document is a machine-generated sample file. It contains no real data: every name, number, and figure on this page is placeholder content produced for software testing.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="46"/>
+    <location value="476"/>
+    <location value="228"/>
+    <location value="486"/>
+    CC0 / public domain — generated sample, no real data
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="46"/>
+    <location value="30"/>
+    <location value="323"/>
+    <location value="42"/>
+    Scanned-style sample (image-only pages)
+  </heading>
+  <text>
+    <location value="46"/>
+    <location value="45"/>
+    <location value="94"/>
+    <location value="53"/>
+    Page 3 of 3
+  </text>
+  <picture>
+    <location value="48"/>
+    <location value="55"/>
+    <location value="464"/>
+    <location value="62"/>
+  </picture>
+  <text>
+    <location value="46"/>
+    <location value="72"/>
+    <location value="462"/>
+    <location value="210"/>
+    Text on this page is real, extractable text set in a standard font, not an image. A text-extraction tool should recover these paragraphs verbatim, in reading order, with no OCR involved. Page boundaries matter for testing. Each page carries a heading with its own page number so that split, extract, reorder, and delete operations can be verified against what the output claims. If a tool you are testing reports a different page count, a different order, or drops one of these paragraphs, the tool — not this file — is the thing to investigate next. A reasonable test suite checks the boring cases first: one page, ten pages, a page with nothing on it, a page rotated sideways. The files in this collection cover each of those separately. This document is a machine-generated sample file. It contains no real data: every name, number, and figure on this page is placeholder content produced for software testing. Use it to exercise PDF tooling — text extraction, page manipulation, rendering, compression — without worrying about licensing or privacy. The file is dedicated to the public domain under CCo.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="46"/>
+    <location value="476"/>
+    <location value="228"/>
+    <location value="486"/>
+    CC0 / public domain — generated sample, no real data
+  </page_footer>
+</doclang>

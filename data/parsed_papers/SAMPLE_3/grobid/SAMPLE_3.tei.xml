@@ -1,0 +1,1206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">FSRNet: End-to-End Learning Face Super-Resolution with Facial Priors</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2017-11-29">29 Nov 2017</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author>
+							<persName><forename type="first">Yu</forename><surname>Chen</surname></persName>
+							<affiliation key="aff0">
+								<orgName type="institution">Nanjing University of Science and Technology</orgName>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Ying</forename><surname>Tai</surname></persName>
+							<affiliation key="aff1">
+								<orgName type="laboratory">Youtu Lab</orgName>
+								<address>
+									<region>Tencent</region>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Xiaoming</forename><surname>Liu</surname></persName>
+							<affiliation key="aff2">
+								<orgName type="institution">Michigan State University</orgName>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Chunhua</forename><surname>Shen</surname></persName>
+							<affiliation key="aff3">
+								<orgName type="institution">University of Adelaide</orgName>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Jian</forename><surname>Yang</surname></persName>
+							<affiliation key="aff0">
+								<orgName type="institution">Nanjing University of Science and Technology</orgName>
+							</affiliation>
+						</author>
+						<title level="a" type="main">FSRNet: End-to-End Learning Face Super-Resolution with Facial Priors</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2017-11-29">29 Nov 2017</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">D9F3B4670604CCE62BAD849E75CE8B69</idno>
+					<idno type="arXiv">arXiv:1711.10703v1[cs.CV]</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-12-29T13:49+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.1</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>23.47/0.6267 PSNR/SSIM 24.16/0.6670 25.33/0.7196 26.58/0.7659 Bicubic Target CoarseSR SRResNet FineSR Bicubic/CoarseSR SRResNet/FineSR Input (Bicubic) Target VDSR URDGN SRResNet FSRNet (Ours) FSRGAN (Ours) 14.9/0.55/1.24 PSNR/SSIM 15.5/0.58/1.38 15.9/0.58/1.18 17.0/0.60/0.95 Figure 1: Visual results of different super-resolution methods on scale factor 8.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1.">Introduction</head><p>Face Super-Resolution (SR), a.k.a. face hallucination, aims to generate a High-Resolution (HR) face image from a Low-Resolution (LR) input. It is a fundamental problem in face analysis, which can greatly facilitate face-related tasks, e.g., face alignment <ref type="bibr" target="#b15">[16,</ref><ref type="bibr" target="#b35">36]</ref>, face parsing <ref type="bibr" target="#b22">[23]</ref>, and face recognition <ref type="bibr" target="#b33">[34,</ref><ref type="bibr" target="#b39">40]</ref>, since most existing techniques would degrade substantially when given very LR face images.</p><p>As a special case of general image SR, there exists facespecific prior knowledge in face images, which can be pivotal for face SR and is unavailable for general image SR <ref type="bibr" target="#b21">[22,</ref><ref type="bibr" target="#b31">32,</ref><ref type="bibr" target="#b32">33]</ref>. For example, facial correspondence field could help recover accurate face shape <ref type="bibr" target="#b44">[45]</ref>, and facial components reveal rich facial details <ref type="bibr" target="#b30">[31,</ref><ref type="bibr" target="#b38">39]</ref>. However, as compared in Tab. 1, the previous face SR methods that utilize facial priors all adopt multi-stage, rather than end-to-end, training strategies, which is inconvenient and complicated.</p><p>Based on deep Convolutional Neural Network (CNN), in this work, we propose a novel end-to-end trainable Face Super-Resolution Network (FSRNet), which estimates facial landmark heatmaps and parsing maps during training, and then uses these prior information to better super-resolve very LR face images. It is a consensus that end-to-end training is desirable for CNN <ref type="bibr" target="#b15">[16]</ref>, which has been validated in many areas, e.g., speech recognition <ref type="bibr" target="#b7">[8]</ref> and image recognition <ref type="bibr" target="#b19">[20]</ref>. Unlike previous Face SR methods that estimate local solutions in separate stages, our end-to-end framework learns the global solution directly, which is more convenient and elegant. To be specific, since it is non-trivial to estimate facial landmarks and parsing maps directly from LR inputs, we first construct a coarse SR network to recover a coarse HR image. Then, the coarse HR image is sent to a fine SR Method VDSR <ref type="bibr" target="#b16">[17]</ref> SRResNet <ref type="bibr" target="#b21">[22]</ref> StructuredFH <ref type="bibr" target="#b38">[39]</ref> CBN <ref type="bibr" target="#b44">[45]</ref> URDGN <ref type="bibr" target="#b40">[41]</ref> AttentionFH <ref type="bibr" target="#b1">[2]</ref> LCGE <ref type="bibr" target="#b30">[31]</ref> FSRNet (ours) (CVPR <ref type="bibr">'</ref> network, where a fine SR encoder and a prior estimation network share the coarse HR image as the input, followed by a fine SR decoder. The fine SR encoder extracts the image features, while the prior estimation network estimates landmark heatmaps and parsing maps jointly, via multi-task learning. After that, the image features and facial prior knowledge are fed into a fine SR decoder to recover the final HR face. The coarse and fine SR networks constitute our basic FSRNet, which already significantly outperforms the state of the arts (Fig. <ref type="figure">1</ref>). To further generate realistic HR faces, Face Super-Resolution Generative Adversarial Network (FSRGAN) is introduced to incorporate the adversarial loss into the basic FSRNet. As in Fig. <ref type="figure">1</ref>, FSRGAN recovers more realistic textures than FSRNet, and clearly shows superiority over the others. It's a consensus that Generative Adversarial Network (GAN)-based models recover visually plausible images but may suffer from low Peak Signal-to-Noise Ratio (PSNR), Structural SIMilarity (SSIM) or other quantitative metrics, while Mean Squared Error (MSE)-based deep models recover smooth images but with high PSNR/SSIM. To quantitatively show the superiority of GAN-based model, in <ref type="bibr" target="#b21">[22]</ref>, the authors asked 26 users to conduct a mean opinion score testing. However, such a testing is not objective and difficult to follow for fair comparison. To address this problem, we introduce two related face analysis tasks, face alignment and parsing, as the new evaluation metrics for face SR, which are demonstrated to be suitable for both MSE and GAN-based models.</p><p>In summary, the main contributions of this work include:</p><p>• To the best of our knowledge, this is the first deep face super-resolution network utilizing facial geometry prior in a convenient and elegant end-to-end training manner.</p><p>• Two kinds of facial geometry priors: facial landmark heatmaps and parsing maps are introduced simultaneously.</p><p>• The proposed FSRNet achieves state-of-the-art performance when hallucinating unaligned and very lowresolution (16 × 16 pixels) face images by an upscaling factor of 8, and the extended FSRGAN further generates more realistic face images.</p><p>• Face alignment and parsing are adopted as the novel evaluation metrics for face super-resolution, which are further demonstrated to resolve the inconsistency of classic metrics w.r.t. the visual perception.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.">Related Work</head><p>We review the prior works from two perspectives, and contrast with the most relevant papers in Tab. 1.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Facial Prior Knowledge</head><p>There are many face SR methods that use facial prior knowledge to better super-resolve LR faces. Early techniques assume that faces are in a controlled setting with small variations. Baker and Kanade <ref type="bibr" target="#b0">[1]</ref> proposed to learn a prior on the spatial distribution of the image gradient for frontal face images. Wang et al. <ref type="bibr" target="#b36">[37]</ref> implemented the mapping between LR and HR faces by an eigen transformation. Kolouri et al. <ref type="bibr" target="#b17">[18]</ref> learnt a nonlinear Lagrangian model for HR face images, and enhanced the degraded image by finding the model parameters that could best fit the given LR data. Yang et al. <ref type="bibr" target="#b38">[39]</ref> incorporated the face priors by using the mapping between specific facial components. However, the matchings between components are based on the landmark detection results that are difficult to estimate when the down-sampling factor is large.</p><p>Recently, deep convolutional neural networks have been successfully applied to the face SR task. Zhu et al. <ref type="bibr" target="#b44">[45]</ref> super-resolved very LR and unaligned faces in a taskalternating cascaded framework. In their framework, face hallucination and dense correspondence field estimation are optimized alternatively. Besides, Song et al. <ref type="bibr" target="#b30">[31]</ref> proposed a two-stage method, which first generated facial components by CNNs and then synthesized fine-grained facial structures through a component enhancement method. Different from the above methods that conduct face SR in multiple steps, our FSRNet fully leverages facial landmark heatmaps and parsing maps in an end-to-end training manner. End-to-end Training End-to-end training is widely used in general image SR. Tai et al. <ref type="bibr" target="#b31">[32]</ref> proposed Deep Recursive Residual Network (DRRN) to address the problems of model parameters and accuracy, which recursively learns the residual unit in a multi-path model. The authors also proposed a deep end-to-end persistent memory network to address the long-term dependency problem in CNN for image restoration <ref type="bibr" target="#b32">[33]</ref>. Moreover, Ledig et al. <ref type="bibr" target="#b21">[22]</ref> proposed Super-Resolution Generative Adversarial Network (SRGAN) for photo-realistic image SR using a perceptual loss function that consists of an adversarial loss and a content loss.</p><p>There are also many face SR methods adopting the end-</p><formula xml:id="formula_0">Conv-BN-ReLU (<label>k3n64s1</label></formula><p>) Coarse SR Network Residual Block × 3 (k3n64s1) … … … Conv (k3n3s1) Conv-BN-ReLU (k3n64s2) Residual Block × 12 (k3n64s1) Conv-BN-ReLU (k3n64s1) Fine SR Encoder Deconv-BN-ReLU (k3n64s2) Residual Block × 3 (k3n64s1) Conv (k3n3s1) Conv-BN-ReLU (k3n64s1) Fine SR Decoder Conv (k1n128s1) … Conv-BN-ReLU (k7n64s2) Residual Block × 3 (k3n128s1) Pre-Process for HG HG Block × 2 Prior Estimation Network (BN) <ref type="bibr" target="#b11">[12]</ref> and ReLU <ref type="bibr" target="#b25">[26]</ref>. 'k3n64s1' indicates the kernel size to be 3 × 3, the feature map number to be 64 and the stride to be 1. We estimate a landmark by a heatmap , but for convenience of display, we show all landmarks in one heatmap here.</p><p>to-end training strategy. Yu et al. <ref type="bibr" target="#b40">[41]</ref> investigated GAN <ref type="bibr" target="#b6">[7]</ref> to create perceptually realistic HR face images. The authors further proposed transformative discriminative autoencoder to super-resolve unaligned, noisy and tiny LR face images <ref type="bibr" target="#b41">[42]</ref>. More recently, Cao et al. <ref type="bibr" target="#b1">[2]</ref> proposed an attention-aware face hallucination framework, which resorts to deep reinforcement learning for sequentially discovering attended patches and then performing the facial part enhancement by fully exploiting the global image interdependency. Different from the above methods that only rely on the power of deep models, our FSRNet is not only an end-to-end trainable Neural Network, but also combines the rich information from the facial prior knowledge.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.">Face Super-Resolution Network</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.1.">Overview of FSRNet</head><p>Our basic FSRNet F consists of four parts: coarse SR network, fine SR encoder, prior estimation network and finally a fine SR decoder. Denote x as the low-resolution input image, y and p as the recovered high-resolution image and estimated prior information by FSRNet.</p><p>Since the very low-resolution input image may be too indistinct for prior estimation, we first construct the coarse SR network to recover a coarse SR image,</p><formula xml:id="formula_1">y c = C(x),<label>(1)</label></formula><p>where C denotes the mapping from a LR image x to a coarse SR image y c by the coarse SR network. Then, y c is sent to the prior estimation network P and fine SR encoder F respectively,</p><formula xml:id="formula_2">p = P(y c ), f = F(y c ),<label>(2)</label></formula><p>where f is the features extracted by F. After encoding, the SR decoder D is utilized to recover the SR image by concatenating the image feature f and prior information p,</p><formula xml:id="formula_3">y = D(f , p),<label>(3)</label></formula><p>Given a training set {x (i) , ỹ(i) , p(i) } N i=1 , where N is the number of training images, ỹ(i) is the ground-truth highresolution image of the low-resolution image x (i) and p(i) is the corresponding ground-truth prior information, the loss function of our FSRNet is</p><formula xml:id="formula_4">L F (Θ) = 1 2N N i=1 { ỹ(i) -y (i) c 2 + ỹ(i) -y (i) 2 + λ p(i) -p (i) 2 },<label>(4)</label></formula><p>where Θ denotes the parameter set, λ is the weight of prior loss, and y (i) , p (i) are the recovered HR image and estimated prior information of the i-th image respectively.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.2.">Details inside FSRNet</head><p>We now present the details of our FSRNet, which consists of a coarse and a fine SR network, where the fine SR network contains three parts: a prior estimation network, a fine SR encoder and a fine SR decoder.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.2.1">Coarse SR network</head><p>First, we use a coarse SR network to roughly recover a coarse HR image. The motivation is that it is non-trivial to estimate facial landmark positions and parsing maps directly from a LR input image. Using the coarse SR network may help to ease the difficulties for estimating the priors. The architecture of the coarse SR network is shown in Fig. <ref type="figure" target="#fig_0">2</ref>. It starts with a 3×3 convolution followed by 3 residual blocks <ref type="bibr" target="#b9">[10]</ref>. Then another 3 × 3 convolutional layer is used to reconstruct the coarse HR image.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.2.2">Fine SR Network</head><p>In the following fine SR network, the coarse HR image is sent to two branches, prior estimation network and fine encoder network, to estimate facial priors and extract features, respectively. Then the decoder jointly uses results of both branches to recover the fine HR image. Prior Estimation Network Any real-world object has distinct distributions in its shape and texture, including face. Comparing facial shape with texture, we choose to model and leverage the shape prior for two considerations. First, when reducing the resolution from high to low, the shape information is better preserved compared to the texture, and hence is more likely to be extracted to facilitate superresolution. Second, it is much easier to represent shape prior than texture prior. For example, face parsing estimates the segmentations of different face components, and landmarks provide the accurate locations of facial keypoints. Both represent facial shapes, while parsing carries more granularity. In contrast, it is not clear how to represent the higherdimensional texture prior for a specific face.</p><p>Inspired by the recent success of stacked heatmap regression in human pose estimation <ref type="bibr" target="#b2">[3,</ref><ref type="bibr" target="#b26">27]</ref>, we adopt the Hour-Glass (HG) structure to estimate facial landmark heatmaps and parsing maps in our prior estimation network. Since both priors represent the 2D face shape, in our prior estimation network, the features are all shared between these two tasks, except the last layer. The detailed structure of prior estimation network is shown in Fig. <ref type="figure" target="#fig_0">2</ref>. To effectively consolidate features across scales and preserve spatial information in different scales, the hourglass block uses a skip connection mechanism between symmetrical layers. An 1 × 1 convolution layer follows to post-process the obtained features. Finally, the shared hourglass feature is connected to two separate 1 × 1 convolution layers to generate the landmark heatmaps and the parsing maps. Fine SR Encoder For fine SR encoder, inspired by the success of ResNet <ref type="bibr" target="#b9">[10]</ref> in SR <ref type="bibr" target="#b21">[22,</ref><ref type="bibr" target="#b31">32]</ref>, we utilize the residual blocks for feature extraction. Considering the computation cost, the size of our prior features is down-sampled to 64 × 64. To make the feature size consistent, the fine SR encoder starts with a 3 × 3 convolutional layer of stride 2 to down-sample the feature map to 64 × 64. Then the ResNet structure is utilized to extract image features. Fine SR Decoder The fine SR decoder jointly uses the features and priors to recover the final fine HR image. First, the prior feature p and image feature f are concatenated as the input of the decoder. Then a 3 × 3 convolutional layer reduces the number of feature maps to 64. A 4 × 4 deconvolutional layer is utilized to up-sample the feature map to size 128 × 128. Then 3 residual blocks are used to decode the features. Finally, a 3 × 3 convolutional layer is used to recover the fine HR image.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.3.">FSRGAN</head><p>As we know, GAN has shown great power in superresolution <ref type="bibr" target="#b21">[22]</ref>, which can generate photo-realistic images with superior visual effect than MSE-based deep models.</p><p>The key idea is to use a discriminative network to distinguish the super-resolved images and the real high-resolution images, and to train the SR network to deceive the discriminator.</p><p>To generate realistic high-resolution faces, our model utilizes GAN in the conditional manner <ref type="bibr" target="#b12">[13]</ref>. The objective function of the adversarial network C is expressed as: L C (F, C) = E[logC(ỹ, x)]+E[log(1-C(F(x), x)], (5) where C outputs the probability of the input been real and E is the expectation of the probability distribution. Apart from the adversarial loss L C , we further introduce a perceptual loss <ref type="bibr" target="#b14">[15]</ref> using high-level feature maps (i.e., features from 'relu5 3' layer) of the pre-trained VGG-16 network <ref type="bibr" target="#b29">[30]</ref> to help assess perceptually relevant characteristics,</p><formula xml:id="formula_5">L P = φ(y) -φ(ỹ) 2 ,<label>(6)</label></formula><p>where φ denotes the fixed pre-trained VGG model, and maps the images y/ỹ to the feature space. In this way, the final objective function of FSRGAN is:</p><formula xml:id="formula_6">arg min F max C L F (Θ) + γ C L C (F, C) + γ P L P , (<label>7</label></formula><formula xml:id="formula_7">)</formula><p>where γ C and γ P are the weights of GAN and perceptual loss, respectively.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.">Prior Knowledge for Face Super-Resolution</head><p>In this section, we would like to answer two questions: (1) Is facial prior knowledge really useful for face super-resolution? (2) How much improvement does different facial prior knowledge bring? To answer these questions, we conduct several tests on the 2, 330-image Helen dataset <ref type="bibr" target="#b20">[21]</ref>. The last 50 images are used for testing and the others are for training. We perform data augmentation on the training images. Specifically, we rotate the original images by 90 • , 180 • , 270 • and flip them horizontally. This results in 7 additional augmented images for each original one. Besides, each image in Helen dataset has a ground truth label of 194 landmarks and 11 parsing maps.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Effects of Facial Prior Knowledge</head><p>First, we demonstrate that facial prior knowledge is significant for face superresolution, even without any advanced processing steps. We remove the prior estimation network and construct a single-branch baseline network. Based on the baseline network, we introduce the ground truth facial prior information (i.e., landmark heatmaps and parsing maps) to the "concatenation" layer to construct a new network, as shown in Fig. <ref type="figure" target="#fig_1">3</ref>. For fair comparison, we keep the feature map number of "concatenation" layer the same between two networks, which means the results can contrast the effects of the facial prior knowledge. Fig. <ref type="figure" target="#fig_2">4</ref> presents the performance of 3 kinds of settings, including setting with or without parsing maps, landmark heatmaps, or both maps, respectively. As we can see, the models using prior information significantly outperform the corresponding baseline models with the PSNR improvement of 0.4 dB after using landmark heatmaps, 1.0 dB after using parsing maps, and 1.05 dB after using both priors, respectively. These huge improvements on PSNR clearly signify the positive effects of facial prior knowledge to face SR. Upper Bound Improvements from Priors Next, we focus on specific prior information, and study the upper bound improvements that different priors bring. Specifically, for facial landmarks, we introduce 3 sets of landmarks, i.e., 49, 97 and 194 landmarks, respectively. For parsing maps, we introduce the global and local parsing maps, respectively. The global parsing map is shown in Figs. <ref type="figure">5(b-c</ref>), while  The above results and analysis demonstrate the effects of both facial priors, and show the upper bound performance that we achieve if the priors are predicted perfectly. Since we use the recent popular facial alignment/parsing framework as the prior estimation network, the powerful learning ability enables the network to leverage the priors as much as possible, and hence can benefit the face SR. Apart from the benefit to PSNR, introducing facial prior may bring other advantages, such as more precise recovery of the face shape, as reflected by less errors on face alignment and parsing. More details are presented in the next section.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.">Experiments</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.1.">Implementation Details</head><p>Datasets We conduct extensive experiments on 2 datasets: Helen <ref type="bibr" target="#b20">[21]</ref> and celebA <ref type="bibr" target="#b24">[25]</ref>. Experimental setting on Helen dataset is described in Sec. 4. For celebA dataset, we use the first 18, 000 images for training, and the following 100 images for evaluation. It should be noted that celebA only has a ground truth of 5 landmarks. We further use a recent alignment model <ref type="bibr" target="#b3">[4]</ref> to estimate the 68 landmarks and adopt GFC <ref type="bibr" target="#b22">[23]</ref> to estimate the parsing maps as the ground truth. Training Setting We coarsely crop the training images according to their face regions and resize to 128 × 128 without any pre-alignment operation. Example training images from celebA and Helen are shown in Fig. <ref type="figure" target="#fig_4">6</ref>. For testing, any popular face detector <ref type="bibr" target="#b8">[9]</ref> can be used to obtain the cropped Parsing Landmark Both Figure <ref type="figure">7</ref>: Ablation study on effects of estimated priors.</p><p>image as the input. Same as <ref type="bibr" target="#b21">[22]</ref>, color images are used for training. The input low-resolution images are firstly enlarged by bicubic interpolation, and hence have the same size as the output high-resolution images. For implementation, we train our model with the Torch7 toolbox <ref type="bibr" target="#b4">[5]</ref>. The model is trained using the RMSprop algorithm with an initial learning rate of 2.5 × 10 -4 , and the mini-batch size of 14. We empirically set λ = 1, γ C = 10 -3 and γ P = 10 -1 for both datasets. Training a basic FSRNet on Helen dataset takes ∼6 hours on 1 Titan X GPU.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.2.">Ablation Study</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Effects of Estimated Priors</head><p>We conduct ablation study on the effects of our prior estimation network. Since our SR branch has the similar network structure as SRResNet <ref type="bibr" target="#b21">[22]</ref>, we clearly show how the performance improves with different kinds of facial priors based on the performance of SRResNet. In this test, we estimate the facial priors through the prior estimation network instead of using the ground truth conducted in Sec. 4. Same as the tests conducted in Fig. <ref type="figure" target="#fig_2">4 (a)</ref>, we conduct 3 experiments to estimate the landmark heatmaps, parsing maps, or both maps, respectively. In each experiment, we further compare our basic FSRNet with two other network structures. Specifically, by removing the prior estimation network from our basic FSRNet, the remaining parts constitute the first network, named 'Baseline v1', which has the similar structure and hence similar performance as SRResNet. The second network, named 'Baseline v2', has the same structure as our basic FSRNet except that there is no supervision on the prior estimation network.</p><p>Fig. <ref type="figure">7</ref> shows the results of different network structures. It can be seen that: (1) The second networks always outperform the first networks. The reason may be even without the supervision, the second branch learns additional features that provide more high-frequency signals to help SR. (2) Compared to the second networks, the supervision on prior knowledge further improves the performance, which indicates the estimated facial priors indeed have positive effects on face super-resolution. (3) The model using both priors achieves the best performance, which indicates richer prior information brings more improvement. (4) The best per-CFAN CFSS SDM DeepAlign FSRNet S1 FSRNet S2 9.45 7.26 7.88 6.50 9.44 7.04 formance reaches 25.85 dB, which is lower than the performance (i.e., 26.55 dB) when using ground truth. That means our estimated priors are not perfect and a better prior estimation network may result in higher model performance.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Effects of Hourglass Numbers</head><p>As discussed in Sec. 4, a powerful prior estimation network may lead to accurate prior estimation. Here, we study the effect of the hourglass number h in the prior estimation network. Specifically, we test h = 1/2/4, and the PSNR results are 25.69, 25.87, and 25.95 dB, respectively. Since using more hourglasses leads to a deeper structure, the learning ability of the prior estimation network grows, and hence better performance.</p><p>To intuitively show the adjustments in stacking more hourglasses, we show the landmark estimations of the first and second stacked hourglass in Fig <ref type="figure" target="#fig_5">8</ref>. It can be observed that the estimation is obviously improved in the second stacking.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.3.">Comparisons with State-of-the-Art Methods</head><p>We compare FSRNet with state-of-the-art SR methods, including generic SR methods like SRResNet <ref type="bibr" target="#b21">[22]</ref>, VDSR <ref type="bibr" target="#b16">[17]</ref> and SRCNN <ref type="bibr" target="#b5">[6]</ref>; and facial SR methods like GLN <ref type="bibr" target="#b34">[35]</ref> and URDGN <ref type="bibr" target="#b40">[41]</ref>. For fair comparison, we use the released codes of the above models and train all models with the same training set. For URDGN <ref type="bibr" target="#b40">[41]</ref>, we only train the generator to report PSNR/SSIMs, but the entire GAN network for qualitative comparisons. Face Super-Resolution First, we compare FSRNet with the state of the arts quantitatively. Tab. 2 summarizes quantitative results on the two datasets. Our FSRNet significantly outperforms state of the arts in both PSNR and SSIM. Not suprisingly, FSRGAN achieves low PSNR/SSIMs. Besides, we also present FSRNet aug, which sends multiple augmented test images during inference and then fuse the outputs to report the results. This simple yet effective trick brings significant improvements.</p><p>Qualitative  Figure 10: Comparisons with CBN and Wavelet-SRNet.</p><p>works are illustrated in Fig. <ref type="figure">9</ref>. Benefiting from the facial prior knowledge, our method produces relatively sharper edges and shapes, while other methods may give more blurry results. Moreover, FSRGAN further recovers sharper facial textures than FSRNet.</p><p>We next compare FSRGAN with two recent face SR methods: Wavelet-SRNet <ref type="bibr" target="#b10">[11]</ref> and CBN <ref type="bibr" target="#b44">[45]</ref>. We follow the same experimental setting on handling occlued face as <ref type="bibr" target="#b10">[11]</ref> and directly import the 16 × 16 test examples from <ref type="bibr" target="#b10">[11]</ref> for super-resolving 128 × 128 HR images. As shown in Fig. <ref type="figure">10</ref>, FSRGAN achieves relatively sharper shapes (e.g., nose in all cases) than the state of the arts.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Face Alignment</head><p>Apart from the evaluation of PSNR/SSIM, we introduce face alignment as a novel evaluation metric for face super-resolution, since accurate face recovery should lead to accurate shape/geometry, and hence accurate landmark points. We adopt a popular alignment model CFAN <ref type="bibr" target="#b42">[43]</ref> to estimate the landmarks of different recovered images. Fig. <ref type="figure" target="#fig_8">11</ref> shows the recovered images of SRResNet and our FSRNet, including the results from coarse SR net and final output. Tab. <ref type="table">3</ref>  23.47/0.6267 PSNR/SSIM 24.16/0.6670 25.33/0.7196 26.58/0.7659 Bicubic Target CoarseSR SRResNet FineSR Bicubic/CoarseSR SRResNet/FineSR Bicubic CoarseSR SRResNet FineSR FSRGAN Target 5.87 5.42 4.87 4.18 3.97 3.32</p><p>Table 3: Comparisons of alignment (NRMSE) on Helen dataset.</p><p>to SRResNet, our final output provides visually superior estimation on mouth, eyes and shape, and also achieves a large margin of 0.7 quantitatively. That demonstrates the effectiveness of using landmark priors for training.</p><p>On the other hand, we also compare the landmarks directly estimated by FSRNet as a by-product, with other methods <ref type="bibr" target="#b18">[19,</ref><ref type="bibr" target="#b37">38,</ref><ref type="bibr" target="#b42">43,</ref><ref type="bibr" target="#b43">44]</ref> using their released codes, as shown in the bottom of Fig. <ref type="figure" target="#fig_5">8</ref>. It should be noted that our method starts with the LR images while others are tested directly on the ground-truth 8× HR images. Despite the disadvantage in the input image resolution, our method outperforms most recent methods and is competitive with the state of the art. Face Parsing We also introduce face parsing as another evaluation metric for face super-resolution. Although our prior estimation network can predict the parsing maps from the LR inputs, for fair comparison, we adopt a recent model GFC <ref type="bibr" target="#b22">[23]</ref> to generate the facial parsing maps for the recovered images of all methods, including the bicubic inputs, our coarse SR net, SRResNet, our fine SR net, and targets, respectively. PSNR, SSIM, and Mean Squared Error (MSE) metrics are reported in Tab. 4. As we can see, the coarse SR net also has positive effects on face parsing, and our FSRNet outperforms SRResNet in all of the three evaluations. Fig. <ref type="figure" target="#fig_0">12</ref> presents the estimated parsing maps by <ref type="bibr" target="#b22">[23]</ref>, the parsing maps from our final HR images recover complete and accurate components, while SRResNet may generate wrong shapes or even lose components (e.g., mouth).</p><p>Here, we adopt two side tasks, face alignment and parsing, as the new evaluation metrics for face super resolution. They can subjectively evaluate the quality of geometry in the recovered images, which is comprementary to the classic PSNR/SSIM metrics that focus more on photometric quality. Further, Tab. 3 and 4 show that FSRGAN outperforms FSRNet on both metrics, which is consistent with the superior visual quality in Fig. <ref type="figure">9</ref>. This consistency actually addresses one issue in GAN-based superresolution methods, which has superior visual quality, but lower PSNR/SSIM. This also shows that GAN-based methods can better recover the facial geometry, in addition to perceived visual quality. Time Complexity Unlike CBN that needs multiple steps and trains multiple models for face hallucination, our FSRNet is faster and more convenient to use, which only needs one forward process for inference and costs 0.012s on Titan X GPU, for a 128 × 128 image. For comparison, CBN has four cascades and totally consumes 3.84s <ref type="bibr" target="#b44">[45]</ref>, while the traditional face SR requires more time, e.g., <ref type="bibr" target="#b23">[24]</ref> needs 8 minutes and <ref type="bibr" target="#b13">[14]</ref> needs 15 -20 minutes.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="6.">Conclusions</head><p>In this paper, a novel deep end-to-end trainable Face Super-Resolution Network (FSRNet) is proposed for face super-resolution. The key component of FSRNet is the prior estimation network, which not only helps to improve the photometric recovery in terms of PSNR/SSIM, but also provides a solution for accurate geometry estimation directly from very LR images, as shown in the results of facial landmarks/parsing maps. Extensive experimental results show that our FSRNet achieves superior performance than the state of the arts on unaligned face images, both quantitatively and qualitatively. Following the main idea of this work, future research can be expanded in various aspects, including designing a better prior estimation network, e.g., learning the fine SR network iteratively, and investigating other useful facial priors, e.g., texture.  occlusion Bicubic Target FSRNet FSRGAN Bicubic Target FSRNet FSRGAN Bicubic Target FSRNet FSRGAN 4× 8× 4× 8× Figure 19: Robustness of FSRNet/FSRGAN to occlusion. Please zoom in for better view.</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Figure 2 :</head><label>2</label><figDesc>Figure 2: Network structure of the proposed FSRNet. 'Conv-BN-ReLU' indicates a convolutional layer, followed by Batch Normalization</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Figure 3 :</head><label>3</label><figDesc>Figure 3: Structure of "upper-bound" model. The ground-truth priors are directly concatenated with image features. Removing priors in the red box and increasing the number of image features by the number of channels in prior induce to the baseline model.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Figure 4 :</head><label>4</label><figDesc>Figure 4: Effects of facial prior knowledge. (a) Comparisons between baselines and models with ground truth priors. The upper bound performance of landmark priors with different numbers of landmarks (b), and parsing priors with different types of parsing maps (c).</figDesc><graphic coords="5,54.90,70.55,145.15,92.42" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><head>Fig. 5 (Figure 5 :</head><label>55</label><figDesc>Figure 5: Parsing maps of Helen images. (a) Original image. (b) Color visualization map generated by 11 ground truth parsing maps [23]. It is used as part of the global parsing map. (c) Global parsing maps from the ground truth. (d) Local parsing maps from the ground truth, containing left eyebrow, right eyebrow, left eye, right eye, nose, upper lip, inner mouth, and lower lip, respectively.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head>Figure 6 :</head><label>6</label><figDesc>Figure 6: Training examples of CelebA (top) and Helen (bottom). improvements than the landmark prior. (2) Global parsing maps are more useful than local parsing maps. (3) More landmark heatmaps have minor improvements than the version using 49 landmarks.The above results and analysis demonstrate the effects of both facial priors, and show the upper bound performance that we achieve if the priors are predicted perfectly. Since we use the recent popular facial alignment/parsing framework as the prior estimation network, the powerful learning ability enables the network to leverage the priors as much as possible, and hence can benefit the face SR. Apart from the benefit to PSNR, introducing facial prior may bring other advantages, such as more precise recovery of the face shape, as reflected by less errors on face alignment and parsing. More details are presented in the next section.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Figure 8 :</head><label>8</label><figDesc>Figure8: Landmark estimations by FSRNet on CelebA. The first row shows the results of the first stacked HG (FSRNet S1) and the second row is of the second HG (FSRNet S2). Please zoom in to see the improvements. In the bottom, NRMSEs of the first four methods are achieved by testing directly on the ground-truth HR images.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><head>Figure 9 :Figure 10 :</head><label>910</label><figDesc>Figure 9: Qualitative comparisons. Top two examples come from Helen and others are from celebA. Please zoom in to see the differences. Bicubic Target CBN Wavelet-SRNet FSRGAN (Ours)</figDesc><graphic coords="7,23.96,434.31,284.80,78.23" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><figDesc>presents the Normalized Root Mean Squared Error (NRMSE) results, which is a popular metric in face alignment and small NRMSE indicates better alignment performance. From the results we can see that: (1) It is difficult for the state-of-theart alignment model to estimate landmarks directly from very low-resolution images. The estimated landmarks of the bicubic image exhibit large errors around mouth, eyes or other components. In FSRNet, the coarse SR net can ease the alignment difficulty to some extent, which leads to better NRMSE than the input bicubic image. (2) Compared</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><head>Figure 11 :</head><label>11</label><figDesc>Figure 11: Qualitative comparison of face alignment.</figDesc><graphic coords="8,107.20,114.95,173.99,173.99" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_9"><head>Figure 17 :</head><label>17</label><figDesc>Figure 17: Robustness of FSRNet/FSRGAN to pose. Please zoom in for better view.</figDesc><graphic coords="12,34.94,169.57,216.59,111.16" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_10"><head>Figure 18 :Figure 19 :</head><label>1819</label><figDesc>Figure 18: Robustness of FSRNet/FSRGAN to expression. Please zoom in for better view.</figDesc><graphic coords="12,200.07,385.95,216.92,111.33" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0"><head>Table 1 :</head><label>1</label><figDesc>Comparisons with previous state-of-the-art super-resolution methods, where VDSR and SRResNet are generic image SR methods, and StructuredFH, CBN, URDGN, AttentionFH and LCGE are face SR methods.</figDesc><table><row><cell></cell><cell>16)</cell><cell>(CVPR'17)</cell><cell>(CVPR'13)</cell><cell>(ECCV'16)</cell><cell>(ECCV'16)</cell><cell>(CVPR'17)</cell><cell>(IJCAI'17)</cell><cell></cell></row><row><cell cols="9">Facial Prior KNWL Landmark/parsing maps Unaligned × × Components Dense corres. field × × Components √ √ × √ × × × √</cell></row><row><cell>Scale Factor</cell><cell>2/3/4</cell><cell>2/4</cell><cell>4</cell><cell>2/3/4</cell><cell>8</cell><cell>4/8</cell><cell>4</cell><cell>8</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_1"><head>Table 2 :</head><label>2</label><figDesc>comparisons of FSRNet/FSRGAN with priorBenchmark super-resolution, with PSNR/SSIMs for scale factor 8. Red/blue color indicate the best/second best performance.</figDesc><table><row><cell>Dataset</cell><cell>Bicubic</cell><cell></cell><cell>SRCNN</cell><cell>VDSR</cell><cell>SRResNet</cell><cell></cell><cell>GLN</cell><cell>URDGN</cell><cell>FSRNet</cell><cell>FSRNet aug</cell><cell>FSRGAN</cell></row><row><cell>Helen</cell><cell cols="2">23.69/0.6592</cell><cell>23.97/0.6779</cell><cell>24.61/0.6980</cell><cell cols="2">25.30/0.7297</cell><cell>24.11/0.6922</cell><cell>24.22/0.6909</cell><cell>25.87/0.7602</cell><cell>26.21/0.7720</cell><cell>25.10/0.7234</cell></row><row><cell>celebA</cell><cell cols="2">23.75/0.6423</cell><cell>24.26/0.6634</cell><cell>24.83/0.6878</cell><cell cols="2">25.82/0.7369</cell><cell>24.55/0.6867</cell><cell>24.63/0.6851</cell><cell>26.31/0.7522</cell><cell>26.60/0.7628</cell><cell>25.20/0.7023</cell></row><row><cell cols="2">Target</cell><cell cols="2">Input (Bicubic)</cell><cell cols="2">VDSR</cell><cell cols="2">URDGN</cell><cell>SRResNet</cell><cell cols="2">FSRNet (Ours) FSRGAN (Ours)</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_2"><head>Table 4 :</head><label>4</label><figDesc>15.7/0.62/0.75 16.7/0.67/0.696 15.9/0.64/0.72 16.0/0.65/0.73 16.2/0.66/0.71 14.9/0.55/1.24 17.6/0.65/0.785 15.5/0.58/1.38 15.9/0.58/1.18 17.0/0.60/0.95Figure 12: Qualitative comparison of face parsing. Comparisons of face parsing on Helen dataset.</figDesc><table><row><cell>Target</cell><cell>Bicubic</cell><cell>CoarseSR</cell><cell>SRResNet</cell><cell>FineSR</cell><cell>FSRGAN</cell></row><row><cell>PSNR/SSIM/MSE</cell><cell></cell><cell></cell><cell></cell><cell></cell><cell></cell></row><row><cell>PSNR/SSIM/MSE</cell><cell></cell><cell></cell><cell></cell><cell></cell><cell></cell></row><row><cell>Methods</cell><cell>Bicubic</cell><cell>CoarseSR</cell><cell>SRResNet</cell><cell>FineSR</cell><cell>FSRGAN</cell></row><row><cell>PSNR</cell><cell>14.47</cell><cell>14.91</cell><cell>15.32</cell><cell>15.89</cell><cell>16.11</cell></row><row><cell>SSIM</cell><cell>0.570</cell><cell>0.585</cell><cell>0.603</cell><cell>0.622</cell><cell>0.629</cell></row><row><cell>MSE</cell><cell>1.170</cell><cell>1.100</cell><cell>1.047</cell><cell>0.976</cell><cell>0.934</cell></row></table></figure>
+		</body>
+		<back>
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="7.">Appendix</head><p>This supplementary material provides additional details of the following:</p><p>(1) The network structure of the discriminator in FSRGAN.</p><p>(2) More qualitative comparisons with CBN <ref type="bibr" target="#b44">[45]</ref> and several other state-of-the-art face SR methods <ref type="bibr" target="#b13">[14,</ref><ref type="bibr" target="#b28">29,</ref><ref type="bibr" target="#b38">39]</ref>.</p><p>(3) More visual examples to show robustness of our FSRNet and FSRGAN on different facial variations.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="7.1.">Structure of Discriminator in FSRGAN</head><p>We follow the previous work <ref type="bibr" target="#b12">[13]</ref> to use the "Patch-GAN" structure in our discriminator, which down-samples the 128 × 128 input images to 8 × 8 feature maps, as shown in Fig. <ref type="figure" target="#fig_12">13</ref>. Each pixel in the feature map corresponds to a 16 × 16 patch in the original image, and the discriminator predicts the identity (fake or real) of each patch in the input.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="7.2.">More Comparisons with State of the Arts</head><p>Next, we present more qualitative comparisons with state-of-the-art face SR methods <ref type="bibr" target="#b13">[14,</ref><ref type="bibr" target="#b28">29,</ref><ref type="bibr" target="#b38">39,</ref><ref type="bibr" target="#b44">45]</ref>. We follow the same experimental setting as CBN <ref type="bibr" target="#b44">[45]</ref>, which uses the entire dataset celebA for training and test on dataset PubFig83 <ref type="bibr" target="#b27">[28]</ref>. Here, we train our FSRNet/FSRGAN on the scale factor of 4×, with the first 201, 599 images or training and the last 1, 000 images for validation. During testing, same as <ref type="bibr" target="#b13">[14,</ref><ref type="bibr" target="#b44">45]</ref>, we blur HR faces with σ = 0.4 to evaluate the robustness of our model on low-resolution and unknown gaussian blur simultaneously. Results are shown in Fig. <ref type="figure">15</ref>. Compared with CBN, our models have 3 advantages: (1) Our FSRNet looks more similar to the target image than CBN, and FSRGAN recovers competitive results to the target images. (2) There exists border effects in the recovered images of CBN, which is not a problem to our models. (3) CBN needs several steps and models to recover the HR image, which is slow and inconvenient. Our method only needs one forward process during inference, which is fast and convenient.</p><p>In Fig. <ref type="figure" target="#fig_13">14</ref>, we further present our results on recovering the exact three failure cases shown in CBN <ref type="bibr" target="#b44">[45]</ref>. Our models recover sharper and more accurate results than CBN in all three cases. In the first example, CBN exists ghosting effect, while ours are more robust to facial misalignment and pose variations. In the second example, CBN recovers incorrect gaze direction, while ours show the correct direction. In the last example, over-synthesis of eyes is shown in CBN; ours also show this trend but are still better than CBN.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="7.3.">Robustness to Facial Variations</head><p>In our paper, we have shown the ability of our models on handling occluded faces. Next, based on the model trained by 201, 599 images from celebA, we present more</p><p>Conv (k4n64s2) -LeakyReLU (0.2) Conv (k4n128s2) -BN -LeakyReLU (0.2) Conv (k4n256s2) -BN -LeakyReLU (0.2) Conv (k4n512s2) -BN -LeakyReLU(0.2) Conv (k4n512s1) -BN -LeakyReLU (0.2) Conv (k4n1s1) -BN -Sigmoid 1, if real 0, if fake  visual examples from the other 1, 000 validation images on two scale factors, 4× and 8×, to show the robustness of our models on more facial variations. Specifically, Fig. <ref type="figure">16</ref> shows the robustness of our models to misalignment; Fig. <ref type="figure">17</ref> shows the robustness to pose; Fig. <ref type="figure">18</ref> shows the robustness to expression; and Fig. <ref type="figure">19</ref> shows the robustness to occlusions. The extensive examples demonstrate the robustness of our models to different facial variations. Last but not least, our models can recover extremely good results, which are indeed similar to the ground truth HR images, when handling scale factor to be 4×.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Bicubic</head><p>Target CBN FSRNet FSRGAN Jin et al. StructuredFH NBF </p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_12"><head>Figure 13 :</head><label>13</label><figDesc>Structure of the discriminator network. The input is the concatenation of the low-resolution image with the recovered high-resolution image (fake) or the ground-truth one (real).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_13"><head>Figure 14 :</head><label>14</label><figDesc>Qualitative results on the exact three representative failure cases of CBN<ref type="bibr" target="#b44">[45]</ref>. Please zoom in to see the differences.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_15"><head>Figure 15 :Figure 16 :</head><label>1516</label><figDesc>Qualitative results on dataset PubFig83. The test samples presented are imported directly from<ref type="bibr" target="#b44">[45]</ref>.Robustness of FSRNet/FSRGAN to misalignment. Please zoom in for better view.</figDesc></figure>
+			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Hallucinating faces</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Baker</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Kanade</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">FG</title>
+		<imprint>
+			<date type="published" when="2000">2000</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">S. Baker and T. Kanade. Hallucinating faces. In FG, 2000.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">Attention-aware face hallucination via deep reinforcement learning</title>
+		<author>
+			<persName><forename type="first">Q</forename><surname>Cao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Shi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Li</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Q. Cao, L. Lin, Y. Shi, X. Liang, and G. Li. Attention-aware face hallucination via deep reinforcement learning. In CVPR, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">Adversarial PoseNet: A Structure-aware Convolutional Network for Human Pose Estimation</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X.-S</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Jian</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Y. Chen, C. Shen, X.-S. Wei, L. Liu, and Y. Jian. Adversar- ial PoseNet: A Structure-aware Convolutional Network for Human Pose Estimation. In ICCV, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<monogr>
+		<title level="m" type="main">Adversarial learning of structure-aware fully convolutional networks for landmark localization</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Shen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X.-S</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yang</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1711.00253</idno>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Y. Chen, C. Shen, X.-S. Wei, L. Liu, and J. Yang. Adversarial learning of structure-aware fully convolutional networks for landmark localization. arXiv:1711.00253, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Torch7: A matlab-like environment for machine learning</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Collobert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Kavukcuoglu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Farabet</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">NIPS Workshop</title>
+		<imprint>
+			<date type="published" when="2011">2011</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">R. Collobert, K. Kavukcuoglu, and C. Farabet. Torch7: A matlab-like environment for machine learning. In NIPS Workshop, 2011.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Image super-resolution using deep convolutional networks</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Dong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Loy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Tang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Trans. on PAMI</title>
+		<imprint>
+			<biblScope unit="volume">38</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="295" to="307" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C. Dong, C. Loy, K. He, and X. Tang. Image super-resolution using deep convolutional networks. IEEE Trans. on PAMI, 38(2):295-307, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Generative adversarial nets</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Goodfellow</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Pouget-Abadie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Mirza</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Warde-Farley</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ozair</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Courville</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Bengio</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">NIPS</title>
+		<imprint>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">I. Goodfellow, J. Pouget-Abadie, M. Mirza, B. Xu, D.Warde- Farley, S. Ozair, A. Courville, and Y. Bengio. Generative adversarial nets. In NIPS, 2014.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Speech recognition with deep recurrent neural networks</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Graves</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Rahman Mohamed</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Hinton</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">In ICASSP</title>
+		<imprint>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">A. Graves, A. rahman Mohamed, and G. Hinton. Speech recognition with deep recurrent neural networks. In ICASSP, 2013.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Scale-aware face detection</title>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Hao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Qin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Hu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Z. Hao, Y. Liu, H. Qin, J. Yan, X. Li, and X. Hu. Scale-aware face detection. In CVPR, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Deep residual learning for image recognition</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Sun</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning for image recognition. In CVPR, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Wavelet-srnet: A wavelet-based cnn for multi-scale face super resolution</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Tan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">H. Huang, R. He, Z. Sun, and T. Tan. Wavelet-srnet: A wavelet-based cnn for multi-scale face super resolution. In ICCV, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Batch normalization: Accelerating deep network training by reducing internal covariate shift</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ioffe</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Szegedy</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICML</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">S. Ioffe and C. Szegedy. Batch normalization: Accelerating deep network training by reducing internal covariate shift. In ICML, 2015.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Image-to-image translation with conditional adversarial networks</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Isola</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J.-Y</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">A</forename><surname>Efros</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">P. Isola, J.-Y. Zhu, T. Zhou, and A. A. Efros. Image-to-image translation with conditional adversarial networks. In CVPR, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Robust multi-image based blind face hallucination</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Jin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Bouganis</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Y. Jin and C. Bouganis. Robust multi-image based blind face hallucination. In CVPR, 2015.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Perceptual losses for real-time style transfer and super-resolution</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Johnson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Alahi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Fei-Fei</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">J. Johnson, A. Alahi, and L. Fei-Fei. Perceptual losses for real-time style transfer and super-resolution. In ECCV, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Pose-invariant face alignment with a single cnn</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Jourabloo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Ren</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">A. Jourabloo, M. Ye, X. Liu, and L. Ren. Pose-invariant face alignment with a single cnn. In ICCV, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Accurate image superresolution using very deep convolutional networks</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">K</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">M</forename><surname>Lee</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">J. Kim, J. K. Lee, and K. M. Lee. Accurate image super- resolution using very deep convolutional networks. In CVPR, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Transport-based single frame super resolution of very low resolution face images</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Kolouri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">K</forename><surname>Rohde</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">S. Kolouri and G. K. Rohde. Transport-based single frame super resolution of very low resolution face images. In CVPR, 2015.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<monogr>
+		<title level="m" type="main">Deep alignment network: A convolutional neural network for robust face alignment</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Kowalski</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Naruniec</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Trzcinski</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+			<publisher>CVPRW</publisher>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">M. Kowalski, J. Naruniec, and T. Trzcinski. Deep align- ment network: A convolutional neural network for robust face alignment. In CVPRW, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">Imagenet classification with deep convolutional neural networks</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Krizhevsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">I</forename><surname>Sutskever</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><forename type="middle">E</forename><surname>Hinton</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">NIPS</title>
+		<imprint>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">A. Krizhevsky, I. Sutskever, and G. E. Hinton. Imagenet classification with deep convolutional neural networks. In NIPS, 2012.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Interactive facial feature localization</title>
+		<author>
+			<persName><forename type="first">V</forename><surname>Le</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Brandt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Boudev</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">S</forename><surname>Huang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">V. Le, J. Brandt, Z. Lin, L. Boudev, and T. S. Huang. Inter- active facial feature localization. In ECCV, 2012.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Photo-realistic single image super-resolution using a generative adversarial network</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Ledig</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Theis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Huszar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Caballero</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Aitken</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Tejani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Totz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Shi</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C. Ledig, L. Theis, F. Huszar, J. Caballero, A. Aitken, A. Te- jani, J. Totz, Z. Wang, and W. Shi. Photo-realistic single im- age super-resolution using a generative adversarial network. In CVPR, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Generative face completion</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M.-H</forename><surname>Yang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Y. Li, S. Liu, J. Yang, and M.-H. Yang. Generative face completion. In CVPR, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Face hallucination: Theory and practice</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Shum</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Freeman</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IJCV</title>
+		<imprint>
+			<date type="published" when="2007">2007</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C. Liu, H. Shum, and W. Freeman. Face hallucination: The- ory and practice. IJCV, 2007.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Deep learning face attributes in the wild</title>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Luo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Tang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Z. Liu, P. Luo, X. Wang, and X. Tang. Deep learning face attributes in the wild. In ICCV, 2015.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">Rectified linear units improve restricted boltzmann machines</title>
+		<author>
+			<persName><forename type="first">V</forename><surname>Nair</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Hinton</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICML</title>
+		<imprint>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">V. Nair and G. Hinton. Rectified linear units improve re- stricted boltzmann machines. In ICML, 2010.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">Stacked hourglass networks for human pose estimation</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Newell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Deng</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<biblScope unit="page" from="483" to="499" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">A. Newell, K. Yang, and J. Deng. Stacked hourglass net- works for human pose estimation. In ECCV, pages 483-499, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<monogr>
+		<title level="m" type="main">Scaling up biologically-inspired computer vision: A case study in unconstrained face recognition on facebook</title>
+		<author>
+			<persName><forename type="first">N</forename><surname>Pinto</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Stone</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Zickler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Cox</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2011">2011</date>
+			<publisher>CVPRW</publisher>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">N. Pinto, Z. Stone, T. Zickler, and D. Cox. Scaling up biologically-inspired computer vision: A case study in un- constrained face recognition on facebook. In CVPRW, 2011.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">Naive bayes superresolution forest</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Salvador</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Perez-Pellitero</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">J. Salvador and E. Perez-Pellitero. Naive bayes super- resolution forest. In ICCV, 2015.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<analytic>
+		<title level="a" type="main">Very deep convolutional networks for large-scale image recognition</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Simonyan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Zisserman</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICLR</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">K. Simonyan and A. Zisserman. Very deep convolutional networks for large-scale image recognition. In ICLR, 2015.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Learning to hallucinate face images via component generation and enhancement</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Song</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Bao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Q</forename><surname>Yang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">IJCAI</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Y. Song, J. Zhang, S. He, L. Bao, and Q. Yang. Learning to hallucinate face images via component generation and en- hancement. In IJCAI, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<analytic>
+		<title level="a" type="main">Image super-resolution via deep recursive residual network</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Tai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Liu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Y. Tai, J. Yang, and X. Liu. Image super-resolution via deep recursive residual network. In CVPR, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<analytic>
+		<title level="a" type="main">Memnet: A persistent memory network for image restoration</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Tai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Xu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICCV</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Y. Tai, J. Yang, X. Liu, and C. Xu. Memnet: A persistent memory network for image restoration. In ICCV, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Deepface: Closing the gap to human-level performance in face verification</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Taigman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Ranzato</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Wolf</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Y. Taigman, M. Yang, M. Ranzato, and L. Wolf. Deepface: Closing the gap to human-level performance in face verifica- tion. In CVPR, 2014.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<monogr>
+		<author>
+			<persName><forename type="first">O</forename><surname>Tuzel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Taguchi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">R</forename><surname>Hershey</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1603.07235</idno>
+		<title level="m">Global-local face upsampling network</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">O. Tuzel, Y. Taguchi, and J. R. Hershey. Global-local face upsampling network. arXiv:1603.07235, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<analytic>
+		<title level="a" type="main">Project-out cascaded regression with an application to face alignment</title>
+		<author>
+			<persName><forename type="first">G</forename><surname>Tzimiropoulos</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">G. Tzimiropoulos. Project-out cascaded regression with an application to face alignment. In CVPR, 2015.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<analytic>
+		<title level="a" type="main">Hallucinating face by eigentransformation</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Tang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE TSMC, Part C</title>
+		<imprint>
+			<biblScope unit="volume">35</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="425" to="434" />
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">X. Wang and X. Tang. Hallucinating face by eigentransfor- mation. IEEE TSMC, Part C, 35(3):425-434, 2005.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<monogr>
+		<title level="m" type="main">Supervised descent method and its applications to face alignment</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>Xiong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>De</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Torre</forename></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2013">2013</date>
+			<biblScope unit="page" from="532" to="539" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">X. Xiong and F. De la Torre. Supervised descent method and its applications to face alignment. pages 532-539, 2013.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<analytic>
+		<title level="a" type="main">Structured face hallucination</title>
+		<author>
+			<persName><forename type="first">C.-Y</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M.-H</forename><surname>Yang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C.-Y. Yang, S. Liu, and M.-H. Yang. Structured face halluci- nation. In CVPR, 2013.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<analytic>
+		<title level="a" type="main">Nuclear norm based matrix regression with applications to face recognition with occlusion and illumination changes</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Luo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Qian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Tai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Xu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE Trans. on PAMI</title>
+		<imprint>
+			<biblScope unit="volume">39</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="156" to="171" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">J. Yang, L. Luo, J. Qian, Y. Tai, F. Zhang, and Y. Xu. Nu- clear norm based matrix regression with applications to face recognition with occlusion and illumination changes. IEEE Trans. on PAMI, 39(1):156-171, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b40">
+	<analytic>
+		<title level="a" type="main">Ultra-resolving face images by discriminative generative networks</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Porikli</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">X. Yu and F. Porikli. Ultra-resolving face images by discrim- inative generative networks. In ECCV, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b41">
+	<analytic>
+		<title level="a" type="main">Hallucinating very low-resolution unaligned and noisy face images by transformative discriminative autoencoders</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Porikli</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">CVPR</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">X. Yu and F. Porikli. Hallucinating very low-resolution un- aligned and noisy face images by transformative discrimina- tive autoencoders. In CVPR, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b42">
+	<monogr>
+		<title level="m" type="main">Coarse-to-fine autoencoder networks (cfan) for real-time face alignment</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Shan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Kan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Chen</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2014">2014</date>
+			<publisher>Springer</publisher>
+			<biblScope unit="page" from="1" to="16" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">J. Zhang, S. Shan, M. Kan, and X. Chen. Coarse-to-fine auto- encoder networks (cfan) for real-time face alignment. pages 1-16. Springer, 2014.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b43">
+	<monogr>
+		<title level="m" type="main">Face alignment by coarse-to-fine shape searching</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">Change</forename><surname>Loy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Tang</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+			<biblScope unit="page" from="4998" to="5006" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">S. Zhu, C. Li, C. Change Loy, and X. Tang. Face alignment by coarse-to-fine shape searching. pages 4998-5006, 2015.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b44">
+	<analytic>
+		<title level="a" type="main">Deep cascaded binetwork for face hallucination</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Loy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">X</forename><surname>Tang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ECCV</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">S. Zhu, S. Liu, C. Loy, and X. Tang. Deep cascaded bi- network for face hallucination. In ECCV, 2016.</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Rational Cherednik Algebras and Torus Knot Invariants</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2024-02-29">29 Feb 2024</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author>
+							<persName><forename type="first">Xinchun</forename><surname>Ma</surname></persName>
+						</author>
+						<title level="a" type="main">Rational Cherednik Algebras and Torus Knot Invariants</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2024-02-29">29 Feb 2024</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">E8C4B6371590AEF8DD914160CC775441</idno>
+					<idno type="arXiv">arXiv:2402.18770v1[math.RT]</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-12-28T13:55+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.1</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>In <ref type="bibr" target="#b17">[GORS14]</ref>, the HOMFLY polynomial of the (m, n) torus knot Tm,n is extracted from the doubly graded character of the finite-dimensional representation L m n of the type An-1 rational Cherednik algebra. It is furthermore conjectured in loc. cit. that one can obtain the triply-graded Khovanov-Rozansky homology of Tm,n by considering a certain filtration on L m n . In this paper, we show that two of the proposed candidates, the algebraic filtration and the inductive filtration, are equal.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1">Introduction</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1.1">The rational Cherednik algebra and link homology</head><p>The HOMFLY polynomial is a link invariant defined by the skein relation in the form of a two-variable polynomial, generalizing the one-variable Alexander polynomial and the Jones polynomial. In the early 2000s, these link polynomials were realized as Euler characteristics of various link homology theories. This process was inspired by the ideas of "categorification", for a survey, see <ref type="bibr" target="#b20">[Kho06]</ref>. Remarkably, the HOMFLY polynomial was categorified by the Khovanov-Rozansky (KhR) link homology using matrix factorization <ref type="bibr" target="#b22">[KR08]</ref>. Soon after, the construction of the KhR homology was modified using Hochschild homology of Soergel bimodules (hence the notation HHH), which revealed the connection between link invariants and Kazhdan-Lusztig theory <ref type="bibr" target="#b21">[Kho07]</ref>. The past twenty years have seen a large variety of incarnations of KhR homology, to name a few: the (co)homology of braid/positroid/Richardson varieties, affine/global Springer theory, coherent sheaves on the Hilbert scheme of points and representation theory of double affine Hecke algebras (for a survey, see <ref type="bibr" target="#b14">[GKS23]</ref>). This paper will focus on the representation theoretic model of the KhR homology. Let m, n be a coprime positive integer pair and let h denote the (n -1)-dimensional standard representation of the symmetric group S n . The rational Cherednik algebra H m n (also called rational DAHA) is a deformation of D(h) ⋉ S n at the parameter m n where D(h) is the ring of differential operators on h. The algebra H m n has a unique finite-dimensional irreducible representation which we denote by L m n . Under the action of the Euler field, L m n decomposes into a direct sum of eigenspaces, allowing us to define the associated q-graded Euler characterstic ch q (L m n ) = i dim(L m n (i))q i . In <ref type="bibr" target="#b17">[GORS14]</ref>, the authors recover the HOMFLY polynomials of the (m, n) torus knot T m,n from the graded character of (the hook S n -isotypic components of) L m n by comparing explicit computational results of both sides: </p><formula xml:id="formula_0">HOMFLY a,q (T m,n ) = a (n-1)(m-1) n-1 i=0 a 2i ch q Hom Sn (∧ i (h), L c ) .<label>(1)</label></formula><p>As mentioned above, the HOMFLY polynomial is the doubly graded Euler characteristic of the KhR homology. In fact, the KhR homology is a triply graded knot invariant whose full characteristic is the socalled "link superpolynomial". As seen in Theorem 1.1, the internal q-grading of HHH corresponds to the weight space decomposition of L c ; the Hochschild homological a-grading corresponds to the (hook-)isotypic components of L m n . The main conjecture of <ref type="bibr" target="#b17">[GORS14]</ref> is that the third usual homological t-grading on the KhR homology should be given by a filtration on L m n : Conjecture 1.2. [GORS14, Conjecture 1.2] There exists a filtration on L c whose associated t-grading in (1) yields the refined identity ch a,q,t (HHH(T m,n )) = a (n-1)(m-1) n-1 i=0 a 2i ch q,t Hom Sn (∧ i (h), L c ) .</p><p>In loc. cit., three potential candidates for this t-grading are proposed and conjectured to coincide:</p><p>• The inductive filtration F ind is defined inductively using the shift functor from H m n -modules to H m n +1modules and the "flipping" isomorphism L Sn m n ∼ = L Sm n m .</p><p>• The algebraic filtration F alg is defined by reshuffling weight spaces under the Euler field and orthogonal complements of powers of the ideal a generated by non-constant symmetric polynomials under the Dunkl form.</p><p>• The geometric filtration F geom is defined as the perverse filtration on the cohomology of a Hitchin fiber isomorphic to the compactified Jacobian of the planar singular curve y m = x n .</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>1.2</head><p>The inductive filtration and the Hilbert scheme of points in C 2</p><p>The inductive filtration F ind originated from the concept of a "good filtration" in <ref type="bibr" target="#b18">[GS05]</ref>, where the authors establish S n -equivariant bigraded isomorphisms</p><formula xml:id="formula_1">(L k+ 1 n ) Sn ∼ = Γ(Hilb n 0 (C 2 ), O(k))<label>(2)</label></formula><p>L k+ 1 n ∼ = sign ⊗ Γ(Hilb n 0 (C 2 ), P ⊗ O(k -1))</p><p>confirming conjectures in <ref type="bibr" target="#b1">[BEG03b]</ref>. Here Hilb n 0 (C 2 ) is the punctual Hilbert scheme of n points on C 2 and O(k), resp. P denotes the degree-k tautological line bundle, resp. Procesi bundle of rank n! on Hilb n 0 (C 2 ). The gradings on the right hand side of (2) and (3) are induced by the action of (C * ) 2 on C 2 by scaling. In this setting, only the shift functor is needed to define the inductive filtration on L k+ 1 n . As proved in <ref type="bibr" target="#b19">[Hai98]</ref>, the q, t-character of the right hand side of (2) equals to the q, t-Catalan number: ch q,t ((L k+ 1 n ) Sn ) = ch q,t (Γ(Hilb n 0 (C 2 ), O(k))) = C nk+1,n (q, t).</p><p>On the other hand, as a consequence of the rational Shuffle conjecture proved in <ref type="bibr" target="#b23">[Mel21]</ref>, one also has ch a=0,q,t (HHH(T nk+1,n )) = C nk+1,n (q, t).</p><p>These two equalities provide evidence of Conjecture 1.2 using the inductive filtration.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1.3">Algebraic and geometric filtrations and the compactified Jacobian</head><p>Let C m n denote the closure of the plane curve y m = x n in P 2 and J m n be the compactified Jacobian of C m n , which parametrizes rank one torsion-free coherent sheaves on C m n of a fixed degree. On the C * -equivariant cohomology of J m n one can define the perverse filtration P (see <ref type="bibr" target="#b24">[OY16,</ref><ref type="bibr">8.5</ref>.1]). Let H * ǫ=1 (J m n ) denote the specialization of H * C * (J m n ) at 1. It is proved in loc. cit. using the global Springer theory and proved in <ref type="bibr" target="#b13">[GK23]</ref> using the BFN Springer theory that there are natural actions of the spherical Cherednik algebra eH m n e on the associated graded gr P H * ǫ=1 (J m n ) so that gr P H * ǫ=1 (J m n ) ∼ = (L m n ) Sn as eH m n e-representations. On the other hand, consider the arc space M m n , defined as the moduli space of maps φ : P 1 → C m n of degree 1 such that φ(∞) = ∞ C and deg(φ * (f ) -f ) ≤ k -2 for all f ∈ C[t m , t n ] of degree k. Here φ * is the induced homomorphism C[C m n -∞ C ] → C[P 1 -∞]. Then according to [FGvS99, section G], C[M m n ] is isomorphic to (L m n ) Sn as rings and is filtered by powers of its maximal ideal m = a Sn . Conjecture 1.3. [OY17, Conjecture 1.1.7] For all i, j ∈ Z, gr P j H 2i (J m n ) = gr j-i m C[M m n ](j). In the case of m = nk + 1 for k ≥ 0, the main result of <ref type="bibr" target="#b15">[GM13]</ref> implies that i,j</p><formula xml:id="formula_4">dim(gr P j H 2i (J k+ 1 n ))q j t 2i = C nk+1,n (q, qt 2 ).<label>(5)</label></formula><p>Comparison between (5) and (4) provides a numerical correlation between (H * (J k+ 1 n ), P ) and ((L k+ 1 n ) Sn , F ind ). In this paper, we relate F ind and F alg . Conjecture 1.4. [GORS14, Conjecture 4.12] On L m n when m &gt; n for coprime m, n the algebraic filtration coincides with the inductive filtration.</p><p>Theorem 1.5. (Theorem 3.16) Conjecture 1.4 holds.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Because of its definition (see Section 3.2) one can only define F ind on L m</head><p>n when m &gt; n. But F ind is defined on (L m n ) Sn for all positive integer m coprime to n, in which cases it follows from Theorem 1.5 that F ind coincides with F alg .</p><p>As suggested by the discussion above (and explained in [OY17, Proposition 6.2.3]), we obtain the following as a corollary.</p><p>Theorem 1.6. When m = nk + 1 for k ≥ 0, Conjecture 1.3 is true.</p><p>The method we use to prove Theorem 1.5 is induction on the powers of a. It is proved in <ref type="bibr" target="#b9">[DO03]</ref> that L m n can be defined as the maximal quotient of C[h] such that the Dunkl form is nondegenerate. The main theme of this paper is to show that the obstruction of doing induction exactly lies in the kernel of the Dunkl form I m n . We prove this statement by inspecting I m n using the residue description provided in <ref type="bibr" target="#b10">[Dun98,</ref><ref type="bibr" target="#b4">CE03,</ref><ref type="bibr" target="#b16">Gor13]</ref>. By decomposing elements in L c into sums of products of symmetric polynomials and " m n -harmonic polynomials" (Section 2.2), we transform the question into a linear algebra problem on dimension counts of subspaces in the direct sums of copies of coinvariant algebras (Section 4.1, 4.2). The solution to this linear algebra problem is derived from the appearance of certain distributive lattices (Section 4.3). In the case of m = 2n -1, the cohomology of the Springer fiber at a minimal nilpotent element comes into the picture (Section 4.3.1). The proof is highly combinatorial and it would be interesting to geometrize it.</p><p>Acknowledgement: The author would like to thank Victor Ginzburg, Eugene Gorsky, Thomas Hameister, Yixuan Li, Linus Setiabrata and Minh-Tam Trinh for interesting discussions and helpful feedback on the draft.</p><p>2 Representations of the rational Cherednik algebra</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.1">Definitions</head><p>Definition 2.1. We define the rational Cherednik algebra H c associated to the Cartan h ⊂ gl n , Weyl group W = S n and parameter c ∈ C to be the C-algebra generated by h, h * and W with relations</p><formula xml:id="formula_5">[x, x ′ ] = [y, y ′ ] = 0, wxw -1 = w(x), wyw -1 = w(y) [y, x] = x(y) - s∈S c α s , x α ∨ s , y s</formula><p>where x, x ′ ∈ h, y, y ′ ∈ h * , w ∈ W , S ⊂ W is the set of simple reflections and α s , resp. α ∨ s , is the root, resp. coroot, associated to s.</p><p>Let h ⊂ h be a Cartan of sl n . The rational Cherednik algebra H c associated to h with parameter c can be defined similarly.</p><p>Let h reg = h \ ∪ s∈S {α s = 0} be the regular part of h and D(h reg ) be the ring of differential operators on h reg . We take x 1 , • • • , x n to be the standard basis of h * . Define the Dunkl operators</p><formula xml:id="formula_6">y (c) i := ∂ ∂x i -c s∈S α s , x i α s (1 -s).</formula><p>(Below we may drop the superscript (c) when there is no ambiguity.) H c can be realized as a subalgebra of</p><formula xml:id="formula_7">D(h reg ) ⋉ W generated by x i , y i for 1 ≤ i ≤ n and W . Similarly, H c is generated by x 1 , • • • , x n mod (x 1 + • • • + x n ), y 1 -y 2 , • • • , y n-1 -y n and W .</formula><p>Take the polynomial representation of H c given by C[h] ∼ = H c ⊗ S(h)⋉W C. When c = m n &gt; 0, with m, n coprime, this representation has a finite-dimensional irreducible quotient, usually denoted by L c . Theorem 2.2. ([BEG03b, Theorem 1.2]) When c = m n for positive integer m coprime to n, the only irreducible finite-dimensional representation of H c is L c . Moreover, only when c = m n for integer m coprime to n does H c have finite-dimensional representations.</p><p>On H c we have the Fourier transform defined by</p><formula xml:id="formula_8">Φ c (x i ) = y i , Φ c (y i ) = -x i , Φ c (w) = w<label>(6)</label></formula><p>which defines the Dunkl bilinear form (-, -</p><formula xml:id="formula_9">) c : C[h] × C[h] → C, (f, g) c = [Φ c (f )g]| xi=0 .</formula><p>From the definition, we see that for any φ, ψ ∈ C[h],</p><formula xml:id="formula_10">((x i -x j )φ, ψ) c = (φ, (y i -y j )ψ) c .<label>(7)</label></formula><p>On the other hand, since wx i w -1 = x w(i) and wy i w -1 = y w(i) for any w ∈ S n , we also have</p><formula xml:id="formula_11">(w(φ), w(ψ)) c = (φ, ψ) c .<label>(8)</label></formula><p>For generic c including 0, (-, -) c is non-degenerate. However, when c = m n &gt; 0, with m, n coprime, (-, -) c has a nonzero kernel I c and the resulting quotient C[h]/I c is exactly isomorphic to L c ([DO03, Proposition 2.34]).</p><p>Example 2.3. When c = k 2 , let s = (12). Then y 1 - Proof. It is a consequence of the property (8) which says that (-, -) c is W -invariant.</p><formula xml:id="formula_12">y 2 = ∂ ∂x i -2c 1-s x1-x2 and (y 1 -y 2 ) (x 1 -x 2 ) ℓ = 2ℓc(x 1 -x 2 ) ℓ-1 . As a result I k 2 = ((x 1 -x 2 ) k )</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.2">c-Harmonic polynomials</head><p>From now on we will assume c satisfies the assumption in Theorem 2.2. Inside C[h], take the ideal a := (C[h] W + ). Let δ := i&lt;j (x i -x j ) denote the Vandermonde determinant. Define the space of c-Harmonic polynomials to be H c := C[y 1 -y 2 , . . . , y n-1 -y n ]δ.</p><formula xml:id="formula_13">Lemma 2.5. For non-negative b 2 , • • • , b n , if n i=2 b i = n(n-1) 2 and {b 2 , • • • , b n } = {1, 2, • • • , n -1}, then y b2 2 y b3 3 • • • y bn n δ = 0 Proof. For any σ ∈ W , y b2 2 y b3 3 • • • y bn n δ = σ(y b2 2 y b3 3 • • • y bn n δ) = y b2 σ(2) y b3 σ(3) • • • y bn σ(n) ((-1) sign(σ) δ) because for degree reasons y b2 2 y b3 3 • • • y bn n δ is a constant. From this we deduce σ∈W (-1) sign(σ) σ(y b2 2 y b3 3 • • • y bn n )δ = n!y b2 2 y b3 3 • • • y bn n δ.<label>(9)</label></formula><p>On the other hand, the polynomial σ (-1) sign(σ) σ(x b2 2 x b3 3 • • • x bn n ) is skew-symmetric of degree the same as δ and hence has to equal to λδ for some constant λ because of</p><formula xml:id="formula_14">C[h] sign = δC[h]. (<label>10</label></formula><formula xml:id="formula_15">) However, δ explands into σ∈W (-1) sign(σ) x σ(2) x 2 σ(3) • • • x n-1 σ(n)<label>(11)</label></formula><p>since {b 2 , • • • , b n } = {1, 2, • • • , n-1}, by comparing the degrees of terms in δ and σ (-1) sign(σ) σ(x b2 2 x b3 3 • • • x bn n ), we conclude that λ = 0 and the lemma follows.</p><p>Similar to the classical result C[h] = a ⊕ ⊥0 H 0 ([CG10, 6.3]), there is the following analogue: Proposition 2.6. When c = m n &gt; 1 with (m, n) = 1, we have that C[h] = a ⊕ H c with a⊥ c H c . Proof. Since the image of δ under the action of any symmetric polynomial in y i 's is still scew-symmetric, because of (10) the image has to be 0 and so H c ⊥ c a. On the other hand, since C[h]/a ∼ = C[W ], it is sufficient to prove that dim H c = n!.</p><p>We first claim that y 2 y 2 3 • • • y n-1 n δ = 0. When c &gt; 1 the image of δ is nonzero along the projection C[h] → L c as ([BEG03b, 4.3])</p><formula xml:id="formula_16">δeL c = e -L c ∼ = eL c-1 = 0.</formula><p>This implies that there is a polynomial φ such that (δ, φ) c = 0. But by Lemma 2.4, we may assume φ ∈ e -L c = δeL c . For degree reasons, we must have that φ is a nonzero multiple of δ. As a result, we have (δ, δ) c = 0, which by (11) expands to</p><formula xml:id="formula_17">( σ∈W (-1) sign(σ) y σ(2) y 2 σ(3) • • • y n-1 σ(n) )δ. (<label>12</label></formula><p>) By (9), (12) equals to n!y 2 y 2 3 • • • y n-1 n δ = 0 and the claim follows. It remains to show that the elements y a2 2 y a3 3 . . . y an n δ, satisfying 0 ≤ a i ≤ i -1, which are nonzero from the discussion above, are linearly independent. Suppose otherwise, i.e. ai=N α a2,...,an y a2 2 y a3 3 . . . y an n δ = 0, where 0 ≤ a i ≤ i-1 and N ∈ Z ≥0 . Let (A 2 , . . . , A n ) be the maximal element inside the set {(a 1 , . . . , a n-1 )| a i = N, 0 ≤ a i ≤ i -1} under the lexicographical order 1 Then y 1-A2 2 y 2-A3 3 • • • y n-1-An n ai=N α a2,...,an y a2 2 y a3 3 . . . y an n δ = 0. As a consequence of Lemma 2.5 0 = y 1-A2 2 y 2-A3 3 • • • y n-1-An n ai=N α a2,...,an y a2 2 y a3 3 . . . y an n δ = α a2,...,an y 2 y 2 3 • • • y n-1 n δ,</p><p>which was proved to be nonzero above. This yields a contradiction. Therefore, the elements y a2 2 y a3 3 . . . y an n δ satisfying 0 ≤ a i ≤ i -1 are linearly independent and the lemma holds.</p><p>In view of the proof, we actually have that Proposition 2.6 holds whenever δ / ∈ I c .</p><p>Lemma 2.7. The polynomials φ a2,...,an := x a2 2 x a3 3 . . . x an n , satisfying 0 ≤ a i ≤ i -1 form a basis of C[h]/a. Moreover, any φ ∈ C[h] can be uniquely expressed as φ = h i ψ i with h i ∈ H c and</p><formula xml:id="formula_18">ψ i ∈ C[h] W . In other words, C[h] = H c • C[h] W .</formula><p>Proof. It follows from Lemma 2.6 and the fact that C[h] is the Galois extension of C[h] W with respect to the polynomial Proof. As in the proof of Lemma 2.6, (y 1-a2 2 y 2-a3 3 . . . y n-1-an n )(y a2 2 y a3 3 . . . y an n )δ is a nonzero constant. Moreover, if φ ∈ I c , then (y i -y i+1 )φ ∈ I c for any 1 ≤ i ≤ n -1 because of (7). Since nonzero constants are not contained in I c , we conclude that y a2 2 y a3 3 . . . y an n δ / ∈ I c for all 0 ≤ a i ≤ i -1 and the corollary follows.</p><p>1 i.e. for (a 1 , . . . , a n-1 ) and (a ′ 1 , . . . , a ′ n-1 ), if for some 1 ≤ i ≤ n -1, a 1 = a ′ 1 , • • • , a i = a ′ i and a i+1 &gt; a ′ i+1 then (a 1 , . . . , a n-1 ) &gt; (a ′ 1 , . . . , a ′ n-1 ).</p><p>To avoid extra notations, below we will simply use a and H c to denote their images under C[h] → L c when there is no ambiguity. That is to say, we have a direct sum decomposition L c = a ⊕ H c and H c = a ⊥c , where ⊥ c denotes orthogonal complement with respect to (-, -) c .</p><p>There is a W -action on H c by permuting the y i 's. Under this action, H c is isomorphic to the regular representation of W . Decompose H c = σ H σ c so that H σ c = σ ⊗ Hom W (σ, H c ). 3 The power filtration and the inductive filtration 3.1 The algebraic filtration and the power filtration</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.1.1">The power filtration</head><p>Let p i := n j=1 x i j be the power sum symmetric polynomial of degree i. Then C[h] W = C[p 1 , p 2 , . . . , p n ]/(p 1 ). The following three elements in H c form an sl 2 -triple</p><formula xml:id="formula_19">e = 1 2 p 2 - 1 2n p 2 1 = 1 2n i&lt;j (x i -x j ) 2 , f = -Φ c (e) = - 1 2n i&lt;j (y i -y j ) 2 , h = 1 2 (x i y i + y i x i ) - 1 2n (p 1 Φ c (p 1 ) + Φ c (p 1 )p 1 ) = 1 2n i&lt;j (x i -x j )(y i -y j ) + (y i -y j )(x i -x j ) [h, e] = 2e, [h, f ] = -2f , [e, f ] = h Lemma 3.1. On L c , h acts by 1 n i&lt;j (x i -x j )(y i -y j ) -µ where µ = (m-1)(n-1) 2 .</formula><p>Remark 3.2. µ is the Milnor number of the singular curve {x m = y n }.</p><p>Proof. We compute that</p><formula xml:id="formula_20">h = 1 2n i&lt;j (x i -x j )(y i -y j ) -(x i -x j )(y i -y j ) = 1 2n i&lt;j 2(x i -x j )(y i -y j ) + 2|S| - i&lt;j s∈S c α s , x i -x j y i -y j , α ∨ s s = 1 2n i&lt;j 2(x i -x j )(y i -y j ) + 2|S| -c n 2 + n -2 2 -3 s∈S s .</formula><p>Here S is the set consisting of all reflections with |S| = n 2 and n 2 -n-2 2 = 2n -3 is the number of α s such that α s , x i -x j = 0. Moreover, α s , x i -x j equals to 2 when α s = x i -x j and equals to ±1 when s = (ik) or (jk) for some k = i, j. Therefore</p><formula xml:id="formula_21">h = 1 2n i&lt;j 2(x i -x j )(y i -y j ) + (2|S| -2nc s∈S s) .</formula><p>Since s∈S s is in the center of the group algebra of W , it acts by a scalar on L c , which is |S|. So finally</p><formula xml:id="formula_22">h = 1 n i&lt;j (x i -x j )(y i -y j ) + (1 -nc)|S| = 1 n i&lt;j (y i -y j )(x i -x j ) -(1 -nc)|S| .</formula><p>We conclude the lemma by 1 n (nc -1)|S| = (m -1)(n -1) 2 = µ.</p><p>The left action of h gives a decomposition of L c into weight spaces k L c (k) where L c (k) = {v ∈ L c |hv = kv}. As a corollary of Lemma 3.1, h • 1 = -µ. Therefore 1 is a eigenvector vector of minimal lowest weight -µ and e µ is a eigenvector of maximal highest weight µ.</p><p>Note that [ef , x] = [-f , x] = y, and [ef , y] = -x. Also, because the action of ad(e), ad(f ), ad(h ) on H c is locally finite and integrable, [BEG03a, Remark after 3.8] tells us that the Fourier transform (6) can also be expressed by</p><formula xml:id="formula_23">Φ c = Ad(e iπ 2 (e-f ) ) : H c → H c .<label>(13)</label></formula><p>This allows us to define</p><formula xml:id="formula_24">Φ c : L c → L c , φ → e iπ 2 (e-f ) φ (<label>14</label></formula><formula xml:id="formula_25">)</formula><p>where e iπ 2 (e-f ) acts by left action. The lemma below gives a concrete characterization of Φ c .</p><formula xml:id="formula_26">Lemma 3.3. Suppose 0 = φ ∈ L c (k). If k &lt; 0, then Φ c (φ) is a nonzero multiple of e -k φ; if k &gt; 0, then Φ c (φ) is a nonzero multiple of f k φ.</formula><p>In particular, we have that Φ c (1) is a nonzero multiple of e µ .</p><p>Proof. Since Φ c (e) = -f and Φ c (f ) = -e, we know that Φ c preserves e, f , h -subrepresentations of L c . On the other hand, because Φ c (h) = -h, for any φ ∈ L c we have hΦ c (φ) = -Φ c h(φ). As a result Φ c (L c (k)) = L c (-k). Finally, notice that when φ ∈ L c (k) with k &lt; 0, it follows that 0 = e -k φ ∈ L c (-k) ∩ e, f , h φ, which is one-dimensional. Hence e -k φ = CΦ c (φ) for some nonzero constant C. The argument is similar for the case when k &gt; 0.</p><p>The algebraic filtration F alg ′ in [GORS14, Definition 4.6] is defined by</p><formula xml:id="formula_27">F alg ′ i (L c ) = ( 2j-k&gt;i (a j )(k)) ⊥c .</formula><p>Below we use the Fourier transform to reconstruct F alg ′ .</p><p>Definition 3.4. For all c &gt; 0, using (14) the power filtration on L c is defined by</p><formula xml:id="formula_28">F a i (L c ) = Φ c [(a i+1 ) ⊥c ] = Φ c [(a i+1 ) ⊥c ]e µ .</formula><p>We let C[h] W j be the sub vector space spanned by</p><formula xml:id="formula_29">p i1 p i2 • • • p ij for 2 ≤ i 1 , • • • , i j ≤ n and C[h] W ≤j = j ℓ=0 C[h] W ℓ .</formula><p>Lemma 3.5. φ ∈ (a i ) ⊥c ⊂ L c if and only if for all ψ ∈ C[h] W i , Φ c (ψ)φ = 0.</p><p>Proof. "⇐" is clear. To show "⇒", assume φ ∈ (a i ) ⊥c but Φ c (ψ)φ = 0 for some ψ ∈ C[h] W i . Then since (-, -) c is non-degenerate on L c , there exists some ξ ∈ L c so that (ξ, Φ c (ψ)φ) c = (ξψ, φ) c = 0 is a nonzero constant. This contradicts the assumption that φ ∈ (a i ) ⊥c as ξψ ∈ a i .</p><formula xml:id="formula_30">Lemma 3.6. For φ ∈ [(a i+1 ) ⊥c ] W , (y i -y i+1 )φ ∈ (a i ) ⊥c for all i.</formula><p>Proof. Take ψ ∈ C[h] W i . Then Φ c (ψ)φ is symmetric and also lies in a ⊥c = H c . Therefore Φ c (ψ)φ is a constant and Φ c (ψ)(y i -y i+1 )φ = 0. Now apply the last lemma.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.1.2">The Kazhdan filtration</head><p>Definition 3.7. [Gin18, 3.2] The Kazhdan filtration K F on a vector space V associated to an ascending Z-filtration F and a Z-grading V = ⊕ k∈Z V (k) is</p><formula xml:id="formula_31">K F i (V ) = 2j+k≤i F j (V )(k).</formula><p>Definition 3.8. Define the algebraic filtration F alg on L c to be the Kazhdan filtration associated to F a and the h-grading, i.e.</p><formula xml:id="formula_32">F alg i = 2j+k≤i Φ c ((a j+1 ) ⊥c )(k).</formula><p>Lemma 3.9. F alg = F alg ′ .</p><p>Proof. For fixed i and k we have</p><formula xml:id="formula_33">F alg i (k) = 2j+k≤i Φ c ((a j+1 ) ⊥c )(k) = Φ c ((a ⌈ i-k+1 2 ⌉ ) ⊥c )(k), F alg ′ i (k) = ( k&lt;2j-i (a j )(k)) ⊥c = (a ⌈ i+k+1 2 ⌉ ) ⊥c (k). Take P ∈ Φ c [(a ⌈ i-k+1 2 ⌉ ) ⊥c ] a polynomial in y 1 -y 2 , . . . , y n-1 -y n of degree µ -k. Take φ ∈ a ⌈ i+k+1 2 ⌉ of degree µ + k so that φ ∈ L c (k). Then (φ, P e µ ) c = (Φ c (P ), Φ c (φ)e µ ) c .</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>As a result</head><formula xml:id="formula_34">F alg i (k) = F alg ′ i (k) if and only if Φ c (a ⌈ i+k+1 2 ⌉ )(-k) = a ⌈ i-k+1 2 ⌉ (-k). After change of variables, this latter condition is equivalent to Φ c (a u )(v) = a u+v (v). Now by Lemma 3.3, Φ c (a u )(v) = Φ c (a u (-v)), which equals to e v (a u (-v)) = (e v a u )(v) when v &gt; 0 and equals to f -v (a u (-v)) = (f -v a u )(v) when v &lt; 0. Since (e v a u )(v) and f -v (a u (-v)) = (f -v a u )(v) both lie in a u+v (v), we conclude Φ c (a u )(v) ⊂ a u+v (k), from which we also have Φ c (a u+v (v)) = (Φ c (a u+v ))(-v) ⊂ a u (-v).</formula><p>Now applying Φ c gives us a u+v (v) ⊂ Φ c (a u (-v)) = Φ c (a u )(v). Therefore Φ c (a u )(v) = a u+v (v) and F alg = F alg ′ .</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.2">The inductive filtration</head><p>We have the following isomorphisms First we give a partial order on the positive rational numbers in the following way: for coprime pairs (m, n)</p><formula xml:id="formula_35">when m, n &gt; 1, eL m n ∼ = eL n m ([CEE09, 8.2]) (<label>15</label></formula><formula xml:id="formula_36">m n ≺ m + n n ; if n &lt; m, then m n ≺ m n . (<label>18</label></formula><formula xml:id="formula_37">)</formula><p>We can then use the Euclidean algorithm to go from c = m n to 1 n ′ for some integer n ′ &gt; 1 through a chain of rational numbers decreasing under the order (Q &gt;0 , ≺). For example, if c = 13 5 , then we have</p><formula xml:id="formula_38">13 5 ≻ 3 5 ≻ 5 3 ≻ 2 3 ≻ 3 2 ≻ 1 2 .</formula><p>Definition 3.10. [GORS14, Theorem 4.1] For the base case when m = 1, F ind and F ind ′ are defined trivially on L c :</p><formula xml:id="formula_39">0 = F ⋆ -1 eL 1 n ⊂ F ⋆ 0 eL 1 n = eL 1 n = L 1 n .</formula><p>where ⋆ = ind or ind ′ . Next F ind and F ind ′ are defined inductively under the order (Q &gt;0 , ≺) using the isomorphisms (15) and ( <ref type="formula">16</ref>).</p><p>• When the filtration on the right hand side of (16) is the tensor product filtration where H c is endowed with the order filtration F ord such that deg y = 1 and deg x = deg w = 0 we get F ind .</p><p>• When the filtration on the right hand side of (16) is the tensor product filtration where H c is endowed with the Bernstein filtration F Bern such that deg y = deg x = 1 and deg w = 0 we obtain F ind ′ .</p><p>Lemma 3.11. F ind ′ is the Kazhdan filtration associated to F ind and the h-grading.</p><p>Proof. It is sufficient to show that the Bernstein filtration</p><formula xml:id="formula_40">F Bern on D(h reg ) (containing H c ) defined by deg(x i ) = deg(∂ xi ) = 1</formula><p>is the Kazhdan filtration associated to the the h-grading and the order filtration F ord defined by deg(x i ) = 0 and deg(</p><formula xml:id="formula_41">∂ xi ) = 1. By definition, F ord i (D(h reg )) = |α|≤i O h reg ∂ α x with |α| = i α i whose associated Kazhdan filtration is K ord i (D(h reg )) = 2j+k≤i |α|≤j O h reg ∂ α x (k). Now note that the h-grading of x i is 1 while that of ∂ xi is -1. Therefore K ord i (D(h reg )) = 2j+|β|-|α|≤i |α|≤j ξ α,β x β ∂ α x = |β|+|α|≤i ξ α,β x β ∂ α x .</formula><p>where ξ α,β ∈ C. This is exactly F Bern and the lemma is proved.</p><p>Corollary 3.12. The equality F alg = F ind ′ is equivalent to the equality F a = F ind . (5) Assume v is a highest weight vector with respect to the sl 2 triple {e, f , h} and v ∈ F ind j L c \ F ind j-1 L c . Then</p><formula xml:id="formula_42">for i ≥ 0 such that f i v = 0, we have f i v ∈ F ind j+i L c \ F ind j+i-1 L c . The same holds for F a in place F ind .</formula><p>Proof. We will only prove (1) and ( <ref type="formula" target="#formula_1">2</ref>). ( <ref type="formula" target="#formula_2">3</ref>) and (4) can be shown by an analogous argument. (5) follows from (1)-(4). By definition, (1) is to say</p><formula xml:id="formula_43">f • Φ c ((a i+1 ) ⊥c ) ⊂ Φ c ((a i+2 ) ⊥c ), or equivalently e • (a i+1 ) ⊥c ⊂ (a i+2</formula><p>) ⊥c . By Lemma 3.5 and equation (7): ((</p><formula xml:id="formula_44">x i -x j )φ, ψ) c = (φ, (y i -y j )ψ) c , it suffices to show f • C[h] W i+2 ⊂ C[h] W ≥i+1 . Recall that f = -1 2n i&lt;j (y i -y j ) 2 . We write ∇f = ( ∂f ∂x i -∂f ∂x j ) i&lt;j and use [Gor13, Corollary 5.3] to compute that for 2 ≤ j 1 , • • • j i+2 ≤ n -2nf • (p j1 • • • p ji+2 ) = (-2nf • p j1 ) p j2 • • • p ji+2 + • • • + p j1 p j2 • • • -2nf • p ji+2 + ( ∇p j1 • ∇p j2 ) • • • p ji+2 + p j1 • • • ( ∇p ji • ∇p ji+2 ) which does lie in C[h] W</formula><p>≥i+1 . Next, we prove (2) by induction. Trivially, part (2) of the lemma holds for eL 1/n for all n &gt; 1. Now for c = m/n where m &gt; 1 we assume the statement holds for all (m ′ , n ′ ) ≺ (m, n). For eL c we may assume c &gt; 1 otherwise we take eL 1/c given axiom (1) for F ind . Thus we only need to prove the statement for L c . Take ξ k ⊗ η k ∈ H c δe -⊗ e-Hce-eL c-1 so that ξ k ∈ F α H c δe -and η k ∈ F ind β eL c-1 and α + β ≤ i. Apply Φ c (p 2 ) and we obtain</p><formula xml:id="formula_45">Φ c (p 2 )ξ i ⊗ η i = [Φ c (p 2 ), ξ i ] ⊗ η i + ξ i ⊗ Φ c (p 2 )η i .</formula><p>Here [Φ c (p 2 ), ξ i ] ∈ F α+1 and Φ c (p 2 )η i ∈ F ind α+1 by the inductive hypothesis. Hence (2) of the lemma follows. (4) Assume v is a highest weight vector under the sl 2 triple {e, f , h} and v ∈ F ind</p><formula xml:id="formula_46">′ j L c \ F ind ′ j-1 L c . Then for i ≥ 0 such that f i v = 0, f i v ∈ F ind ′ j L c \ F ind ′ j-1 L c . The same holds for F alg in place F ind ′ . Proof. Notice that e • L c (k) ⊂ L c (k + 2) while f • L c ⊂ L c (k -2).</formula><p>Hence (1) and (2) of the corollary follow from Lemma 3.13 and the fact that F alg is the Kazhdan filtrations associated to F a and F ind ′ is the Kazhdan filtrations associated to F ind . (3) follows from (1) and (2) plus Lemma 3.3. (4) follows from (1),( <ref type="formula" target="#formula_1">2</ref>) and (3).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.3">Some first relations between F a and F ind</head><p>It is discussed in [GORS14, Theorem 4.8] that F alg is compatible with (15) and (17). It is not hard to see that F a is also compatible with (15) and (17): According to [CEE09, 8.2] the isomorphism eL m n ∼ = eL n m can be defined by (up to scalars)</p><formula xml:id="formula_47">p i (x 1 , . . . , x n ) → p i (x 1 , . . . , x m ),</formula><p>which is clearly a filtered homomorphism under F a . Also, the following lemma shows that F a is compatible with (17):</p><formula xml:id="formula_48">Lemma 3.15. δ (a i ) ⊥c W ⊂ (a i ) ⊥ and Φ c (δ) (a i ) ⊥ sign ⊂ (a i ) ⊥ .</formula><p>Proof. We will only show that δ (a i ) ⊥ W ⊂ (a i ) ⊥ . The proof of the other statement is similar. Assume there exists φ ∈ C[h] </p><p>where the second identity is proved in [DdJO94, Corollary 4.5]. This contradicts the assumption that ψ ∈ (a i ) ⊥c . Therefore Φ c (φ)(δψ) = 0 and the first statement follows from Lemma 3.5.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Our ultimate goal is to show</head><p>Theorem 3.16. When c &gt; 1, for all i ≥ 0,</p><formula xml:id="formula_50">F ind i L c = F a i L c .</formula><p>The containment in one direction is immediate:</p><formula xml:id="formula_51">Lemma 3.17. When c &gt; 1, F ind i L c ⊂ F a i L c</formula><p>Proof. We do induction on c with respect to the same order as in the proof of Lemma 3.13. Assume F ind i L c ′ ⊂ F a i L c ′ holds for all c ′ ≺ c under the order (18). Take k ξ k ⊗ η k ∈ H c δe -⊗ e-Hce-eL c-1 so that ξ k ∈ F ord α H c δe -and η k ∈ F ind β eL c-1 and α + β ≤ i. We shall show (ξ k ⊗ η k ) ⊥ c Φ c (a i+1 ).</p><p>By Lemma 3.5, it is sufficient to show that</p><formula xml:id="formula_52">p ji+1 • • • p j1 (ξ k ⊗ η k ) = 0 for 2 ≤ j 1 , • • • j i+1 ≤ n.</formula><p>For this, we compute that </p><formula xml:id="formula_53">p ji+1 • • • p j1 (ξ k ⊗ η k ) =p ji+1 • • • p j2 [p j1 , ξ k ] ⊗ η k + p ji+1 • • • p j2 ξ k ⊗ p j1 η k = • • • =[p ji+1 , [• • • , [p jα+1 , [p jα , [p jα-1 , [• • • [p j1 , ξ k ] • • • ] ⊗ η k + [p ji+1 , [• • • , [p jα+1 , [p jα , [p jα-1 , [• • • [p j2 , ξ k ] • • • ] ⊗ p j1 η k + • • • + ξ k ⊗ p ji+1 • • • p j1 η k . Notice that [p ji+1 [• • • [p jα+1 , [p jα , [p jα-1 , [• • • [p j ℓ+1 , ξ k ] • • • ] ∈ F α-i+ℓ-1 when α -i + ℓ -1 ≥</formula><formula xml:id="formula_54">F a 0 L c Lemma 2.6 = Φ c (a ⊥c ) = Φ c (H c ) = Φ c (C[y 1 -y 2 , • • • , y n-1 -y n ]δ)e µ = C[x 1 , • • • , x n ]Φ c (δ)e µ is mapped to Im C[x 1 , • • • , x n ]e -⊗ e µ-n(n-1) 2 H c e -⊗ eHc-1e eL c-1 ⊂ Im F ord 0 (H c e -) ⊗ F ind 0 eL c-1 → H c e -⊗ eHc-1e eL c-1 = F ind 0 L c .</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>This recovers [GORS14, Corollary 4.11] from a different point of view.</head><p>Example 3.19. (See Figure <ref type="figure" target="#fig_10">1</ref>) Consider L 4 3 whose dimension is 4 3-1 = 16. We compute F a , F ind , F alg on L </p><formula xml:id="formula_55">, p 3 = 1 9 2 i=1 (x i -x i+1 )(y i -y i+1 )p 3 . Because (y i -y i+1 )p 3 ∈ H c , we conclude that Φ c (p 3 ) = 1 9 2 i=1 (y i -y i+1 )Φ c ((y i -y i+1 )p 3 ) ∈ F ind 1 L c .</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.3.1">Orthogonal lifts and the orthogonal complement of I W c-1</head><p>The product H c • C[h] W ≤i denotes the vector space generated by all hψ with h ∈ H c and ψ ∈ C[h] W ≤i . Since</p><formula xml:id="formula_56">H c • C[h] W ≤i ∼ = C[h]/a i+1</formula><p>, there is a unique hψ ∈ L c so that hψ ∈ (a i+1 ) ⊥c and hψ ≡ hψ modulo a i+1 . We will use this notation frequently from now on. In the sequel, all polynomials will be homogeneous.</p><p>Write (a j ) ⊥c j-1 := (a j ) ⊥c ∩ a j-1 . Then when</p><formula xml:id="formula_57">j = j ′ (a j+1 ) ⊥c j ⊥ c (a j ′ +1 ) ⊥c j ′ .</formula><p>Inside (a j+1 ) ⊥c j , consider the subspace We can go through the Gram-Schmidt process to obtain an orthogonal basis under the nondegenerate form (-, -) c-1 on (I c-1 ) ⊥c ∩ (a j+1 ) ⊥c j W (mod I c ), which we denote by { ψ}. Also, we take an orthogonal basis { h} of H c such that h = P δ with P ∈ C[y 1 -y 2 , . . . , y n-1 -y n ] depending on h. Define S j,⊥c = hψ ∈ (a j+1 ) ⊥c j |h ∈ H c , ψ ∈ (I ⊥c c-1 ) W .</p><formula xml:id="formula_58">S j := hψ ∈ (a j+1 ) ⊥c j |h ∈ H c , ψ ∈ I W c-1 . (<label>20</label></formula><formula xml:id="formula_59">) -3 -2 -1 0 1 2 3 1 p 2 p 3 p 2 2 p 3 2 ξ i ξ i p 2 ξ i p 2 2 α i α i p 2 δ F alg 0 F alg 1 F alg 2 F a 0 F a 1 F a 2</formula><p>Lemma 3.20. For any integer j ≥ 0, suppose F ind j eL c-1 = F a j eL c-1 . Then Φ c (S j,⊥c ) ⊂ F ind j L c .</p><p>Proof. For orthogonal basis elements ψ of (I c-1 ) ⊥c ∩ (a j+1 ) ⊥c j W and h = P δ of H c chosen as above, we claim the following To show (c), notice that Φ c (δ</p><formula xml:id="formula_60">ψ ′ )(δ ψ) = (δ, δ) c ( ψ ′ , ψ) c-1 = 0 if and only if ψ = ψ ′ . Therefore Φ c ( ψ ′ )(δ ψ) = 0 if and only if ψ = ψ ′ , in which case ( P (δ ψ), h ′ ψ ′ ) c = ( P Φ c ( ψ)(δ ψ), h ′ ) c = ( ψ, ψ) c-1 ( P (δ), h ′ ) c = ( ψ, ψ) c-1 ( h, h ′ ) c = 0 iff h = h ′ .</formula><p>As a consequence, {Φ c ( P (δ ψ))} forms a new basis of Φ c (S j,⊥c ) that is contained in F ind j L c . Hence the lemma follows.</p><p>Lemma 3.21. S j,⊥c = (S j ) ⊥c ∩ (a j+1 ) ⊥c j .</p><p>Proof. By Lemma 2.7, S j,⊥c and S j together span (a j+1 ) ⊥c j . Therefore we only need to show S j,⊥c ⊂ (S j ) ⊥c ∩ (a j+1 ) ⊥c j . To do so, by the proof of Lemma 3.20, it suffices to show that ( P (δ ψ), hφ) c = 0 for all hφ ∈ (a j+1 ) ⊥c j such that h ∈ H c and φ ∈ I W c-1 .</p><p>Because of Lemma 2.4, we have that ( P (δ ψ), hφ) c = (δ ψ, Φ c ( P )hφ) c is nonzero if and only if there exists some φ • ∈ C[h] W so that (δ ψ, δφ • ) c = (δ ψ, Φ c ( P )hφ) c . </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>By</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.3.2">Criteria for induction</head><p>Lemma 3.20 tells us that we can show F ind = F a on S j,⊥c by induction on c. As for S j , with doing induction on indexes of the filtrations in question, we prove Proposition 3.23. Moreover,</p><formula xml:id="formula_61">F ord 0 (H c e -) ∼ = C[x 1 , • • • , x n ]. It remains to notice that C[x 1 , • • • , x n ] • eL c-1 = (C[x 1 , • • • , x n ]/a) • eL c-1 = H c • L W c /I W c-1 . Proposition 3.23. For j ≥ 1, suppose F ind j-1 L c = F a j-1 L c .</formula><p>Then the following statements are equivalent (i) For any nonzero ψ ∈ S j and k ∈ [1, n -1] such that (y k -y k+1 )ψ / ∈ (a j ) ⊥c , Φ c (ψ) = 0.</p><p>(ii) For any nonzero φ ∈ S j such that (y k -y k+1 )φ ∈ a j for all k ∈ [1, n -1], Φ c (φ) = 0.</p><formula xml:id="formula_62">(iii) Φ c (S j ∩ n k=1 x k (a j ) ⊥c ⊥c ) = 0. (iv) F ind j S j = F a j S j . Proof. (i) ⇒ (ii) is obvious.</formula><p>(ii) ⇔ (iii): The property (7) ((</p><formula xml:id="formula_63">x i -x j )φ, ψ) c = (φ, (y i -y j )ψ) c implies that φ ∈ n k=1 x k (a j ) ⊥c ⊥c is equivalent to (y k -y k+1 )φ ⊥ c (a j ) ⊥c . (iii) ⇒ (i): First of all, note that Φ c ( n k=1 x k (a j ) ⊥c ) is a subspace of Φ c ((a j+1 ) ⊥c ). Let pr : Φ c ((a j+1 ) ⊥c ) → Φ c ( n k=1 x k (a j ) ⊥c )</formula><p>denote the orthogonal projection. Then because of (7), (i) is equivalent to the condition that ψ = pr(ψ). Take φ = ψ -pr(ψ). Then φ lies in ((</p><formula xml:id="formula_64">n k=1 x k (a j ) ⊥c ) ⊥c ) ∩ (a j+1</formula><p>) ⊥c , which equals to 0 by assumption (ii). (iv) ⇒ (iii): Take φ ∈ S j such that Φ c (φ) ∈ F a j L c = F ind j L c with j &gt; 0. By the definition of F ind , Φ c (φ) = α+β=j φ α ⊗ φ β where φ α ∈ F ord α H c e -and φ β ∈ F ind β eL c-1 . Since the image of φ in L c /(I W c-1 ) is 0, given Lemma 3.22, we may assume α &gt; 0. As a result, Φ c (φ) can be written in the form of k (y k -y k+1 )Φ c (φ k ) for some Φ c (φ k ) ∈ F ind j-1 which equals to F a j-1 by our assumption. Therefore Φ c (φ) ∈ Φ c ( n k=1 x k (a j ) ⊥c ). (i) ⇒ (iv): When Φ c (ψ) is a lowest weight vector, which lies F a µ , we have already shown ψ ∈ F ind µ by Lemma 3.13. Hence below we assume Φ c (ψ) is of weight ν &gt; -µ.</p><p>Then from hψ = νψ and Lemma 3.1 we deduce i&lt;j</p><formula xml:id="formula_65">(x i -x j )(y i -y j )ψ = n(ν + µ)ψ. Therefore Φ c (ψ) = 1 n(ν + µ) (y i -y j )Φ c ((y i -y j )ψ). (<label>21</label></formula><formula xml:id="formula_66">)</formula><p>By assumption, Φ c ((y i -y j )ψ) ∈ F a j-1 L c = F ind j-1 L c and hence Φ c (ψ) ∈ F ind j L c . Thus (iv) ⇒ (i) is proved.</p><p>When ψ ∈ eL c , we have (y k -y k+1 )ψ ∈ (a j ) ⊥c by Lemma 3.6. As a consequence of Proposition 3.23, to show F ind = F a we only need to consider elements in the form of hψ where ψ ∈ C[h] W and h ∈ H c is not a constant.</p><p>Proposition 3.23 also suggests that: to do induction, it is sufficient to show (y k -y k+1 )ψ ∈ (a j ) ⊥c for all k if ψ ∈ (a j+1 ) ⊥c . This is our goal in the next section.</p><p>4 The kernel of the Dunkl form and the coinvariant algebra</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.1">The kernel of the Dunkl form</head><p>Throughout we assume c = m n &gt; 1 for positive integer m coprime to n. Define u i to be the elementary symmetric polynomials satisfying n i=1 (1</p><formula xml:id="formula_67">-x i z) = u i z i (put u 1 = 0). Let v (c) i</formula><p>be the polynomials such that the formal Taylor expansion of the following equation holds:</p><formula xml:id="formula_68">( u i z i ) c = v (c) i z i . For i = 1, . . . , n, define f i = Coef z m (1 -x i z) -1 n k=1 (1 -x k z) c = m j=0 x j i v (c) m-j = Coef z m   l =i (1 -x l z) n k=1 (1 -x k z) c-1   = n-1 j=0   (-1) j l1&lt;•••&lt;lj ,l1,••• ,js =i x l1 • • • x lj   v (c-1) m-j .</formula><p>Lemma 4.1. For k &lt; n, one has</p><formula xml:id="formula_69">x k i + x k-2 i u 2 + • • • + u k = (-1) k j1&lt;•••&lt;j k ,j ℓ =i x j1 • • • x j k .</formula><p>As a consequence,</p><formula xml:id="formula_70">x k i = (-1) k j1&lt;•••&lt;j k ,j ℓ =i x j1 • • • x j k mod a.</formula><p>Proof. We do induction on k. When k = 1, it follows from x 1 + x 2 + • • • + x n ∈ a. When k &gt; 1, assume the lemma is proved for integers less than k. Then by the induction hypothesis</p><formula xml:id="formula_71">x k i =x i   (-1) k-1 j1&lt;•••&lt;j k-1 ,j ℓ =i x j1 • • • x j k-1 -(x k-3 i u 2 + • • • + u k-1 )   =(-1) k-1 j1&lt;•••&lt;j k-1 ,j ℓ =i x i x j1 • • • x j k-1 -(x k-2 i u 2 + • • • + x i u k-1 ) =(-1) k-1   u k - j1&lt;•••&lt;j k ,j ℓ =i x j1 • • • x j k   -(x k-2 i u 2 + • • • + x i u k-1 ) =(-1) k j1&lt;•••&lt;j k ,j ℓ =i x j1 • • • x j k -(x k-2 i u 2 + • • • + u k ).</formula><p>Therefore</p><formula xml:id="formula_72">f i = n-1 j=0 (x j i + x j-2 i u 2 + • • • + u j )v (c-1) m-j . (<label>22</label></formula><formula xml:id="formula_73">)</formula><p>According to [Gor13, (4.2)], the summand v (c-1) m in f i can be expressed by</p><formula xml:id="formula_74">v (c-1) m = (2(c -1) -(m -2))v (c-1) m-2 u 2 + • • • + ((n -1)(c -1) -(m -n -1))v (c-1) m-n+1 u n-1 .</formula><p>Suppose kn &lt; m &lt; (k + 1)n. Then v </p><formula xml:id="formula_75">f i ≡ n-1 j=m-nk x j i v (c-1) m-j mod a k+1 .<label>(23)</label></formula><p>Theorem 4.2. [Dun98, Chapter 5][CE03, Proposition 3.1][Gor13, Theorem 4.3] We have that (i) I c = i C[h]f i and i Cf i form the standard permutation representation of S n .</p><p>(ii) </p><formula xml:id="formula_76">x ℓ i f i = -m+ℓ c v (c) m+ℓ -ℓ-1 j=1 v (c) m+j p ℓ-j . (iii) I W c = (v (c) m+1 , • • • , v<label>(</label></formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.2">Equality on F 1</head><p>In this section and the next section, we will show F ind 1 = F a 1 . In the process we will acquire all the ingredients needed for proving F ind j = F a j for j ≥ 1. Take a nonzero polynomial φ ∈ (a 2 ) ⊥c ∩ a. Assume φ ≡ k h k p k mod a 2 for h k ∈ H c . By Lemma 3.20 and 3.21, we may assume, in addition, p k ∈ I W c-1 mod a 2 . From Theorem 4.2, we know that</p><formula xml:id="formula_77">I W c-1 mod a 2 is generated by v (c) m-n+1 , • • • , v (c)</formula><p>n . Therefore to have I W c-1 = 0 mod a 2 , the integer m has to satisfy n &lt; m &lt; 2n, We will assume n &lt; m &lt; 2n for the rest of Section 4.2 and Section 4.3. Now to show F ind 1 = F alg 1 , by Lemma 3.18, Lemma 3.20 and Proposition 3.23, we only need to show that if (a lift of) φ := n k=m-n+1 h k p k lying in C[h] ∩ (I W c-1 ) is such that (y i -y i+1 )φ ∈ a for all i, then φ ∈ I c . Here h m-n+1 , • • • , h n ∈ H c .</p><p>We know that any element in I c has the form</p><formula xml:id="formula_78">n i=1 φ i f i = n i=1 φ i m j=0 x m-j i v (c) j . (<label>24</label></formula><formula xml:id="formula_79">)</formula><p>Replacing f i for i = 1, . . . , n by</p><formula xml:id="formula_80">f i ≡ x n-1 i v (c-1) m-n+1 + • • • + x m-n i v (c-1) n mod a 2</formula><p>and v j for j = m -n + 1, . . . , n by v (c) j ≡ cu j mod a 2 we have the further expansion</p><formula xml:id="formula_81">n i=1 φ i f i ≡ (c -1) n i=1 φ i n j=m-n+1 x m-j i u j mod a 2 . (<label>25</label></formula><formula xml:id="formula_82">)</formula><p>Let R := C[h]/a be the coinvariant algebra. Using row vector multiplication, we have two linear maps</p><formula xml:id="formula_83">R n Am-n,n-1 -------→ R 2n-m Bm-n,n-1 -------→ R n (<label>26</label></formula><formula xml:id="formula_84">)</formula><p>defined by the following matrices</p><formula xml:id="formula_85">A m-n,n-1 :=     x n-1 1 x n-2 1 • • • x m-n 1 x n-1 2 x n-2 2 • • • x m-n 2 • • • x n-1 n x n-2 n • • • x m-n n     , B m-n,n-1 :=     x m-n 1 x m-n 2 • • • x m-n n x m-n+1 1 x m-n+1 2 • • • x m-n+1 n • • • x n-1 1 x n-1 2 • • • x n-1 n     . (<label>27</label></formula><formula xml:id="formula_86">)</formula><p>We will simply write A := A m-n,n-1 , B := B m-n,n-1 when there is no ambiguity. (b) (y i -y i+1 ) n k=m-n+1 h k p k ∈ a holds for all i if and only if ((m -n + 1)h m-n+1 , • • • , nh n ) ∈ Ker(B). Proof. by Newton's identity p k ≡ ku k mod a 2 , for k = 2, • • • , n. The equation</p><formula xml:id="formula_87">h k p k ≡ kh k u k = φ i f i ≡ (c -1) n i=1 φ i k x m-k i ku k = (c -1) k ( n i=1 φ i x m-k i )u k mod a 2 . then implies ((m -n + 1)h m-n+1 , • • • , nh n ) = (c -1)(φ 1 • • • φ n )A.</formula><p>This proves (a). Because p k is symmetric, by [Gor13, Corollary 5.3] we have that</p><formula xml:id="formula_88">(y i -y i+1 )(h k p k ) = ((y i -y i+1 )h k )p k + h k ((y i -y i+1 )p k ).</formula><p>The element (</p><formula xml:id="formula_89">y i -y i+1 ) k h k y k is in a if and only if k h k ((y i -y i+1 )p k ) is in a. The latter element is equal to k kh k (x k-1 i -x k-1 i+1 ), because y i -y i-1 acts on symmetric polynomials by ∂ ∂x i -∂ ∂x i+1</formula><p>. This can be translated to</p><formula xml:id="formula_90">((m-n+1)h m-n+1 , • • • , nh n )     x m-n 1 -x m-n 2 x m-n 2 -x m-n 3 • • • x m-n n-1 -x m-n n x m-n+1 1 -x m-n+1 2 x m-n+1 2 -x m-n+1 3 • • • x m-n+1 n-1 -x m-n+1 n • • • x n-1 1 -x n-1 2 x n-1 2 -x n-1 3 • • • x n-1 n-1 -x n-1 n     = 0 mod a.</formula><p>We add in a new column to the matrix in the last equation to define </p><formula xml:id="formula_91">B ′ =     x m-n 1 -x m-n 2 • • • x m-n n-1 -x m-n n p m-n x m-n+1 1 -x m-n+1 2 • • • x m-n+1 n-1 -x m-n+1 n p m-n+1 • • • x n-1 1 -x n-1 2 • • • x n-1 n-1 -x n-1 n p n-1     . As the last column in B ′ is 0 mod a, ((m -n + 1)h m-n+1 , • • • , nh n )B = 0 mod a is equivalent to ((m -n + 1)h m-n+1 , • • • , nh n )B ′ = 0 mod a.</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.3">The coinvariant algebra</head><p>In this subsection, we prove that the sequence (26) is exact at the middle term. Composing A and B gives</p><formula xml:id="formula_92">AB =        nx m-1 1 n-1 j=m-n x j 1 x m-j-1 2 • • • n-1 j=m-n x j 1 x m-j-1 n n-1 j=m-n x j 2 x m-j-1 1 nx m 2 • • • n-1 j=m-n x j 2 x m-j-1 n • • • • • • n-1 j=m-n x j 1 x m-j-1 n • • • nx m n        .</formula><p>We will show AB = 0 mod a below, which implies Im(A) ⊂ Ker(B) for n &lt; m &lt; 2n.</p><p>Lemma 4.5. For i = j and k &lt; n -1, we have</p><formula xml:id="formula_93">x k i + x k-1 i x j + • • • + x i x k-1 j + x k j = (-1) k j1&lt;•••&lt;j k ,j ℓ =i,j x j1 • • • x j k mod a.</formula><p>Proof. We do induction on k. When k = 1, this follows from</p><formula xml:id="formula_94">x 1 + x 2 + • • • + x n ∈ a.</formula><p>Assume the lemma is proved for integer less than k where k ≥ 2. By Lemma 4.1, we have</p><formula xml:id="formula_95">x k j = x j ((-1) k-1 j1&lt;•••&lt;j k-1 ,j ℓ =j x j1 • • • x j k-1 ) mod a.<label>(28)</label></formula><p>On the other hand, notice that</p><formula xml:id="formula_96">- j1&lt;•••&lt;j k ,j ℓ =i,j x j1 • • • x j k = x i j1&lt;•••&lt;j k-1 ,j ℓ =i x j1 • • • x j k-1 + x j j1&lt;•••&lt;j k-1 ,j ℓ =j x j1 • • • x j k-1 mod a. (<label>29</label></formula><formula xml:id="formula_97">)</formula><p>Now by the induction hypothesis (modulo a below)</p><formula xml:id="formula_98">x k i =x i   (-1) k-1 j1&lt;•••&lt;j k-1 ,j ℓ =i,j x j1 • • • x j k-1 -(x k-2 i x j + • • • + x k-1 j )   =(-1) k-1 j1&lt;•••&lt;j k-1 ,j ℓ =i,j x i x j1 • • • x j k-1 -(x k-1 k x j + • • • + x i x k-1 j ) (by (29)) =(-1) k   j1&lt;•••&lt;j k ,j ℓ =i,j x j1 • • • x j k + ( j1&lt;•••&lt;j k-1 ,j ℓ =j x j x j1 • • • x j k-1 )   -(x k-1 k x j + • • • + x i x k-1 j ) (by (28)) =(-1) k j1&lt;•••&lt;j k ,j ℓ =i,j x j1 • • • x j k -(x k-1 k x j + • • • + x i x k-1 j + x k j ).</formula><p>Corollary 4.6. For m ≥ n, the element φ ij := x m-n i</p><formula xml:id="formula_99">x n-1 j + x m-n+1 i x n-2 j + • • • + x n-1 i x m-n j is in a. Thus, AB = 0, Im(A) ⊂ Ker(B) and rank(A) + rank(B) ≤ (2n -m)n!.</formula><p>It remains to show rank(A)+rank(B) = (2n -m)n!. We first show the following lemma.</p><p>Lemma 4.7. rank(A) = rank(B) and so rank(A) ≤ 2n-m 2 n!. Proof. Computing the rank of A by taking the span of its column vectors we obtain</p><formula xml:id="formula_100">rank(A) = dim C {φ 1 (x n-1 1 , • • • , x n-1 n ) + • • • + φ 2n-m (x m-n 1 , • • • , x m-n n ), φ i ∈ R}.</formula><p>Computing the rank of B by taking the span of its row vectors we obtain</p><formula xml:id="formula_101">rank(B) = dim C {ψ 1 (x m-n 1 , • • • , x m-n n ) + • • • + ψ 2n-m (x n-1 1 , • • • , x n-1 n ), ψ i ∈ R}.</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>As a result, rank(A) =rank(B).</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>It remains to show rank(A)</head><formula xml:id="formula_102">≥ 2n-m 2 n!. Write V i := R(x n-1 i , • • • x m-n i ), the R-submodule in R 2n-m generated by the i-th row vector of A. Then rank(A) = rank(B) = dim C (V 1 + • • • + V n ).</formula><p>From now on, let R i denote the coinvariant algebra of i variables and</p><formula xml:id="formula_103">Im n (x n-1 i ) := Im(x n-1 i , R n → R n ). Note that the composition Im n (x n-1 i ) (x n-1 i ) T -----→ R n → R n /Im n (x i ) is an isomorphism and R n /Im n (x i ) ∼ = R n-1 . Let ι i : Im n (x n-1 i ) → R n-1 denote this isomorphism. Then ι 1 (Im n (x n-1 1 ) ∩ Im n (x n-1 2 )) = Ker n-1 (x 2 ) = Im n-1 (x n-2 2 ) ∼ = R n-2 . When m = 2n -1, V i = Ker(x i ) = Im(x n-1 i</formula><p>) and from the discussion above we deduce that dim(V i ) = (n -1)! and dim(V i ∩ V j ) = (n -2)! when 1 ≤ i, j ≤ n and i = j. In general: Lemma 4.8.</p><p>• When n &lt; m &lt; 2n, dim(</p><formula xml:id="formula_104">V i ) = (2n -m)(n -1)! • When 1 ≤ i, j ≤ n and i = j, dim(V i ∩ V j ) = (2n -m)(n -2)! Proof. Define an operator J i : R 2n-m n → R 2n-m n</formula><p>given by the following matrix using row multiplication</p><formula xml:id="formula_105">J i :=       1 0 • • • 0 0 -x i 1 • • • 0 0 0 -x i • • • 0 0 • • • 0 0 • • • -x i x 2n-m i       For example J i = x i when m = 2n -1. Then V i = Ker(J i ) ∼ = Ker(x 2n-m i</formula><p>) is of dimension (2n -m)(n -1)!. Let J i J j . denote concatenation of the matrices J i and J j . When i = j, dim(V i ∩ V j ) = dim Ker J i J j . Using elementary matrix transformations, J i J j can be transformed into</p><formula xml:id="formula_106">    1 0 • • • 0 0 0 • • • 0 0 1 • • • 0 0 0 • • • 0 • • • • • • • • • 0 0 • • • x 2n-m i 0 • • • x i -x j x 2n-m j     Therefore, dim Ker J i J j = dim Ker(x 2n-m i x i -x j x 2n-m j ). Since (x i -x j )|(x 2n-m i -x 2n-m j ), we get Ker(x 2n-m i x i -x j x 2n-m j ) = Ker(x 2n-m i x i -x j ).</formula><p>Without loss of generality, we may assume i = 1 and j = 2. By Lemma 4.9 below, one has Ker(x 1 -x 2 ) = n-1 j=1 ψ j R n-2 where</p><formula xml:id="formula_107">ψ j := x j 1 x n-2 2 + 2x j+1 1 x n-3 2 + • • • + (n -j)x n-1 1 x j-1 2 ∈ Ker(x 1 -x 2 ). In particular, ψ m-n , ψ m-n+1 , • • • , ψ n-1 ∈ Ker(x 2n-m 1</formula><p>). Since multiplication by x 2n-m 1 preserves the basis</p><formula xml:id="formula_108">x a1 1 x a2 2 • • • x</formula><p>an-1 n-1 (0 ≤ a i ≤ n -i) (possibly sending some elements to 0), we conclude that</p><formula xml:id="formula_109">ψ m-n R n-2 + • • • + ψ n-1 R n-2 = Ker(x 2n-m 1 ) ∩ Ker(x 1 -x 2 ), and so dim(V 1 ∩ V 2 ) = dim Ker(J 1 J 2 ) = dim(Ker(x 2n-m 1 ) ∩ Ker(x 1 -x 2 )) = (2n -m)(n -2)!.</formula><p>Lemma 4.9. Let R n-2 ⊂ R n be generated by</p><formula xml:id="formula_110">x a3 3 x a4 4 • • • x an-1 n-1 , 0 ≤ a i ≤ n -i. For 1 ≤ j ≤ n -1, write ψ j := x j 1 x n-2 2 + 2x j+1 1 x n-3 2 + • • • + (n -j)x n-1 1 x j-1 2 Then n-1 j=1 ψ j R n-2 = Ker(x 1 -x 2 , R n → R n ). Proof. We compute (x 1 -x 2 )(x j 1 x n-2 2 + 2x j+1 1 x n-3 2 + • • • + (n -j)x n-1 1 x j-1 2 ) = -x j 1 x n-1 2 + x j+1 1 x n-2 2 -2x j+1 1 x n-2 2 + 2x j+2 1 x n-3 2 + • • • -(n -j)x n-1 1 x j 2 + (n -j)x n 1 x j-1 2 = -x j 1 x n-1 2 -x j+1 1 x n-2 2 -• • • -x n-1 1 x j 2 .</formula><p>The element in the last line belongs to a by Corollary 4.6.</p><p>Next, consider the basis x a1 1 • • • x an-1 n-1 ordered by lexicographic order on the powers. With respect to this basis, multiplication by x 1 can be expressed by N ⊗ I (n-1)!</p><p>where I k stands for the k × k identity matrix and</p><formula xml:id="formula_111">N :=       0 0 • • • 0 0 1 0 • • • 0 0 0 1 • • • 0 0 • • • 0 0 • • • 1 0       n×n Multiplication by x 2 can be expressed by       0 0 • • • 0 -N n-1 I 0 • • • 0 -N n-2 0 I • • • 0 -N n-3 • • • 0 0 • • • I -N       ⊗ I (n-2)!</formula><p>Observe that, using elementary row operations, the following matrix that represents multiplication by</p><formula xml:id="formula_112">x 2 -x 1       -N 0 • • • 0 -N n-1 I -N • • • 0 -N n-2 0 I • • • 0 -N n-3 • • • 0 0 • • • I -2N       ⊗ I (n-2)! can be transformed to       0 0 • • • 0 -nN n-1 I 0 • • • 0 -(n -1)N n-2 0 I • • • 0 -(n -2)N n-3 • • • 0 0 • • • I -2N       ⊗ I (n-2)!</formula><p>By column operations we transform it to</p><formula xml:id="formula_113">      0 0 • • • 0 -nN n-1 I 0 • • • 0 0 0 I • • • 0 0 • • • 0 0 • • • I 0       ⊗ I (n-2)!</formula><p>Since rank(N n-1 ) = 1, we see dim(Ker(x 1 -x 2 )) = (n -1)(n -2)!. The lemma follows.</p><p>Lemma 4.10.</p><formula xml:id="formula_114">dim(V 1 ∩ (V 2 + • • • + V i )) ≤ (i -1)(2n -m)(n -2)!.</formula><p>Proof. Define J i as in the proof of Lemma 4.8 and for β ≥ 2 put J [2,β] = J 2 J 3 • • • J β . Consider the following short exact sequences:</p><formula xml:id="formula_115">0 → V 1 ∩ V 2 → V 1 ∩ (V 2 + • • • + V i ) J2 -→ (V 1 ∩ (V 2 + • • • + V i ))J 2 → 0, 0 → [(V 1 ∩ (V 2 + • • • + V i ))J 2 ] ∩ V 3 → (V 1 ∩ (V 2 + • • • + V i ))J 2 J3 -→ (V 1 ∩ (V 2 + • • • + V i ))J [2,3] → 0, • • • • • • 0 → [(V 1 ∩ (V 2 + • • • + V i ))J [2,i-2] ] ∩ V i → (V 1 ∩ (V 2 + • • • + V i ))J [2,i-2] Ji-1 ---→ (V 1 ∩ (V 2 + • • • + V i ))J [2,i-1] → 0.</formula><p>We claim that when j = 1, 2, . . . , i -1</p><formula xml:id="formula_116">[(V 1 ∩ (V 2 + • • • + V i ))J [2,i-1] ] ∩ V j ⊂ [V 1 ∩ Ker(J [2,j] )]J [2,j-1] ⊂ V 1 ∩ V j .<label>(30)</label></formula><p>First of all, Ker(J [2,j] )J [2,j-1] ⊂ Ker(J j ) = V j , from which the second containment follows. As for the first containment, take</p><formula xml:id="formula_117">v 1 = v 2 + • • • + v i ∈ V 1 ∩ (V 2 + • • • + V i ) where v j ∈ V j for all j. If v 1 J [2,j-1] ∈ V j , then (v j+1 + • • • + v i )J [2,j] = 0, i.e. v j+1 + • • • + v i ∈ Ker(J [2,j] ). As a result, v 1 ∈ V 1 ∩ (V 2 + • • • + V j + Ker(J [2,j] )) = V 1 ∩ Ker(J [2,j] ) and v 1 J [2,j-1] ∈ [V 1 ∩ Ker(J [2,j] )]J [2,j-1] .</formula><p>Hence the claim is proved. As a consequence of the short exact sequences and the claim,</p><formula xml:id="formula_118">dim(V 1 ∩ (V 2 + • • • + V i )) = dim(V 1 ∩ V 2 ) + dim((V 1 ∩ (V 2 + V 3 ))J 2 ) + • • • + dim((V 1 ∩ Ker(J [2,i] )J [2,i-1] ) ≤ dim(V 1 ∩ V 2 ) + dim(V 1 ∩ V 3 ) + • • • + dim(V 1 ∩ V i ). (<label>31</label></formula><formula xml:id="formula_119">)</formula><p>The last line equals to (i -1)(2n -m)(n -2)! by Lemma 4.8.</p><p>Proposition 4.11. We have a vector space decomposition:</p><formula xml:id="formula_120">V 1 ∩ (V 2 + • • • + V i ) ∼ = (V 1 ∩ V 2 ) ⊕ • • • ⊕ (V 1 ∩ V i ). (<label>32</label></formula><formula xml:id="formula_121">)</formula><p>Proof. We compute</p><formula xml:id="formula_122">rank(A) = dim(V 1 + • • • + V n ) = dim(V 1 ) + (dim(V 2 ) -dim(V 1 ∩ V 2 )) + • • • + (dim(V n ) -dim(V n ∩ (V 1 + • • • + V n-1 ))) =n(2n -m)(n -1)! -(dim(V 1 ∩ V 2 ) + dim(V 3 ∩ (V 1 + V 2 )) + • • • + dim(V n ∩ (V 1 + • • • + V n-1 ))) ≥n(2n -m)(n -1)! -(2n -m)(n -2)! + 2 • (2n -m)(n -2)! + • • • + (n -1) • (2n -m)(n -2)! =(2n -m) n(2n -2 -(n -1)) 2 (n -2)! = 2n -m 2 n!</formula><p>Here the second equality follows from Lemma 4.8 and the third equality follows from Lemma 4.10. By Corollary 4.7, we conclude that dim(</p><formula xml:id="formula_123">V 1 + • • • + V n ) = 2n-m 2 n!.</formula><p>Therefore, (31) is actually an equality for i = 1, • • • , n, the inclusions (30) are equalities. Thus the short exact sequences in the proof of Lemma 4.10 yields (32).</p><p>Corollary 4.12. We have 2 )(p 3 ξ i ) must be 0 and thus p 3 ξ i ∈ (a 2 ) ⊥c . Since p 3 ∈ I W 2 3 , it follows from Corollary 4.12 that (y k -y k+1 )(p 3 ξ i ) ∈ H c for k = 1, 2. This is not obvious by direct computation.</p><formula xml:id="formula_124">dim C (V 1 + • • • + V k ) = 2n-m 2 k(2n -1 -k)n! for 1 ≤ k ≤ n. In particular rank(A) = 2n-m 2 n! and Im(A) = Ker(B). Proof. We compute dim(V 1 + • • • + V k ) = dim(V 1 ) + (dim(V 2 ) -dim(V 1 ∩ V 2 )) + • • • + (dim(V k ) -dim(V k ∩ (V 1 + • • • + V k-1 ))) =k(2n -m)(n -1)! -(dim(V 1 ∩ V 2 ) + dim(V 3 ∩ (V 1 + V 2 )) + • • • + dim(V k ∩ (V 1 + • • • + V k-1 ))) =k(2n -m)(n -1)! -(2n -m)(n -2)! + 2 • (2n -m)(n -2)! + • • • + (k -1) • (2n -m)(n -2)! =(2n -m) k(2n -2 -(k -1)) 2 (n -2)! = 2n -m 2 k(2n -1 -k)n!</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.3.1">Springer fiber at the minimal nilpotent orbit</head><p>There is a mysterious relationship between the matrices A, B and the minimal Springer fiber. Let G = SL n with Lie algebra g and B ⊂ G the Borel consisting of upper triangular matrices. Let b be the Lie algebra of B with nilpotent radical n = [b, b]. Let N be the nilpotent cone in g, there is a unique minimal nilpotent G-orbit consisting of nilpotent elements in g of rank 1. Let e min be an element of this orbit and B min the fiber of the Springer map G × B n → N over e min . By <ref type="bibr" target="#b7">[DCP81]</ref> one knows that</p><formula xml:id="formula_125">-4 -3 -2 -1 0 1 2 3 4 1 p 2 p 3 p 2 2 p 2 p 3 p 3 2 p 4 2 ξ i ξ i p 2 ξ i p 3 ξ i p 2 2 ξ i p 3 2 α i α i p 2 α i p 2 2 δ δp 2 F alg 3 F alg 2 F alg 1 F a 0 F a 1 F a 2 F a 3</formula><formula xml:id="formula_126">H * (B min ) = C[h]/[(C[h] W + ) + (x n-1 1 , • • • , x n-1 n )].</formula><p>In the case of m = 2n -1, the right hand side is exactly R/Im(A) = R/Ker(B) ∼ = Im(B). Now because H * (B min ) ∼ = ind Sn S2 triv, its dimension is exactly n! 2 . This gives a different proof of Corollary 4.12 when m = 2n -1. We do not know how to generalize it to arbitrary n &lt; m &lt; 2n.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.4">F ℓ for ℓ ≥ 1</head><p>Recall the subspace S ℓ := hψ ∈ (a ℓ+1 ) ⊥c ℓ |h ∈ H c , ψ ∈ I W c-1 ∩ a ℓ which satisfies Φ c (S ℓ ) ⊂ F a ℓ L c . Our goal in this section is to show that Φ c (S ℓ ) ⊂ F ind ℓ L c . The following lemma is the easiest case of Lemma 4.18. It is stated separately to demonstrate the proof method in general.</p><p>Lemma 4.17. Suppose kn &lt; m &lt; (k + 1)n. If φ ∈ S k and (y i -y i+1 )φ ∈ a k for all i, then φ ∈ I c .</p><p>Proof. We simplify the notation v i := v (c-1) i . From Theorem 4.2, we know that</p><formula xml:id="formula_127">I W c-1 mod a k+1 is spanned by v m-n+1 , • • • , v kn . Therefore φ ≡ kn α=m-n+1 g α v α mod a k+1<label>(33)</label></formula><p>where g α ∈ H c . For α = m -n + 1, • • • , kn, by definition</p><formula xml:id="formula_128">v α ≡ c -1 k j1+•••+j k =α u j1 • • • u j k mod a k+1 .</formula><p>We can order u j1 • • • u j k so that j 1 ≥ j 2 ≥ • • • ≥ j k and use the lexicographic order. Under this order, u k-1 n u α-(k-1)n is the maximal term. Since p k ≡ ku k mod a, we have that</p><formula xml:id="formula_129">φ = ( g m-n+1 m -n + 1 p m-kn+1 + • • • + g kn n p n )u k-1 n + lower terms in lexicographic order modulo a k+1 .</formula><p>Then modulo a k+1 , the part in (y i -y i+1 )φ that is divisible by u k-1 n is the product of u k-1 n and</p><formula xml:id="formula_130">g m-n+1 (x m-kn i -x m-kn i+1 ) + • • • + g kn-1 (x n-2 i -x n-2 i+1 ) + kg kn (x n-1 i -x n-1 i+1 ) .<label>(34)</label></formula><p>The factor k in the last summand comes from the multiplicity of p n in p k n being k. Hence (y i -y i+1 )φ ∈ a k implies that for all i, the polynomial (34) lies in a. This means that (g m-n+1 , • • • , g kn-1 , kg kn ) ∈ Ker(B m-kn,n-1 ) modulo a.</p><p>By Corollary 4.12, there exist h j ∈ H c such that one has an equality</p><formula xml:id="formula_131">(g m-n+1 , • • • , g kn-1 , kg kn ) = (h 1 , • • • , h n )A m-kn,n-1 modulo a.</formula><p>Therefore, by ( <ref type="formula" target="#formula_72">22</ref>) and (33) we have</p><formula xml:id="formula_132">φ = j h j x n-1 j v m-n+1 + • • • + h j x m-n j v kn -(k -1)v kn modulo a k+1 . = j h j (x n-1 j v m-n+1 + • • • + x m-n j v kn ) -(k -1)v kn modulo a k+1 .</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Combining with equation (23): f</head><formula xml:id="formula_133">i ≡ n-1 j=m-nk x j i v m-j mod a k+1 , we see that φ = j h j f j -(k -1)g kn v kn modulo a k+1 . It remains to show g kn v kn ∈ I c . Notice that (k -1)(y i -y i+1 )(g kn v kn ) = (y i -y i+1 )(φ -h j f j ) ∈ a k</formula><p>for all i implies that (0, • • • , 0, g kn ) ∈ Ker(B m-kn,n-1 ). Applying Proposition 4.12, we deduce that there exists h ′ i ∈ H c such that (0,</p><formula xml:id="formula_134">• • • , 0, g kn ) = (h ′ 1 , • • • , h ′ n )A m-kn,n-1 . Therefore g kn v kn ≡ h ′ i f i mod a k and g kn v kn ∈ I c .</formula><p>Proposition 4.18. Suppose kn &lt; m &lt; (k + 1)n and ℓ ≥ k. If φ ∈ S ℓ and (y j -y j+1 )φ ∈ a ℓ for all j, then φ ∈ I c .</p><formula xml:id="formula_135">Proof. Write φ = m-1 i=m-n+1 φ i v i where φ m-n+1 , • • • , φ nk ∈ a ℓ-k and φ nk+1 , • • • , φ m-1 ∈ a ℓ-k+1 . Assume (i 1 , • • • , i ℓ ) (i 1 ≥ i 2 • • • ≥ i ℓ )</formula><p>is the largest sequence under the lexicographic order such that u i1 • • • u i ℓ shows up in φ with a nonzero coefficient in H c . We will use f i to kill this nonzero term in φ without adding higher order terms and as a result, the lemma will follow from induction on (i 1 , • • • , i ℓ ).</p><p>By definition, one has</p><formula xml:id="formula_136">v α ≡ c -1 s j1+•••+js=α u j1 • • • u js mod a s+1</formula><p>where s = k when m -n + 1 ≤ α ≤ nk and s = k + 1 when nk + 1 ≤ i ≤ m -1. The largest term is either case 1: u α-nk u k n when nk + 2 ≤ i ≤ m -1; case 2: u 2 u n-1 u k-1 n when i = nk + 1 or case 3: u α-n(k-1) u k-1 n when m -n + 1 ≤ i ≤ nk.</p><p>Case 1: Suppose u i1 • • • u i ℓ shows up in φ α v α with nonzero coefficient with nk + 1 &lt; j ≤ m -1. We may assume</p><formula xml:id="formula_137">u i1 • • • u i ℓ = u i1 • • • u i ℓ-k-1 u k n u α-nk .</formula><p>Up to some linear rearranging, we may also assume the nonzero coefficient of this term completely comes from φ α v α . In other words, the coefficients of u i1 • • • u i ℓ in φ γ v γ for γ = α add up to be 0. Similarly, if the coefficient of</p><formula xml:id="formula_138">u i1 • • • u i ℓ-k-1 u k n u β in φ is nonzero for β &lt; α -nk, we may assume the coefficient is completely contributed by u i1 • • • u i ℓ-k-1 v i for nk + 2 ≤ i ≤ m -1 or u i1 • • • u i ℓ-k-1 u n v i for m -n + 1 ≤ i ≤ nk (depending on the size of β).</formula><p>Inside (y j -y j+1 )φ, (y j -y j+1 )u α-nk u i1 • • • u i ℓ-k-1 u k n can only be combined with like terms in the form of (y j -y j+1 )u β u i1 • • • u i ℓ-k-1 u k n for β &lt; α -nk.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.4.1">Proof of the main theorem</head><p>With all the puzzle pieces collected, we summarize the proof of Theorem 3.16.</p><p>Proof. By Corollary 3.12 and Lemma 3.17, we need to show F a ℓ L c ⊃ F ind ℓ L c for all ℓ ≥ 0 and c = m n &gt; 1 with (m, n) = 1. We do so by induction on both c using the order in the proof of Lemma 3.13 and F ℓ .</p><p>The base case of F 0 is shown in Lemma 3.18 for any c &gt; 1. On the other hand, for all c &gt; 0 F a 0 eL c = C • 1 = F ind 0 eL c . For c &gt; 1 and ℓ &gt; 0, assume we have shown that F a i eL c ′ = F ind i eL c ′ for all i ≥ 0 and c ′ such that c ′ ≺ c, and assume also that F a ℓ ′ L c = F ind ℓ ′ L c for 0 ≤ ℓ ′ &lt; ℓ. Note that because F a and F ind are both compatible with the isomorphism eL m n = eL n m when n, m &gt; 1, and that n m ≺ m n when n &gt; m, our assumptions also imply that F a i eL c-1 = F ind i eL c-1 for all i ≥ 0. Now take a homogeneous φ ∈ (a ℓ+1 ) ⊥c such that 0 = Φ c (φ) ∈ F a ℓ L c . If φ ∈ S ⊥c ℓ , by Lemma 3.20, we conclude from the induction hypothesis on c that Φ c (φ) ∈ F ind ℓ L c . Hence we may assume φ ∈ S ℓ , in which case ℓ ≥ ⌊c⌋. If φ ∈ C[h] W , then by Lemma 3.6, (y i -y i+1 )φ ∈ (a ℓ ) ⊥c ; if φ / ∈ C[h] W , Proposition 4.18 implies that (y i -y i+1 )φ ∈ (a ℓ ) ⊥c . Because ℓ &gt; 0, Φ c (φ) is not a highest weight vector. Now the equality (21) and the inductive hypothesis on F ℓ implies that Φ c (φ) ∈ F ind ℓ L c . This concludes the proof of Theorem 3.16.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.5">Description of F a for c &lt; 1</head><p>Let c = m n &lt; 1 for positive integer m coprime to n. Inside L c one can define H c := a ⊥c and it still holds that L c = H c • eL c . In this setting, H c is now only a proper submodule of the regular representation of S n . Proposition 4.19. For all 1 ≤ k ≤ n -1, ℓ &gt; 0 and Φ c (φ) ∈ F a ℓ L c , we have Φ c ((y k -y k+1 )φ) ∈ F a ℓ-1 L c . Proof. We first note that when c &lt; 1 the equivalence of statements in Proposition 3.23 holds for the whole L c rather than merely S ℓ . Therefore we only need to show that if φ ∈ (a ℓ+1 ) ⊥c ∩ a ℓ satisfies (y k -y k+1 )φ ∈ a ℓ for all k = 1, . . . , n -1 then φ ∈ I c .</p><p>We first prove the case when ℓ = 1. Recall the ideal I c ⊂ C[h] is generated by</p><formula xml:id="formula_139">f i = m j=0 x j i v (c) m-j , i = 1, • • • , n</formula><p>where v (c) j ≡ cu j mod a, j = 2, • • • , n Take φ := n i=2 h i p i ∈ (a 2 ) ⊥c where h i ∈ H c . Since the proposition holds when φ is symmetric by Lemma 3.6, we may assume that h 2 , . . . , h n are non-constant. By Lemma 4.4, (y k -y k+1 )φ ∈ a for all k = 1, • • • , n -1 if and only if (2h 2 , • • • , nh n ) ∈ Ker(B 2,n-1 ). By Corollary 4.12, there exists g 1 ,</p><formula xml:id="formula_140">• • • , g n such that (2h 2 , • • • , nh n ) = (g 1 , • • • , g n )A 2,n-1 . Therefore, n i=2 h i p i ≡ n i=2 ih i u i ≡ n j=1 n i=2 g j x n+1-i j u i mod a. Note that c m i=2 x n+1-i j u i ≡ x n+1-m j (f j -x m j ) mod a. Thus we obtain that n j=1 n i=2 g j x n+1-i j u i ≡ 1 c n j=1 g j x n+1-m j (f j -x m j ) + x n-m j v (c) m+1 + • • • + x j v (c) n mod a ≡ 1 c n j=1 g j x n+1-m j f j + x n-m j v (c) m+1 + • • • + x j v (c) n mod a.</formula><p>The second equality follows as x n+1 j ∈ a. Since the ideal</p><formula xml:id="formula_141">I W c ⊂ C[h] W is generated by v (c) m+1 , . . . , v<label>(c)</label></formula><p>m+n-1 , we conclude that n i=2 h i p i ∈ I c .</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><figDesc>Theorem 1.1. [GORS14, Theorem 1.1]</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><figDesc>and dim L k 2 = k. Under the W -action, L c decomposes into isotypic components L c = σ∈IrrepW e σ L c , where e σ L c = σ ⊗ Hom W (σ, L c ). In particular, for e = 1 n! w∈W w and e -= 1 n! w∈W (-1) sign(w) w, eL c = e triv L c while e -L c = e sign L c . For any two subspaces U , V of C[h] or L c , we write U ⊥ c V when U and V are orthogonal with respect to (-, -) c . Lemma 2.4. e σ L c ⊥ c e σ ′ L c if σ = σ ′ .</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><figDesc>n i=1 (x -x i ) with basis given by φ a2,••• ,an , 0 ≤ a i ≤ i -1. Corollary 2.8. I c ∩ H c = {0} when c &gt; 1.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><figDesc>Corollary 2.9. e σ L c = H σ c • eL c . Proof. Clearly H σ c • eL c ⊂ e σ L c . Moreover, it follows from Lemma 2.7 that L c = H c • eL c = ( σ H σ c ) • eL c = σ H σ c • eL c and hence the opposite inclusion follows.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><figDesc>) when c &gt; 1, L c ∼ = H c e -⊗ eHc-1e eL c-1 ([GS05, Theorem 1.6]) (16) To view H c e -as a right eH c-1 e-module, one uses the identification e -H c e -∼ = δeH c-1 eδ -1 ([BEG03b, Proposition 4.1]). The isomorphism (16) implies an embedding eL c-1 ֒→ eL c : em → e -⊗ em and an isomorphism e -L c ∼ = δeL c-1 (17) when c &gt; 1. Using (15) and (16), we can define two inductive filtrations on L c when c &gt; 1 and on eL c when c &gt; 0, denoted by F ind and F ind ′ respectively.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><figDesc>Lemma 3.13. (1) f • F a i L c ⊂ F a i+1 L c , for c &gt; 0 (2) f • F ind i eL c ⊂ F ind i+1 eL c for c &gt; 0 and f • F ind i L c ⊂ F ind i+1 L c for c &gt; 1. (3) e • F a i L c ⊂ F a i-1 L c , for c &gt; 0 (4) e • F ind i eL c ⊂ F ind i-1 eL c for c &gt; 0 and e • F ind i L c ⊂ F ind i-1 L c for c &gt; 1.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><figDesc>Corollary 3.14. (1) e(F alg i L c ) ⊂ F alg i L c and e(F ind ′ i L c ) ⊂ F ind ′ i L c . (2) f (F alg i L c ) ⊂ F alg i L c and f (F ind ′ i L c ) ⊂ F ind ′ i L c . (3) Φ c (F alg i L c ) = F alg i L c and Φ c (F ind ′ i L c ) = F ind ′ i L c .</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><figDesc>W i and ψ ∈ (a i ) ⊥ W such that Φ c (φ)(δψ) = 0. Then since Φ c (φ)(δψ) ∈ C[h] sign = δC[h] W , which intersects H c = a ⊥ only at {0}, there exists some symmetric polynomial η (possibly constant) satisfying Φ c (η)Φ c (φ)(δψ) = δ. From the proof of Lemma 2.6, we see that Φ c (δ)δ = 0. As a result, Φ c (δηφ)(δψ) is a nonzero constant. As a result, 0 = (Φ c (δ)(δψ), ηφ) c = (δψ, δηφ) c = (δ, δ) c (ψ, δη) c-1</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><figDesc>0 and equals to 0 otherwise.On the other hand, by the induction hypothesis, η k ⊥ Φ c (a β+1 )σ c-1 . As a result, p j ℓ • • • p j1 η k ∈ F a β-ℓ eL c-1 when ℓ ≤ β and equals to 0 otherwise. Since α + β ≤ i, we see that either[p ji+1 [• • • [p jα+1 , [p jα , [p jα-1 , [• • • [p j ℓ+1 , ξ k ] • • • ] = 0 or p j ℓ • • • p j1 η k =0 and the lemma follows. This gives a different proof of [GORS14, Theorem 4.8]. To show the opposite containment, our idea is to do induction on i. For the base case: Lemma 3.18. When c &gt; 1, F ind 0 L c = F a 0 L c . Proof. It suffices to show F ind 0 L c ⊃ F a 0 L c . Under the isomorphism (16),</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_9"><head>4 3 .</head><label>3</label><figDesc>In this case, H c = H triv c ⊕ (H st c ) ⊕2 ⊕ H sign c . Inside, (H st c ) ⊕2 = ξ 1 , ξ 2 ⊕ α 1 , α 2 where ξ i = x i -x i+1 and α i = (y i -y i+1 )δ. By Lemma 3.18, we have F ind 0 L c = F a 0 L c = Φ c (1), Φ c (ξ i ), Φ c (α i ), Φ c (δ) . Since Φ c (1), Φ c (ξ i ), Φ c (α i ), Φ c (δ) are all highest weight vectors under the sl 2 triple {e, f , h}, Lemma 3.13 tells us that f i (v) ∈ F ind i L c ∩ F a i L c for any v ∈ F a 0 L c . It remains to determine where p 3 belongs to. Since p 3 ∈ (a 2 ) ⊥c and is not c-harmonic, Φ c (p 3 ) ∈ F a 1 L c . On the other hand, by Lemma 3.1</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_10"><head>Figure 1 :</head><label>1</label><figDesc>Figure 1: Filtrations from example 3.19 where the numbers at the bottom indicate h-weights</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_11"><figDesc>(a) P (δ ψ) ∈ (a j+1 ) ⊥c . (b) Φ c ( P (δ ψ)) ∈ F ind j L c . (c) For any pair ( h ′ , ψ ′ ), ( P (δ ψ), h ′ ψ ′ ) c = 0 if and only if h ′ = h and ψ ′ = ψ. Here (a) holds because δ ψ ∈ (a j+1 ) ⊥c by Lemma 3.15 and so does P (δ ψ). For (b), by Lemma 3.3, Φ c (δ ψ) = Φ c (δ ψ)β c for some nonzero highest weight vector β c in L c , which is mapped to Φ c-1 ( ψ)β c-1 for some nonzero highest weight vector β c-1 in L c-1 under the isomorphism e -L c ∼ = δeL c-1 . The element Φ c-1 ( ψ)β c-1 lies in F a j eL c-1 and hence belongs to F ind j L c-1 by the assumption of the lemma. Therefore so does Φ c ( P (δ ψ)) = Φ c ( P )Φ c (δ ψ).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_12"><figDesc>Lemma 2.4, δφ • ∈ I sign c-1 . Moreover, note that I sign c-1 = δI W c-1 and hence φ • ∈ I c-1 . We conclude the lemma by (δ ψ, Φ c ( P )hφ) c = (δ, δ) c ( ψ, φ • ) c-1 = 0.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_13"><figDesc>Lemma 3.22. (i) The quotient map ∪ j S j,⊥c → L c /(I W c-1 ) is an isomorphism. (ii) Im(F ord 0 (H c e -) ⊗ C eL c-1 → H c e -⊗ eHc-1e eL c-1 ∼ = L c ) = L c /(I W c-1 ). Proof. (i) follows directly from the definition of S j,⊥c . To see (ii), note that L c /(I W c-1 ) W = eL c /I W c-1 = eL c-1 and so by Lemma 2.7, L c /(I W c-1 ) = H c • L c /(I W c-1 ) W .</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_14"><figDesc>∈ a k for l = m -nk, • • • , n -1, and v (c-1) m-l ∈ a k+1 when l = 0, • • • , m -nk -1. Hence</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_15"><figDesc>c) m+n-1 ) and v (c) k ∈ I W c for k &gt; m + n -1. Given the expression (22) and (iii) of Theorem 4.2, we see that I c is contained in the ideal generated by I W c-1 . Remark 4.3. The generators v (c-1) m-n+1 , • • • , v (c-1) m-1 of I W c-1 form a regular sequence. As a result, dim(L c /(I W c-1 )) = (m -n + 1) • • • (m -1) = dim H c • dim(eL c-1 ), which implies that L c /(I W c-1 ) ∼ = H c ⊗ C eL c-1 .</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_16"><figDesc>h k p k ∈ I c holds if and only if ((m -n + 1)h m-n+1 , • • • , nh n ) ∈ Im(A).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_17"><figDesc>Finally notice that B can obtained from B ′ by elementary column operations. Therefore, Ker(B) = Ker(B ′ ).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_18"><head>Remark 4. 13 .</head><label>13</label><figDesc>The dimension count of Corollary 4.12 implies that Im(A) = Ker(B) is a Lagrangian subspace in H * (B) ⊕(2n-m) (where B is the flag variety) with respect to the Poincare form defined by(α, β) = d, if α ∪ β = d • δ ⊕(2n-m) . Corollary 4.14. If h k p k ∈ H c • (I W c-1 ∩ C[h]W 1 ) and (y i -y i+1 )( h k p k ) ∈ a holds for all i, then h k p k ∈ I c . Proof. By Lemma 4.4 and Corollary 4.12. Corollary 4.15. We have F ind 1 L c = F a 1 L c for all c &gt; 1. Proof. Lemma 3.17 says F ind 1 L c ⊂ F a 1 L c . Lemma 3.18 guarantees that the assumptions of Lemma 3.20 and Proposition 3.23 hold. Lemma 3.20 implies Φ c (S 1,⊥c ) ⊂ F ind 1 L c . Corollary 4.14 implies part (iii) of Proposition 3.23 and therefore Φ c (S 1 ) ⊂ F ind 1 L c . Example 4.16. (See figure 2) Consider c = 5 3 , where dim(L) = 5 3-1 = 25. Based on Example 3.19, it remains to determine where p 3 ξ i lies (recall that ξ i = x i -x i+1 ). Note that Φ c (p 2 )(p 3 ξ i ) ∈ e st L c is of weight -2 and hence can not be symmetric. Therefore Φ c (p 2</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_19"><head>Figure 2 :</head><label>2</label><figDesc>Figure 2: Filtrations from example 4.16 where the numbers on the bottom indicate h-weights</figDesc></figure>
+		</body>
+		<back>
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Assume the coefficients of u i1 • • • u i ℓ-k-1 u n v i for m -n + 1 ≤ i ≤ nk and u i1 • • • u i ℓ-k-1 v i for nk + 2 ≤ i ≤ m -1 are h m-n+1 , • • • h nk , h nk+2 , • • • , h m-1 (with some of them being possibly 0.). To have (y j -y j+1 )φ ∈ a ℓ , by Lemma 4.4, there has to be (z nk+2 h nk+2 , . . . , z m-1 h m-1 , 0, z m-n+1 h m-n+1 , • • • , z nk h nk ) ∈ Ker(B 1,n-1 ) mod a.</p><p>for some positive integers z m-n+1 , • • • , z nk , z nk+2 , • • • , z m-1 due to possible nontrivial multiplicities (as in (34)).</p><p>Since Ker(B 1,n-1 ) = Im(A 1,n-1 ), by Corollary 4.12 there exists (g 1 ,</p><formula xml:id="formula_142">• • • , g n ) such that (z nk+2 h nk+2 , . . . , z m-1 h m-1 , 0, z m-n+1 h m-n+1 , • • • , z nk h nk ) = (g 1 , • • • , g n )A 1,n-1 mod a.</formula><p>Recall that by Lemma 4.1,</p><formula xml:id="formula_143">u n ≡ x n i mod a while (22) says f i = n-1 j=0 (x j i +x j-2 i u 2 +• • •+u j )v (c-1) m-j .</formula><p>Therefore modulo a k+2 we have</p><formula xml:id="formula_144">z nk+1 h nk+2 v nk+2 + • • • + z m-1 h m-1 v m-1 + z m-n+1 h m-n+1 u n h m-n+1 + • • • + z nk h nk u n u nk = i g i (x n-1 i v nk+2 + • • • + x (k+1)n-m+2 i v m-1 + x n(k+1)-m i u n v m-n+1 + • • • + x i u n v nk ) ≡ i g i x n(k+1)-m+1 i f i . Now write ( * ) := φ -1 zα u i1 • • • u i ℓ-k+1 g i x n(k+1)-m+1 i f i .</formula><p>Then ( * ) still satisfies that (y j -y j+1 )( * ) ∈ a ℓ for all j and the coefficient of</p><formula xml:id="formula_145">u i1 • • • u i ℓ-k-1 u k n u α-nk in ( * )</formula><p>is 0 with no higher-order summand added compared to φ. Our goal is achieved.</p><formula xml:id="formula_146">Case 2: Suppose the nonzero coefficient of u i1 • • • u i ℓ in φ comes from φ nk+1 v nk+1 and so u i1 • • • u i ℓ = u i1 • • • u i ℓ-k-1 u 2 u n-1 u k-1 n . Similar as case 1, inside (y j -y j+1 )φ, terms (y j -y j+1 )u 2 u i1 • • • u i ℓ-k-1 u k n can only be combined with like terms in the form of (y j -y j+1 )u β u i1 • • • u i ℓ-k-1 u n-1 u k-1 n for β &lt; 2, which are 0. Set the coefficient of u ℓ1 u i ℓ-k-1 u 2 u n-1 u k-1 n to be h nk+1 . Then (0, • • • , 0, h nk+1 , 0, • • • , 0) ∈ Ker(B 1,n-1 ) = Im(A 1,n-1 ).</formula><p>Here h nk+1 lies in the (n(k + 1) -m + 1)-th entry. Therefore there exists g i ∈ H c such that</p><formula xml:id="formula_147">h nk+1 v nk+1 ≡ g i (x n-1 i v m-n+1 + • • • + x m-nk-1 i v nk+1 + • • • x i v m-1 ) = g i f i mod a k+2 . Now the highest degree in φ -u i1 • • • u i ℓ-k-1 g i f i is lower than the original (i 1 , • • • , i ℓ ).</formula><p>Case 3: Suppose the nonzero coefficient of</p><formula xml:id="formula_148">u i1 • • • u i ℓ in φ comes from φ α v α for m-n+ 1 ≤ α ≤ nk. Then u i1 • • • u i ℓ = u i1 • • • u i ℓ-k u k-1 n u α-n(k-1) . Given case 1, we may assume i 1 , • • • , i ℓ &lt; n. If the coefficient of u i1 • • • u i ℓ-k u k-1 n u β in φ is nonzero, we may assume the coefficient is completely contributed by u i1 • • • u i ℓ-k v i for m -n + 1 ≤ i ≤ nk. Inside (y j -y j+1 )φ, (y j -y j+1 )u α-nk u i1 • • • u i ℓ-k u k-1 n</formula><p>can only be combined with like terms in the form of (y</p><formula xml:id="formula_149">j -y j+1 )u β u i1 • • • u i ℓ-k u k-1 n for β &lt; α -nk. Assume the coefficient of u i1 • • • u i ℓ-k v i is h i , i = m -n + 1, • • • , nk (with some of the h i possibly being 0). Then (z m-n+1 h m-n+1 , • • • , z nk h nk ) ∈ Ker(B m-nk,n-1 ) = Im(A m-nk,n-1 ).</formula><p>for some positive rational numbers z m-n+1 , • • • , z nk due to possible nontrivial multiplicities. Therefore there exists g i ∈ H c such that</p><formula xml:id="formula_150">z m-n+1 h m-n+1 h m-n+1 + • • • + z nk h nk u nk = g i (x n-1 i v m-n+1 + • • • + x m-n(k-1)+1 i v nk ) mod a k+1 ,<label>and</label></formula><formula xml:id="formula_151">u i1 • • • u i ℓ-k (z m-n+1 h m-n+1 u m-n+1 + • • • + z nk h nk u nk ) ≡ u i1 • • • u i ℓ-k i g i f i mod a ℓ+1 .</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Similar to the previous cases the highest degree in</head><formula xml:id="formula_152">φ -1 zα u i1 • • • u i ℓ-k i g i f i is lower than the original (i 1 , • • • , i ℓ ). When ℓ &gt; 1, suppose (y k -y k+1 )φ ∈ a ℓ+1 for all k. Assume (i 1 , • • • , i ℓ ) (i 1 ≥ i 2 • • • ≥ i ℓ )</formula><p>is the largest sequence under the lexicographic order such that u i1 • • • u i ℓ shows up in φ with a nonzero coefficient in H c . Similar to the proof of Proposition 4.18, we will use f i to kill this nonzero term in φ without adding higher-order terms, and as a result, the proposition will follow from induction on (i 1 , • • • , i ℓ ).</p><p>For γ = 2, . . . , i ℓ , let h γ ∈ H c be the coefficient of</p><formula xml:id="formula_153">u i1 • • • u i ℓ-1 u γ in φ. Inside (y k -y k+1 )φ, h i ℓ (y k - y k+1 )u i ℓ u i1 • • • u i ℓ-1 can only be combined with like terms in the form of h γ (y k -y k+1 )u γ u i1 • • • u i ℓ-1 for γ = 2, . . . , i ℓ -1. Therefore (y k -y k+1 )φ ∈ a ℓ+1 for all k implies that (z 2 h 2 , • • • , z n h n ) ∈ Ker(B 1,n-1 ) mod a</formula><p>where z i 's are integers with z i ℓ = 0 and z γ = 0 for γ &gt; i ℓ . By the discussion above in the case of ℓ = 1, we can express</p><formula xml:id="formula_154">n γ=2 z γ h γ u γ by f 1 , . . . , f n . Write ( * ) := φ -1 zi ℓ ( n γ=2 z γ h γ u γ )u i1 • • • u i ℓ-1 .</formula><p>Then ( * ) still satisfies (y k -y k+1 )( * ) ∈ a ℓ for all k and the coefficients of u i1 • • • u i ℓ in ( * ) is 0 with no higher-order term added compared to φ. This concludes the proof of the proposition.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A Distributive lattices</head><p>One can use the language of distributive lattice to further describe the structure captured by (32) in Proposition 4.11.</p><p>Following <ref type="bibr" target="#b3">[BGS88]</ref> [Bez95], we define the following notions:</p><p>• A set of subspaces of vector space U is called a lattice if it is closed under taking sum and intersections.</p><p>• A lattice is called distributive if</p><formula xml:id="formula_155">U 1 ∩ (U 2 + U 3 ) = (U 1 ∩ U 2 ) + (U 1 ∩ U 3</formula><p>) for any elements U 1 , U 2 , U 3 in the lattice.</p><p>•</p><formula xml:id="formula_156">A n-tuple (U 1 , • • • , U n ) of subspaces in U is called distributive if the lattice generated by U 1 , • • • , U n is distributive.</formula><p>• A n-tuple is called predistributive if all the (n -1)-tuples (U 1 , . . . , Ûi , • • • , U n ), i = 1, • • • , n, are distributive.</p><p>• A n-tuple is called acyclic if all the 3-triples (</p><formula xml:id="formula_157">U 1 ∩ • • • ∩ U i , U i+1 , U i+2 + • • • + U n ), i = 1, • • • , n -2,</formula><p>are distributive. Lemma A.1. [BGS88, Lemma 4.5.2] A n-tuple (U 1 , • • • , U n ) of subspaces in U is distributive if and only if it is both predistributive and acyclic.</p><formula xml:id="formula_158">Write V i = {(x n-1 i φ, • • • x m-n i φ)|φ ∈ R} ⊂ R 2n-m n for i = 1, 2, • • • , n. We will finally show that Proposition A.2. The n-tuple (V 1 , • • • , V n ) is distributive.</formula><p>To prove this, we first establish the following lemma:</p><formula xml:id="formula_159">Lemma A.3. For any 1 ≤ j &lt; i, we have V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ) = (V 1 ∩ • • • ∩ V j ∩ V j+1 ) + (V 1 ∩ • • • ∩ V j ∩ V j+2 ) + • • • + (V 1 ∩ • • • ∩ V j ∩ V i ) Proof. Consider the short exact sequences V 1 ∩ V 2 ∩ • • • ∩ V j ∩ V j+1 → V 1 ∩ V 2 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ) Jj+1 ---→ (V 1 ∩ V 2 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 [(V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 ] ∩ V j+2 →(V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 Jj+2 ---→ (V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 J j+2 • • • • • • [(V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 • • • J i-2 ] ∩ V i → (V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 • • • J i-2 Ji-1 ---→ (V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 • • • J i-1 , from which we obtain dim V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ) = dim V 1 ∩ V 2 ∩ • • • ∩ V j ∩ V j+1 + dim[(V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 ] ∩ V j+2 + • • • + dim(V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 • • • J i-1 .</formula><p>On the other hand, for 1 ≤ j &lt; 1 and 1 ≤ k ≤ i -j, there are inclusions</p><formula xml:id="formula_160">[(V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ))J j+1 • • • J j+k-1 ] ∩ V j+k ⊂[V 1 ∩ • • • ∩ V j ∩ Ker(J j+1 • • • J j+k )]J j+1 • • • J j+k-1 ⊂ V 1 ∩ • • • ∩ V j ∩ V j+k . As a consequence dim V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ) ≤ i-j k=1 dim V 1 ∩ • • • ∩ V j ∩ V j+k . Therefore the inclusion V 1 ∩ • • • ∩ V j ∩ (V j+1 + • • • + V i ) ⊃ (V 1 ∩ • • • ∩ V j ∩ V j+1 ) + (V 1 ∩ • • • ∩ V j ∩ V j+2 ) + • • • + (V 1 ∩ • • • ∩ V j ∩ V i )</formula><p>has to be an equality.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Now we are ready to prove Proposition A.2.</head><p>Proof of Proposition A.2. We show the lemma by induction. The cases of n = 1 or 2 is trivial. When n = 3, a 3-tuple (U 1 , U 2 , U 3 ) is distributive if and only if U 1 ∩ (U 2 + U 3 ) = (U 1 ∩ U 2 ) + (U 1 ∩ U 3 ) ([BGS88, example after Lemma 4.5.1]). Our (V 1 , V 2 , V 3 ) satisfies this property. Now assume any (n -1)-subtuple of (</p><formula xml:id="formula_161">V 1 , • • • , V n ) is distributive. In other words, (V 1 , • • • , V n ) is pre- distributive. By Lemma A.1, it only remains to show that (V 1 , • • • , V n ) is acyclic, i.e. all the 3-triples (V 1 ∩ • • • ∩ V i , V i+1 , V i+2 + • • • + V n ), i = 1, • • • , n -2, are distributive. But this follows from the identity V 1 ∩ • • • ∩ V i ∩ (V i+1 + (V i+2 + • • • + V n )) =(V 1 ∩ • • • ∩ V i ∩ V i+1 ) + (V 1 ∩ • • • ∩ V i ∩ V i+2 ) + • • • + (V 1 ∩ • • • ∩ V i ∩ V n ) =(V 1 ∩ • • • ∩ V i ∩ V i+1 ) + (V 1 ∩ • • • ∩ V i ∩ (V i+2 + • • • + V n )))</formula><p>using Lemma A.3 twice.</p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Cherednik algebras and differential operators on quasi-invariants</title>
+		<author>
+			<persName><forename type="first">Yuri</forename><surname>Berest</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pavel</forename><surname>Etingof</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Victor</forename><surname>Ginzburg</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Duke Math. J</title>
+		<imprint>
+			<biblScope unit="volume">118</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="279" to="337" />
+			<date type="published" when="2003">2003</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Yuri Berest, Pavel Etingof, and Victor Ginzburg, Cherednik algebras and differential operators on quasi-invariants, Duke Math. J. 118 (2003), no. 2, 279-337.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<monogr>
+		<title level="m">Finite-dimensional representations of rational Cherednik algebras, International Mathematics Research Notices 2003</title>
+		<imprint>
+			<date type="published" when="2003">2003</date>
+			<biblScope unit="page" from="1053" to="1088" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Finite-dimensional representations of rational Cherednik algebras, International Mathe- matics Research Notices 2003 (2003), no. 19, 1053-1088.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<monogr>
+		<title level="m" type="main">Koszul property and frobenius splitting of schubert varieties</title>
+		<author>
+			<persName><forename type="first">Roman</forename><surname>Bezrukavnikov</surname></persName>
+		</author>
+		<idno>alg-geom/9502021</idno>
+		<imprint>
+			<date type="published" when="1995">1995</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Roman Bezrukavnikov, Koszul property and frobenius splitting of schubert varieties, arXiv preprint alg-geom/9502021 (1995).</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">Koszul duality</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">A</forename><surname>Beȋlinson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><forename type="middle">A</forename><surname>Ginsburg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><forename type="middle">V</forename><surname>Schechtman</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Geom. Phys</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="317" to="350" />
+			<date type="published" when="1988">1988</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">A. A. Beȋlinson, V. A. Ginsburg, and V. V. Schechtman, Koszul duality, J. Geom. Phys. 5 (1988), no. 3, 317-350.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">On some representations of the rational Cherednik algebra</title>
+		<author>
+			<persName><forename type="first">Tatyana</forename><surname>Chmutova</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pavel</forename><surname>Etingof</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Represent. Theory</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="page" from="641" to="650" />
+			<date type="published" when="2003">2003</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Tatyana Chmutova and Pavel Etingof, On some representations of the rational Cherednik algebra, Represent. Theory 7 (2003), 641-650.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Universal KZB equations: the elliptic case, Algebra, arithmetic, and geometry: in honor of Yu</title>
+		<author>
+			<persName><forename type="first">Damien</forename><surname>Calaque</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Benjamin</forename><surname>Enriquez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pavel</forename><surname>Etingof</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Progr. Math</title>
+		<imprint>
+			<biblScope unit="volume">I</biblScope>
+			<biblScope unit="page" from="165" to="266" />
+			<date type="published" when="2009">2009</date>
+			<publisher>Birkhäuser Boston</publisher>
+			<pubPlace>Boston, MA</pubPlace>
+		</imprint>
+	</monogr>
+	<note>I. Manin.</note>
+	<note type="raw_reference">Damien Calaque, Benjamin Enriquez, and Pavel Etingof, Universal KZB equations: the elliptic case, Algebra, arithmetic, and geometry: in honor of Yu. I. Manin. Vol. I, Progr. Math., vol. 269, Birkhäuser Boston, Boston, MA, 2009, pp. 165-266.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Representation theory and complex geometry</title>
+		<author>
+			<persName><forename type="first">Neil</forename><surname>Chriss</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Victor</forename><surname>Ginzburg</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Modern Birkhäuser Classics, Birkhäuser Boston, Ltd</title>
+		<imprint>
+			<date type="published" when="2010">2010</date>
+			<pubPlace>Boston, MA</pubPlace>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Neil Chriss and Victor Ginzburg, Representation theory and complex geometry, Modern Birkhäuser Classics, Birkhäuser Boston, Ltd., Boston, MA, 2010.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Symmetric functions, conjugacy classes and the flag variety</title>
+		<author>
+			<persName><forename type="first">Corrado</forename><surname>De</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Concini</forename></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Claudio</forename><surname>Procesi</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Invent. Math</title>
+		<imprint>
+			<biblScope unit="volume">64</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="203" to="219" />
+			<date type="published" when="1981">1981</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Corrado De Concini and Claudio Procesi, Symmetric functions, conjugacy classes and the flag variety, Invent. Math. 64 (1981), no. 2, 203-219.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Singular polynomials for finite reflection groups</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">F</forename><surname>Dunkl</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">F E</forename><surname>De Jeu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">M</forename><surname>Opdam</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Trans. Amer. Math. Soc</title>
+		<imprint>
+			<biblScope unit="volume">346</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="237" to="256" />
+			<date type="published" when="1994">1994</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C. F. Dunkl, M. F. E. de Jeu, and E. M. Opdam, Singular polynomials for finite reflection groups, Trans. Amer. Math. Soc. 346 (1994), no. 1, 237-256.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Dunkl operators for complex reflection groups</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">F</forename><surname>Dunkl</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">M</forename><surname>Opdam</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Proc. London Math. Soc</title>
+		<imprint>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="70" to="108" />
+			<date type="published" when="2003">2003</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C. F. Dunkl and E. M. Opdam, Dunkl operators for complex reflection groups, Proc. London Math. Soc. (3) 86 (2003), no. 1, 70-108.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Intertwining operators and polynomials associated with the symmetric group</title>
+		<author>
+			<persName><forename type="first">Charles</forename><forename type="middle">F</forename><surname>Dunkl</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Monatsh. Math</title>
+		<imprint>
+			<biblScope unit="volume">126</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="181" to="209" />
+			<date type="published" when="1998">1998</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Charles F. Dunkl, Intertwining operators and polynomials associated with the symmetric group, Monatsh. Math. 126 (1998), no. 3, 181-209.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Euler number of the compactified Jacobian and multiplicity of rational curves</title>
+		<author>
+			<persName><forename type="first">B</forename><surname>Fantechi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Göttsche</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Van Straten</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Algebraic Geom</title>
+		<imprint>
+			<biblScope unit="volume">8</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="115" to="133" />
+			<date type="published" when="1999">1999</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">B. Fantechi, L. Göttsche, and D. van Straten, Euler number of the compactified Jacobian and multiplicity of rational curves, J. Algebraic Geom. 8 (1999), no. 1, 115-133.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Lie groups, geometry, and representation theory</title>
+		<author>
+			<persName><forename type="first">Victor</forename><surname>Ginzburg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nil-Hecke</forename><surname>Algebras</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D-Modules</forename><surname>Whittaker</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Progr. Math</title>
+		<imprint>
+			<biblScope unit="volume">326</biblScope>
+			<biblScope unit="page" from="137" to="184" />
+			<date type="published" when="2018">2018</date>
+			<publisher>Birkhäuser/Springer</publisher>
+			<pubPlace>Cham</pubPlace>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Victor Ginzburg, Nil-Hecke algebras and Whittaker D-modules, Lie groups, geometry, and repre- sentation theory, Progr. Math., vol. 326, Birkhäuser/Springer, Cham, 2018, pp. 137-184.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Generalized affine Springer theory and Hilbert schemes on planar curves</title>
+		<author>
+			<persName><forename type="first">Niklas</forename><surname>Garner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oscar</forename><surname>Kivinen</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Int. Math. Res. Not. IMRN</title>
+		<imprint>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="6402" to="6460" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Niklas Garner and Oscar Kivinen, Generalized affine Springer theory and Hilbert schemes on planar curves, Int. Math. Res. Not. IMRN (2023), no. 8, 6402-6460.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Algebra and geometry of link homology: lecture notes from the IHES 2021 Summer School</title>
+		<author>
+			<persName><forename type="first">Eugene</forename><surname>Gorsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oscar</forename><surname>Kivinen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">José</forename><surname>Simental</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Bull. Lond. Math. Soc</title>
+		<imprint>
+			<biblScope unit="volume">55</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="537" to="591" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Eugene Gorsky, Oscar Kivinen, and José Simental, Algebra and geometry of link homology: lecture notes from the IHES 2021 Summer School, Bull. Lond. Math. Soc. 55 (2023), no. 2, 537-591.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Compactified Jacobians and q, t-Catalan numbers, I</title>
+		<author>
+			<persName><forename type="first">Evgeny</forename><surname>Gorsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mikhail</forename><surname>Mazin</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Combin. Theory Ser. A</title>
+		<imprint>
+			<biblScope unit="volume">120</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="49" to="63" />
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Evgeny Gorsky and Mikhail Mazin, Compactified Jacobians and q, t-Catalan numbers, I, J. Com- bin. Theory Ser. A 120 (2013), no. 1, 49-63.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Arc spaces and DAHA representations</title>
+		<author>
+			<persName><forename type="first">Evgeny</forename><surname>Gorsky</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Selecta Math. (N.S.)</title>
+		<imprint>
+			<biblScope unit="volume">19</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="125" to="140" />
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Evgeny Gorsky, Arc spaces and DAHA representations, Selecta Math. (N.S.) 19 (2013), no. 1, 125-140.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Torus knots and the rational DAHA</title>
+		<author>
+			<persName><forename type="first">Eugene</forename><surname>Gorsky</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexei</forename><surname>Oblomkov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jacob</forename><surname>Rasmussen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vivek</forename><surname>Shende</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Duke Math. J</title>
+		<imprint>
+			<biblScope unit="volume">163</biblScope>
+			<biblScope unit="issue">14</biblScope>
+			<biblScope unit="page" from="2709" to="2794" />
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Eugene Gorsky, Alexei Oblomkov, Jacob Rasmussen, and Vivek Shende, Torus knots and the rational DAHA, Duke Math. J. 163 (2014), no. 14, 2709-2794.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">Rational Cherednik algebras and Hilbert schemes</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Gordon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">T</forename><surname>Stafford</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Adv. Math</title>
+		<imprint>
+			<biblScope unit="volume">198</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="222" to="274" />
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">I. Gordon and J. T. Stafford, Rational Cherednik algebras and Hilbert schemes, Adv. Math. 198 (2005), no. 1, 222-274.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">Catalan numbers and the Hilbert scheme</title>
+		<author>
+			<persName><forename type="first">Mark</forename><surname>Haiman</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Discrete Math</title>
+		<imprint>
+			<biblScope unit="volume">193</biblScope>
+			<biblScope unit="issue">1-3</biblScope>
+			<biblScope unit="page" from="201" to="224" />
+			<date type="published" when="1998">1998</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Mark Haiman, t, q-Catalan numbers and the Hilbert scheme, Discrete Math. 193 (1998), no. 1-3, 201-224.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<monogr>
+		<author>
+			<persName><forename type="first">Mikhail</forename><surname>Khovanov</surname></persName>
+		</author>
+		<idno>arXiv preprint math/0605339</idno>
+		<title level="m">Link homology and categorification</title>
+		<imprint>
+			<date type="published" when="2006">2006</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Mikhail Khovanov, Link homology and categorification, arXiv preprint math/0605339 (2006).</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Triply-graded link homology and Hochschild homology of Soergel bimodules</title>
+	</analytic>
+	<monogr>
+		<title level="j">Internat. J. Math</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="issue">8</biblScope>
+			<biblScope unit="page" from="869" to="885" />
+			<date type="published" when="2007">2007</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Triply-graded link homology and Hochschild homology of Soergel bimodules, Internat. J. Math. 18 (2007), no. 8, 869-885.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Matrix factorizations and link homology</title>
+		<author>
+			<persName><forename type="first">Mikhail</forename><surname>Khovanov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lev</forename><surname>Rozansky</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Geom. Topol</title>
+		<imprint>
+			<biblScope unit="volume">II</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="1387" to="1425" />
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Mikhail Khovanov and Lev Rozansky, Matrix factorizations and link homology. II, Geom. Topol. 12 (2008), no. 3, 1387-1425.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Toric braids and (m, n)-parking functions</title>
+		<author>
+			<persName><forename type="first">Anton</forename><surname>Mellit</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Duke Math. J</title>
+		<imprint>
+			<biblScope unit="volume">170</biblScope>
+			<biblScope unit="issue">18</biblScope>
+			<biblScope unit="page" from="4123" to="4169" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Anton Mellit, Toric braids and (m, n)-parking functions, Duke Math. J. 170 (2021), no. 18, 4123-4169.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Geometric representations of graded and rational Cherednik algebras</title>
+		<author>
+			<persName><forename type="first">Alexei</forename><surname>Oblomkov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhiwei</forename><surname>Yun</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Adv. Math</title>
+		<imprint>
+			<biblScope unit="volume">292</biblScope>
+			<biblScope unit="page" from="601" to="706" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Alexei Oblomkov and Zhiwei Yun, Geometric representations of graded and rational Cherednik algebras, Adv. Math. 292 (2016), 601-706.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">University of Chicago</title>
+		<idno type="arXiv">arXiv:1710.05391</idno>
+	</analytic>
+	<monogr>
+		<title level="m">The cohomology ring of certain compactified jacobians</title>
+		<meeting><address><addrLine>Chicago</addrLine></address></meeting>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+			<biblScope unit="volume">5734</biblScope>
+		</imprint>
+		<respStmt>
+			<orgName>University Avenue</orgName>
+		</respStmt>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note>IL 60637 E-mail address: xcma@uchicago.edu</note>
+	<note type="raw_reference">The cohomology ring of certain compactified jacobians, arXiv preprint arXiv:1710.05391 (2017). University of Chicago, 5734 S. University Avenue, Chicago, IL 60637 E-mail address: xcma@uchicago.edu</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

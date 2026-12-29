@@ -1,0 +1,6377 @@
+<doclang version="0.11">
+  <page_header>
+    <layer value="furniture"/>
+    <location value="16"/>
+    <location value="142"/>
+    <location value="30"/>
+    <location value="359"/>
+    arXiv:2106.01342v1 [cs.LG] 2 Jun 2021
+  </page_header>
+  <heading level="2">
+    <location value="92"/>
+    <location value="65"/>
+    <location value="420"/>
+    <location value="88"/>
+    SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-Training
+  </heading>
+  <heading level="2">
+    <location value="141"/>
+    <location value="118"/>
+    <location value="216"/>
+    <location value="123"/>
+    Gowthami Somepalli
+  </heading>
+  <text>
+    <location value="115"/>
+    <location value="125"/>
+    <location value="241"/>
+    <location value="145"/>
+    Department of Computer Science University of Maryland, College Park gowthami@umd.edu
+  </text>
+  <heading level="2">
+    <location value="150"/>
+    <location value="157"/>
+    <location value="215"/>
+    <location value="163"/>
+    Avi Schwarzschild
+  </heading>
+  <text>
+    <location value="119"/>
+    <location value="164"/>
+    <location value="245"/>
+    <location value="184"/>
+    Department of Mathematics University of Maryland, College Park avi1@umd.edu
+  </text>
+  <heading level="2">
+    <location value="303"/>
+    <location value="118"/>
+    <location value="364"/>
+    <location value="123"/>
+    Micah Goldblum
+  </heading>
+  <text>
+    <location value="271"/>
+    <location value="125"/>
+    <location value="397"/>
+    <location value="145"/>
+    Department of Computer Science University of Maryland, College Park goldblum@umd.edu
+  </text>
+  <text>
+    <location value="279"/>
+    <location value="157"/>
+    <location value="393"/>
+    <location value="184"/>
+    C. Bayan Bruss Capital One Center for Machine Learning bayan.bruss@capitalone.com
+  </text>
+  <heading level="2">
+    <location value="230"/>
+    <location value="196"/>
+    <location value="282"/>
+    <location value="202"/>
+    Tom Goldstein
+  </heading>
+  <text>
+    <location value="193"/>
+    <location value="204"/>
+    <location value="319"/>
+    <location value="223"/>
+    Department of Computer Science University of Maryland, College Park tomg@umd.edu
+  </text>
+  <heading level="2">
+    <location value="237"/>
+    <location value="243"/>
+    <location value="275"/>
+    <location value="250"/>
+    Abstract
+  </heading>
+  <text>
+    <location value="120"/>
+    <location value="259"/>
+    <location value="392"/>
+    <location value="342"/>
+    Tabular data underpins numerous high-impact applications of machine learning from fraud detection to genomics and healthcare. Classical approaches to solving tabular problems, such as gradient boosting and random forests, are widely used by practitioners. However, recent deep learning methods have achieved a degree of performance competitive with popular techniques. We devise a hybrid deep learning approach to solving tabular data problems. Our method, SAINT, performs attention over both rows and columns, and it includes an enhanced embedding method. We also study a new contrastive self-supervised pre-training method for use when labels are scarce. SAINT consistently improves performance over previous deep learning methods, and it even outperforms gradient boosting methods, including XGBoost, CatBoost, and LightGBM, on average over a variety of benchmark tasks.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="356"/>
+    <location value="160"/>
+    <location value="363"/>
+    1 Introduction
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="372"/>
+    <location value="423"/>
+    <location value="462"/>
+    While machine learning for image and language processing has seen major advances over the last decade, many critical industries, including financial services, health care, and logistics, rely heavily on data in structured table format. Tabular data is unique in several ways that have prevented it from benefiting from the impressive success of deep learning in vision and language. First, tabular data often contain heterogeneous features that represent a mixture of continuous, categorical, and ordinal values, and these values can be independent or correlated. Second, there is no inherent positional information in tabular data, meaning that the order of columns is arbitrary. This differs from text, where tokens are always discrete, and ordering impacts semantic meaning. It also differs from images, where pixels are typically continuous, and nearby pixels are correlated. Tabular models must handle features from multiple discrete and continuous distributions, and they must discover correlations without relying on the positional information. Sufficiently powerful deep learning systems for tabular data have the potential to improve performance beyond what is achieved by classical methods, like linear classifiers and random forests. Furthermore, without performant deep learning models for
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="90"/>
+    <location value="475"/>
+    <location value="161"/>
+    <location value="480"/>
+    Preprint. Under review.
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="90"/>
+    <location value="49"/>
+    <location value="422"/>
+    <location value="61"/>
+    tabular data, we lack the ability to exploit compositionality, end-to-end multi-task models, fusion with multiple modalities (e.g. image and text), and representation learning.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="66"/>
+    <location value="423"/>
+    <location value="135"/>
+    <![CDATA[We introduce SAINT, the Self-Attention and Intersample Attention Transformer, a specialized architecture for learning with tabular data. SAINT leverages several mechanisms to overcome the difficulties of training on tabular data. SAINT projects all features - categorical and continuous - into a combined dense vector space. These projected values are passed as tokens into a transformer encoder which uses attention in the following two ways. First, there is "self-attention," which attends to individual features within each data sample. Second, we propose a novel "intersample attention," which enhances the classification of a row (i.e., a data sample) by relating it to other rows in the table. Intersample attention is akin to a nearest-neighbor classification, where the distance metric is learned end-to-end rather than fixed. In addition to this hybrid attention mechanism, we also leverage self-supervised contrastive pre-training to boost performance for semi-supervised problems.]]>
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="141"/>
+    <location value="423"/>
+    <location value="181"/>
+    We provide comparisons of SAINT to a wide variety of deep tabular architectures and commonly used tree-based methods using a diverse battery of datasets. We observe that SAINT, on average, outperforms all other methods on supervised and semi-supervised tasks. More importantly, SAINT often out-performs boosted trees (including XGBoost [4], CatBoost [10], and LightGBM [22]), which have long been an industry favorite for complex tabular datasets. Finally, we visualize the attention matrices produced by our models to gain insights into how they behave.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="194"/>
+    <location value="165"/>
+    <location value="201"/>
+    2 Related Work
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="211"/>
+    <location value="423"/>
+    <location value="259"/>
+    Classical Models The most widely adopted approaches for supervised and semi-supervised learning on tabular datasets eschew neural models due to their black-box nature and high compute requirements. When one has reasonable expectations of linear relationships, a variety of modeling approaches are available [28, 37, 44, 45]. In more complex settings, non-parametric tree-based models are used. Commonly used tools such as XGBoost [4], CatBoost [10], and LightGBM [22] provide several benefits such as interpretability, the ability to handle a variety of feature types including null values, as well as performance in both high and low data regimes.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="264"/>
+    <location value="423"/>
+    <location value="326"/>
+    Deep Tabular Models While classical methods are still the industry favorite, some recent work brings deep learning to the tabular domain. For example, TabNet [1] uses neural networks to mimic decision trees by placing importance on only a few features at each layer. The attention layers in that model do not use the regular dot-product self-attention common in transformer-based models, rather there is a type of sparse layer that allows only certain features to pass through. Yoon et al. [49] propose VIME, which employs MLPs in a technique for pre-training based on denoising. TABERT [48], a more elaborate neural approach inspired by the large language transformer model BERT [9], is trained on semi-structured test data to perform language-specific tasks. Several other studies utilize tabular data, but their problem settings are outside of our scope [3, 21, 31, 32, 35].
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="331"/>
+    <location value="422"/>
+    <location value="386"/>
+    Transformer models for more general tabular data include TabTransformer [18], which uses a transformer encoder to learn contextual embeddings only on categorical features. The continuous features are concatenated to the embedded features and fed to an MLP. The main issue with this model is that continuous data do not go through the self-attention block. That means any information about correlations between categorical and continuous features is lost. In our model, we address that issue by projecting continuous features and categorical features to the higher dimensional embedding space and passing them both through the transformer blocks. In addition, we propose a new type of attention to explicitly allow data points to attend to each other to get better representations.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="390"/>
+    <location value="423"/>
+    <location value="467"/>
+    Axial Attention Ho et al. [17] are the first to propose row and column attention in the context of localized attention in 2-dimensional inputs (like images) in their Axial Transformer. This is where for a given pixel, the attention is computed only on the pixels that are on the same row and column, rather than using all the pixels in the image. The MSA Transformer [33] extends this work to protein sequences and applies both column and row attention across similar rows (tied row attention). TABBIE [20] is an adaptation of axial attention that applies self-attention to rows and columns separately, then averages the representations and passes them as input to the next layer. In all these works, different features from the same data point communicate with each other and with the same feature from a whole batch of data. Our approach, intersample attention, is hierarchical in nature; first features of a given data point interact with each other, then data points interact with each other using entire rows/samples.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="481"/>
+    <location value="258"/>
+    <location value="486"/>
+    2
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="90"/>
+    <location value="49"/>
+    <location value="423"/>
+    <location value="90"/>
+    <![CDATA[In a similar vein, Graph Attention Networks (GAT) [42] seek to compute attention over neighbors on a graph, thereby learning which neighbor's information is most relevant to a given node's prediction. One way to view our intersample attention is as a GAT on a complete graph where all tabular rows are connected to all other rows. Yang et al. [47] explore hierarchical attention for the task of document classification where attention is computed between words in a given sentence and then between the sentences, but they did not attempt to compute the attention between entire documents themselves.]]>
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="94"/>
+    <location value="423"/>
+    <location value="185"/>
+    <![CDATA[Self-Supervised Learning Self-supervision via a 'pretext task' on unlabeled data coupled with finetuning on labeled data is widely used for improving model performance in language and computer vision. Some of the tasks previously used for self-supervision on tabular data include masking, denoising, and replaced token detection. Masking (or Masked Language Modeling(MLM)) is when individual features are masked and the model's objective is to impute their value [1, 18, 32]. Denoising injects various types of noise into the data, and the objective there is to recover the original values [43, 49]. Replaced token detection (RTD) inserts random values into a given feature vector and seeks to detect the location of these replacements [18, 20]. Contrastive pre-training, where the distance between two views of the same point is minimized while maximizing the distance between two different points [5, 12, 15], is another pretext task that applies to tabular data. In this paper, to the best of our knowledge, we are the first to adopt contrastive learning for tabular data. We couple this strategy with denoising to perform pre-training on a plethora of datasets with varied volumes of labeled data, and we show that our method outperforms traditional boosting methods.]]>
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="197"/>
+    <location value="378"/>
+    <location value="204"/>
+    3 Self-Attention and Intersample Attention Transformer (SAINT)
+  </heading>
+  <picture>
+    <location value="91"/>
+    <location value="218"/>
+    <location value="415"/>
+    <location value="359"/>
+    <caption>
+      <location value="90"/>
+      <location value="365"/>
+      <location value="422"/>
+      <location value="409"/>
+      Figure 1: The SAINT architecture, including pre-training and training pipelines. (a) Inspired by [41], we use L layers with 2 attention blocks each, one self-attention block, and one of our novel intersample attention blocks that computes attention across samples (see Section 3.2). (b) For pre-training, we minimize contrastive and denoising losses between a given data point and its views generated by CutMix and mixup (Section 4). During finetuning/regular training, data passes through an embedding layer and then the SAINT model. We take the contextual embeddings from SAINT and pass only the embedding correspond to the CLS token through an MLP to obtain the final prediction.
+    </caption>
+    <text>
+      <location value="136"/>
+      <location value="355"/>
+      <location value="143"/>
+      <location value="358"/>
+      (a)
+    </text>
+    <text>
+      <location value="258"/>
+      <location value="256"/>
+      <location value="274"/>
+      <location value="259"/>
+      Mixup in
+    </text>
+    <text>
+      <location value="256"/>
+      <location value="260"/>
+      <location value="277"/>
+      <location value="263"/>
+      latent space
+    </text>
+    <text>
+      <location value="388"/>
+      <location value="237"/>
+      <location value="405"/>
+      <location value="239"/>
+      InfoNCE
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="241"/>
+      <location value="400"/>
+      <location value="243"/>
+      loss
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="257"/>
+      <location value="227"/>
+      <location value="260"/>
+      CutMix in
+    </text>
+    <text>
+      <location value="209"/>
+      <location value="261"/>
+      <location value="227"/>
+      <location value="265"/>
+      real space
+    </text>
+    <text>
+      <location value="384"/>
+      <location value="225"/>
+      <location value="407"/>
+      <location value="227"/>
+      Contrastive
+    </text>
+    <text>
+      <location value="342"/>
+      <location value="263"/>
+      <location value="374"/>
+      <location value="266"/>
+      Stack of MLPs, one
+    </text>
+    <text>
+      <location value="346"/>
+      <location value="266"/>
+      <location value="371"/>
+      <location value="269"/>
+      for each feature
+    </text>
+    <text>
+      <location value="346"/>
+      <location value="270"/>
+      <location value="371"/>
+      <location value="273"/>
+      except for CLS
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="274"/>
+      <location value="409"/>
+      <location value="276"/>
+      MSE/CE
+    </text>
+    <text>
+      <location value="340"/>
+      <location value="282"/>
+      <location value="360"/>
+      <location value="285"/>
+      Denoising
+    </text>
+    <text>
+      <location value="197"/>
+      <location value="285"/>
+      <location value="322"/>
+      <location value="289"/>
+      SELF SUPERVISED PRE-TRAINING
+    </text>
+    <text>
+      <location value="198"/>
+      <location value="342"/>
+      <location value="299"/>
+      <location value="346"/>
+      SUPERVISED / FINETUNING
+    </text>
+    <text>
+      <location value="300"/>
+      <location value="355"/>
+      <location value="306"/>
+      <location value="358"/>
+      (b)
+    </text>
+    <text>
+      <location value="131"/>
+      <location value="315"/>
+      <location value="152"/>
+      <location value="317"/>
+      Multi-Head
+    </text>
+    <text>
+      <location value="128"/>
+      <location value="319"/>
+      <location value="154"/>
+      <location value="321"/>
+      Self-Attention
+    </text>
+    <text>
+      <location value="130"/>
+      <location value="307"/>
+      <location value="154"/>
+      <location value="309"/>
+      <![CDATA[Add & Norm]]>
+    </text>
+    <text>
+      <location value="131"/>
+      <location value="266"/>
+      <location value="152"/>
+      <location value="268"/>
+      Multi-Head
+    </text>
+    <text>
+      <location value="131"/>
+      <location value="270"/>
+      <location value="152"/>
+      <location value="273"/>
+      Intersample
+    </text>
+    <text>
+      <location value="133"/>
+      <location value="274"/>
+      <location value="150"/>
+      <location value="276"/>
+      Attention
+    </text>
+    <text>
+      <location value="130"/>
+      <location value="297"/>
+      <location value="154"/>
+      <location value="300"/>
+      FeedForward
+    </text>
+    <text>
+      <location value="130"/>
+      <location value="289"/>
+      <location value="154"/>
+      <location value="292"/>
+      <![CDATA[Add & Norm]]>
+    </text>
+    <text>
+      <location value="130"/>
+      <location value="258"/>
+      <location value="154"/>
+      <location value="260"/>
+      <![CDATA[Add & Norm]]>
+    </text>
+    <text>
+      <location value="130"/>
+      <location value="248"/>
+      <location value="154"/>
+      <location value="251"/>
+      FeedForward
+    </text>
+    <text>
+      <location value="130"/>
+      <location value="241"/>
+      <location value="154"/>
+      <location value="243"/>
+      <![CDATA[Add & Norm]]>
+    </text>
+    <text>
+      <location value="171"/>
+      <location value="293"/>
+      <location value="175"/>
+      <location value="318"/>
+      Self-Attention
+    </text>
+    <text>
+      <location value="164"/>
+      <location value="301"/>
+      <location value="168"/>
+      <location value="310"/>
+      block
+    </text>
+    <text>
+      <location value="172"/>
+      <location value="246"/>
+      <location value="177"/>
+      <location value="266"/>
+      Intersample
+    </text>
+    <text>
+      <location value="166"/>
+      <location value="243"/>
+      <location value="170"/>
+      <location value="270"/>
+      Attention block
+    </text>
+    <text>
+      <location value="117"/>
+      <location value="342"/>
+      <location value="177"/>
+      <location value="345"/>
+      Embedded inputs of a batch
+    </text>
+    <text>
+      <location value="102"/>
+      <location value="225"/>
+      <location value="182"/>
+      <location value="229"/>
+      Contextual representations of a batch
+    </text>
+    <text>
+      <location value="346"/>
+      <location value="225"/>
+      <location value="372"/>
+      <location value="228"/>
+      Projection Head
+    </text>
+    <text>
+      <location value="346"/>
+      <location value="253"/>
+      <location value="372"/>
+      <location value="255"/>
+      Projection Head
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="223"/>
+      <location value="261"/>
+      <location value="225"/>
+      Embedding
+    </text>
+    <text>
+      <location value="248"/>
+      <location value="226"/>
+      <location value="256"/>
+      <location value="229"/>
+      layer
+    </text>
+    <text>
+      <location value="296"/>
+      <location value="224"/>
+      <location value="308"/>
+      <location value="226"/>
+      SAINT
+    </text>
+    <text>
+      <location value="327"/>
+      <location value="303"/>
+      <location value="342"/>
+      <location value="306"/>
+      MLP on
+    </text>
+    <text>
+      <location value="232"/>
+      <location value="320"/>
+      <location value="233"/>
+      <location value="320"/>
+      ..
+    </text>
+    <text>
+      <location value="400"/>
+      <location value="308"/>
+      <location value="404"/>
+      <location value="328"/>
+      Cross-Entropy
+    </text>
+    <text>
+      <location value="395"/>
+      <location value="307"/>
+      <location value="399"/>
+      <location value="329"/>
+      (Classification)/
+    </text>
+    <text>
+      <location value="389"/>
+      <location value="305"/>
+      <location value="393"/>
+      <location value="331"/>
+      MSE (Regression)
+    </text>
+    <text>
+      <location value="254"/>
+      <location value="302"/>
+      <location value="272"/>
+      <location value="305"/>
+      Embedding
+    </text>
+    <text>
+      <location value="259"/>
+      <location value="306"/>
+      <location value="267"/>
+      <location value="309"/>
+      layer
+    </text>
+    <text>
+      <location value="293"/>
+      <location value="295"/>
+      <location value="305"/>
+      <location value="297"/>
+      SAINT
+    </text>
+    <text>
+      <location value="114"/>
+      <location value="217"/>
+      <location value="173"/>
+      <location value="224"/>
+      {ri}i=1 = S({E(xi)}i=1)
+    </text>
+    <text>
+      <location value="244"/>
+      <location value="229"/>
+      <location value="257"/>
+      <location value="237"/>
+      E(·)
+    </text>
+    <text>
+      <location value="269"/>
+      <location value="231"/>
+      <location value="281"/>
+      <location value="236"/>
+      → Pi
+    </text>
+    <text>
+      <location value="296"/>
+      <location value="229"/>
+      <location value="307"/>
+      <location value="236"/>
+      S(·)
+    </text>
+    <text>
+      <location value="309"/>
+      <location value="230"/>
+      <location value="321"/>
+      <location value="236"/>
+      !1 ←
+    </text>
+    <text>
+      <location value="351"/>
+      <location value="229"/>
+      <location value="365"/>
+      <location value="237"/>
+      g1(·)
+    </text>
+    <text>
+      <location value="378"/>
+      <location value="231"/>
+      <location value="386"/>
+      <location value="236"/>
+      Zi
+    </text>
+    <text>
+      <location value="197"/>
+      <location value="237"/>
+      <location value="204"/>
+      <location value="244"/>
+      x
+    </text>
+    <text>
+      <location value="225"/>
+      <location value="241"/>
+      <location value="235"/>
+      <location value="248"/>
+      xi′
+    </text>
+    <text>
+      <location value="244"/>
+      <location value="244"/>
+      <location value="257"/>
+      <location value="250"/>
+      E(·)
+    </text>
+    <text>
+      <location value="271"/>
+      <location value="244"/>
+      <location value="286"/>
+      <location value="250"/>
+      → P
+    </text>
+    <text>
+      <location value="295"/>
+      <location value="244"/>
+      <location value="308"/>
+      <location value="250"/>
+      S(·)
+    </text>
+    <text>
+      <location value="308"/>
+      <location value="244"/>
+      <location value="322"/>
+      <location value="250"/>
+      → r
+    </text>
+    <text>
+      <location value="350"/>
+      <location value="243"/>
+      <location value="365"/>
+      <location value="251"/>
+      g2(·)
+    </text>
+    <text>
+      <location value="378"/>
+      <location value="243"/>
+      <location value="386"/>
+      <location value="250"/>
+      zi
+    </text>
+    <text>
+      <location value="382"/>
+      <location value="264"/>
+      <location value="394"/>
+      <location value="271"/>
+      → x
+    </text>
+    <text>
+      <location value="91"/>
+      <location value="275"/>
+      <location value="100"/>
+      <location value="280"/>
+      L×
+    </text>
+    <text>
+      <location value="386"/>
+      <location value="280"/>
+      <location value="393"/>
+      <location value="284"/>
+      x
+    </text>
+    <text>
+      <location value="226"/>
+      <location value="305"/>
+      <location value="240"/>
+      <location value="310"/>
+      [CLS]
+    </text>
+    <text>
+      <location value="327"/>
+      <location value="306"/>
+      <location value="344"/>
+      <location value="312"/>
+      [CLS]
+    </text>
+    <text>
+      <location value="356"/>
+      <location value="304"/>
+      <location value="362"/>
+      <location value="308"/>
+      91
+    </text>
+    <text>
+      <location value="362"/>
+      <location value="306"/>
+      <location value="369"/>
+      <location value="311"/>
+      Î2
+    </text>
+    <text>
+      <location value="229"/>
+      <location value="311"/>
+      <location value="235"/>
+      <location value="316"/>
+      f1
+    </text>
+    <text>
+      <location value="255"/>
+      <location value="311"/>
+      <location value="268"/>
+      <location value="318"/>
+      E(·)
+    </text>
+    <text>
+      <location value="293"/>
+      <location value="311"/>
+      <location value="305"/>
+      <location value="318"/>
+      S(·)
+    </text>
+    <text>
+      <location value="369"/>
+      <location value="309"/>
+      <location value="376"/>
+      <location value="315"/>
+      Î3
+    </text>
+    <text>
+      <location value="375"/>
+      <location value="310"/>
+      <location value="384"/>
+      <location value="317"/>
+      9b
+    </text>
+    <text>
+      <location value="206"/>
+      <location value="321"/>
+      <location value="214"/>
+      <location value="326"/>
+      x1
+    </text>
+    <text>
+      <location value="211"/>
+      <location value="324"/>
+      <location value="218"/>
+      <location value="330"/>
+      x2.
+    </text>
+    <text>
+      <location value="229"/>
+      <location value="325"/>
+      <location value="236"/>
+      <location value="331"/>
+      fn
+    </text>
+    <text>
+      <location value="356"/>
+      <location value="324"/>
+      <location value="362"/>
+      <location value="329"/>
+      y1
+    </text>
+    <text>
+      <location value="363"/>
+      <location value="327"/>
+      <location value="369"/>
+      <location value="331"/>
+      y2
+    </text>
+    <text>
+      <location value="217"/>
+      <location value="329"/>
+      <location value="225"/>
+      <location value="335"/>
+      qx
+    </text>
+    <text>
+      <location value="369"/>
+      <location value="330"/>
+      <location value="376"/>
+      <location value="335"/>
+      y3
+    </text>
+    <text>
+      <location value="376"/>
+      <location value="332"/>
+      <location value="383"/>
+      <location value="336"/>
+      Yb
+    </text>
+  </picture>
+  <text>
+    <location value="90"/>
+    <location value="419"/>
+    <location value="423"/>
+    <location value="431"/>
+    In this section, we introduce our model, Self-Attention and Intersample Attention Transformer (SAINT), and explain in detail its various components.
+  </text>
+  <text>
+    <thread thread_id="1"/>
+    <location value="90"/>
+    <location value="435"/>
+    <location value="422"/>
+    <location value="468"/>
+    Suppose D = {xi, yi}mi=1 is a tabular dataset with m points, where each xi is an n-dimensional feature vector, and yi is a label or target variable. Similar to BERT [9], we append a [CLS] token with a learned embedding to each data sample. Let xi = [[CLS], f {1} i , f {2} i , .., f {n} i ] be a single data-point with categorical or continuous features f {j} i , and let E be the embedding layer that embeds
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="481"/>
+    <location value="258"/>
+    <location value="486"/>
+    3
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="1"/>
+    <location value="90"/>
+    <location value="49"/>
+    <location value="422"/>
+    <location value="63"/>
+    each feature into a d-dimensional space. Note that E may use different embedding functions for different features. For a given xi ∈ R(n+1) , we get E(xi) ∈ R(n+1)×d .
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="67"/>
+    <location value="423"/>
+    <location value="150"/>
+    Encoding the Data In language models, all tokens are embedded using the same procedure. However, in the tabular domain, different features can come from distinct distributions, necessitating a heterogeneous embedding approach. Note that tabular data can contain multiple categorical features which may use the same set of tokens. Unless it is known that common tokens possess identical relationships within multiple columns, it is important to embed these columns independently. Unlike the embedding of TabTransformer[18], which uses attention to embed only categorical features, we propose also projecting continuous features into a d-dimensional space before passing their embedding through the transformer encoder. To this end, we use a separate single fully-connected layer with a ReLU nonlinearity for each continuous feature, thus projecting the 1-dimensional input into d-dimensional space. With this simple trick alone, we significantly improve the performance of the TabTransformer model as discussed in Section 5.1. An additional discussion concerning positional encodings can be found in Appendix C.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="166"/>
+    <location value="154"/>
+    <location value="172"/>
+    3.1 Architecture
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="181"/>
+    <location value="423"/>
+    <location value="201"/>
+    SAINT is inspired by the transformer encoder of Vaswani et al. [41], designed for natural language, where the model takes in a sequence of feature embeddings and outputs contextual representations of the same dimension. A graphical overview of SAINT is presented in Figure 1(a).
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="206"/>
+    <location value="423"/>
+    <location value="261"/>
+    SAINT is composed of a stack of L identical stages. Each stage consists of one self-attention transformer block and one intersample attention transformer block. The self-attention transformer block is identical to the encoder from [41]. It has a multi-head self-attention layer (MSA) (with h heads), followed by two fully-connected feed-forward (FF) layers with a GELU non-linearity [16]. Each layer has a skip connection [14] and layer normalization (LN) [2]. The intersample attention transformer block is similar to the self-attention transformer block, except that the self-attention layer is replaced by an intersample attention layer (MISA). The details of the intersample attention layer are presented in the following subsection.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="266"/>
+    <location value="423"/>
+    <location value="285"/>
+    The SAINT pipeline, with a single stage (L = 1) and a batch of b inputs, is described by the following equations. We denote multi-head self-attention by MSA, multi-head intersample attention by MISA, feed-forward layers by FF, and layer norm by LN:
+  </text>
+  <formula>
+    <location value="124"/>
+    <location value="296"/>
+    <location value="422"/>
+    <location value="305"/>
+  </formula>
+  <formula>
+    <location value="124"/>
+    <location value="307"/>
+    <location value="422"/>
+    <location value="317"/>
+  </formula>
+  <text>
+    <location value="90"/>
+    <location value="329"/>
+    <location value="422"/>
+    <location value="342"/>
+    <![CDATA[where ri is SAINT's contextual representation output corresponding to data point xi. This contextual embedding can be used in downstream tasks such as self-supervision or classification.]]>
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="358"/>
+    <location value="186"/>
+    <location value="364"/>
+    3.2 Intersample attention
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="373"/>
+    <location value="422"/>
+    <location value="421"/>
+    We introduce intersample attention (a type of row attention) where the attention is computed across different data points (rows of a tabular data matrix) in a given batch rather than just the features of a single data point. Specifically, we concatenated the embeddings of each feature for a single data point, then compute attention over samples (rather than features). This enables us to improve the representation of a given point by inspecting other points. When a feature is missing or noisy in one row, intersample attention enables SAINT to borrow the corresponding features from other similar data samples in the batch.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="426"/>
+    <location value="423"/>
+    <location value="467"/>
+    An illustration of how intersample attention is performed in a single head is shown in Figure 2 and the pseudo-code is presented in Algorithm 1. Unlike the row attention used in [7, 17, 20, 33], intersample attention allows all features from different samples to communicate with each other. In our experiments, we show that this ability boosts performance appreciably. In the multi-head case, instead of projecting q, k, v to a given dimension d, we project them to d/h where h is the number of heads. Then we concatenate all the updated value vectors, vi, to get back a vector of length d.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="481"/>
+    <location value="258"/>
+    <location value="486"/>
+    4
+  </page_footer>
+  <page_break/>
+  <picture>
+    <location value="90"/>
+    <location value="48"/>
+    <location value="422"/>
+    <location value="152"/>
+    <caption>
+      <location value="90"/>
+      <location value="161"/>
+      <location value="422"/>
+      <location value="172"/>
+      Figure 2: Intersample attention on a batch of 3 points. In this plot, d is the size of value vectors vi. See Section 3.2 for details.
+    </caption>
+    <text>
+      <location value="136"/>
+      <location value="111"/>
+      <location value="154"/>
+      <location value="114"/>
+      CONCAT
+    </text>
+    <text>
+      <location value="243"/>
+      <location value="111"/>
+      <location value="261"/>
+      <location value="114"/>
+      CONCAT
+    </text>
+    <text>
+      <location value="356"/>
+      <location value="111"/>
+      <location value="374"/>
+      <location value="114"/>
+      CONCAT
+    </text>
+    <text>
+      <location value="270"/>
+      <location value="48"/>
+      <location value="316"/>
+      <location value="51"/>
+      LayerNorm + Residual
+    </text>
+    <text>
+      <location value="124"/>
+      <location value="64"/>
+      <location value="162"/>
+      <location value="69"/>
+      a2,1 = softmax(
+    </text>
+    <text>
+      <location value="161"/>
+      <location value="61"/>
+      <location value="180"/>
+      <location value="65"/>
+      q2 * kT
+    </text>
+    <text>
+      <location value="239"/>
+      <location value="62"/>
+      <location value="252"/>
+      <location value="68"/>
+      *a2,1
+    </text>
+    <text>
+      <location value="300"/>
+      <location value="64"/>
+      <location value="312"/>
+      <location value="69"/>
+      *a2,3
+    </text>
+    <text>
+      <location value="166"/>
+      <location value="67"/>
+      <location value="176"/>
+      <location value="73"/>
+      √d
+    </text>
+    <text>
+      <location value="261"/>
+      <location value="67"/>
+      <location value="273"/>
+      <location value="73"/>
+      *a2,2
+    </text>
+    <text>
+      <location value="321"/>
+      <location value="74"/>
+      <location value="342"/>
+      <location value="83"/>
+      92 *k
+    </text>
+    <text>
+      <location value="143"/>
+      <location value="82"/>
+      <location value="146"/>
+      <location value="86"/>
+      ←
+    </text>
+    <text>
+      <location value="180"/>
+      <location value="81"/>
+      <location value="219"/>
+      <location value="86"/>
+      a2,2 = softmax(
+    </text>
+    <text>
+      <location value="217"/>
+      <location value="79"/>
+      <location value="236"/>
+      <location value="83"/>
+      92 *kT
+    </text>
+    <text>
+      <location value="223"/>
+      <location value="84"/>
+      <location value="232"/>
+      <location value="90"/>
+      √d
+    </text>
+    <text>
+      <location value="272"/>
+      <location value="82"/>
+      <location value="275"/>
+      <location value="84"/>
+      A
+    </text>
+    <text>
+      <location value="285"/>
+      <location value="80"/>
+      <location value="324"/>
+      <location value="84"/>
+      a2,3 = softmax(
+    </text>
+    <text>
+      <location value="328"/>
+      <location value="82"/>
+      <location value="337"/>
+      <location value="88"/>
+      √d
+    </text>
+    <text>
+      <location value="367"/>
+      <location value="81"/>
+      <location value="371"/>
+      <location value="86"/>
+      ←
+    </text>
+    <text>
+      <location value="125"/>
+      <location value="89"/>
+      <location value="132"/>
+      <location value="96"/>
+      k1
+    </text>
+    <text>
+      <location value="141"/>
+      <location value="91"/>
+      <location value="148"/>
+      <location value="96"/>
+      q1
+    </text>
+    <text>
+      <location value="158"/>
+      <location value="90"/>
+      <location value="165"/>
+      <location value="96"/>
+      v1
+    </text>
+    <text>
+      <location value="237"/>
+      <location value="88"/>
+      <location value="244"/>
+      <location value="96"/>
+      k2
+    </text>
+    <text>
+      <location value="253"/>
+      <location value="91"/>
+      <location value="260"/>
+      <location value="96"/>
+      q2
+    </text>
+    <text>
+      <location value="270"/>
+      <location value="88"/>
+      <location value="277"/>
+      <location value="95"/>
+      v2
+    </text>
+    <text>
+      <location value="350"/>
+      <location value="87"/>
+      <location value="356"/>
+      <location value="95"/>
+      k3
+    </text>
+    <text>
+      <location value="365"/>
+      <location value="91"/>
+      <location value="372"/>
+      <location value="96"/>
+      q3
+    </text>
+    <text>
+      <location value="382"/>
+      <location value="88"/>
+      <location value="390"/>
+      <location value="94"/>
+      v3
+    </text>
+    <text>
+      <location value="138"/>
+      <location value="124"/>
+      <location value="149"/>
+      <location value="130"/>
+      E(·)
+    </text>
+    <text>
+      <location value="247"/>
+      <location value="124"/>
+      <location value="258"/>
+      <location value="130"/>
+      E(·)
+    </text>
+    <text>
+      <location value="359"/>
+      <location value="124"/>
+      <location value="371"/>
+      <location value="130"/>
+      E()
+    </text>
+    <text>
+      <location value="99"/>
+      <location value="137"/>
+      <location value="112"/>
+      <location value="142"/>
+      [CLS]
+    </text>
+    <text>
+      <location value="209"/>
+      <location value="136"/>
+      <location value="223"/>
+      <location value="142"/>
+      [CLS]
+    </text>
+    <text>
+      <location value="267"/>
+      <location value="136"/>
+      <location value="273"/>
+      <location value="140"/>
+      {2}
+    </text>
+    <text>
+      <location value="291"/>
+      <location value="136"/>
+      <location value="296"/>
+      <location value="139"/>
+      {ε
+    </text>
+    <text>
+      <location value="321"/>
+      <location value="136"/>
+      <location value="335"/>
+      <location value="142"/>
+      [CLS]
+    </text>
+    <text>
+      <location value="380"/>
+      <location value="136"/>
+      <location value="385"/>
+      <location value="140"/>
+      2}
+    </text>
+    <text>
+      <location value="378"/>
+      <location value="140"/>
+      <location value="380"/>
+      <location value="142"/>
+      3
+    </text>
+    <text>
+      <location value="142"/>
+      <location value="147"/>
+      <location value="151"/>
+      <location value="153"/>
+      x1
+    </text>
+    <text>
+      <location value="252"/>
+      <location value="146"/>
+      <location value="260"/>
+      <location value="153"/>
+      x2
+    </text>
+    <text>
+      <location value="364"/>
+      <location value="147"/>
+      <location value="373"/>
+      <location value="153"/>
+      X3
+    </text>
+  </picture>
+  <text>
+    <location value="90"/>
+    <location value="182"/>
+    <location value="422"/>
+    <location value="194"/>
+    Algorithm 1 PyTorch-style pseudo-code for intersample attention. For simplicity, we describe just one head and assume the value vector dimension is same as the input embedding dimension.
+  </text>
+  <code>
+    <location value="108"/>
+    <location value="201"/>
+    <location value="396"/>
+    <location value="293"/>
+    # b: batch size, n: number of features , d: embedding dimension # W_q, W_k, W_v are weight matrices of dimension dxd # mm: matrix-matrix multiplication def self_attention(x): # x is bxnxd q, k, v = mm(W_q,x), mm(W_k,x), mm(W_v,x) #q,k,v are bxnxd attn = softmax(mm(q,np.transpose(k, (0, 2, 1)))/sqrt(d)) # bxnxn out = mm(attn, v) #out is bxnxd return out def intersample_attention(x): # x is bxnxd b,n,d = x.shape # as mentioned above x = reshape(x, (1,b,n*d)) # reshape x to 1xbx(n*d) x = self_attention(x) # the output x is 1xbx(n*d) out = reshape(x,(b,n,d)) # out is bxnxd return out
+  </code>
+  <heading level="2">
+    <location value="90"/>
+    <location value="313"/>
+    <location value="218"/>
+    <location value="320"/>
+    <![CDATA[4 Pre-training & Finetuning]]>
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="329"/>
+    <location value="423"/>
+    <location value="377"/>
+    <![CDATA[Contrastive learning, in which models are pre-trained to be invariant to reordering, cropping, or other label-preserving "views" of the data [5, 12, 15, 32, 43], is a powerful tool in the vision and language domains that has never (to our knowledge) been applied to tabular data. We present a contrastive pipeline for tabular data, a visual description of which is shown in Figure 1. Existing self-supervised objectives for tabular data include denoising [43], a variation of which was used by VIME [49], masking, and replaced token detection as used by TabTransformer [18]. We find that, while these methods are effective, superior results are achieved by contrastive learning.]]>
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="381"/>
+    <location value="423"/>
+    <location value="444"/>
+    <![CDATA[Generating augmentations Standard contrastive methods in vision craft different "views" of images using crops and flips. It is difficult to craft invariance transforms for tabular data. The authors of VIME [49] use mixup in the non-embedded space as a data augmentation method, but this is limited to continuous data. We instead use CutMix [50] to augment samples in the input space and we use mixup [51] in the embedding space. These two augmentations combined yield a challenging and effective self-supervision task. Assume that only l of m data points are labeled. We denote the embedding layer by E, the SAINT network by S, and 2 projection heads as g1(·) and g2(·). The CutMix augmentation probability is denoted pcutmix and the mixup parameter is α. Given point xi, the original embedding is pi = E(xi), while the augmented representation is generated as follows:]]>
+  </text>
+  <formula>
+    <location value="131"/>
+    <location value="448"/>
+    <location value="422"/>
+    <location value="466"/>
+  </formula>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="481"/>
+    <location value="258"/>
+    <location value="486"/>
+    5
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="90"/>
+    <location value="48"/>
+    <location value="422"/>
+    <location value="83"/>
+    where xa, xb are random samples from the current batch, x′b is the CutMix version of xb, m is the binary mask vector sampled from a Bernoulli distribution with probability pcutmix, and α is the mixup parameter. Note that we first obtain a CutMix version of every data point in a batch by randomly selecting a partner to mix with. We then embed the samples and choose new partners before performing mixup.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="86"/>
+    <location value="423"/>
+    <location value="121"/>
+    SAINT and projection heads Now that we have both the clean pi and mixed p′i embeddings, we pass them through SAINT, then through two projection heads, each consisting of an MLP with one hidden layer and a ReLU. The use of a projection head to reduce dimensionality before computing contrastive loss is common in vision [5, 12, 15] and indeed also improves results on tabular data. Ablation studies and further discussion are available in Appendix E.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="126"/>
+    <location value="423"/>
+    <location value="174"/>
+    Loss functions We consider two losses for the pre-training phase. (i) The first is a contrastive loss that pushes the latent representations of two views of the same data point (zi and z′i ) close together and encourages different points (zi and zj, i ̸= j) to lie far apart. For this, we borrow the InfoNCE loss from metric-learning works [5, 30, 36, 46]; (ii) The second loss comes from a denoising task. For denoising, we try to predict the original data sample from a noisy view. Formally, we are given r′i and we reconstruct the inputs as x′′ i to minimize the difference between the original and the reconstruction.The combined pre-training loss is:
+  </text>
+  <formula>
+    <location value="125"/>
+    <location value="177"/>
+    <location value="422"/>
+    <location value="207"/>
+  </formula>
+  <text>
+    <location value="90"/>
+    <location value="210"/>
+    <location value="422"/>
+    <location value="239"/>
+    where ri = S(pi), r′i = S(p′i ), zi = g1(ri), z′i = g2(r′i ). Lj is cross-entropy loss or mean squared error depending on the j th feature being categorical or continuous. Each MLPj is a single hidden layer perceptron with a ReLU non-linearity. There are n in number, one for each input feature. λpt is a hyper-parameter and τ is temperature parameter and both of these are tuned using validation data.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="244"/>
+    <location value="422"/>
+    <location value="285"/>
+    Finetuning Once SAINT is pre-trained on all unlabeled data, we finetune the model on the target prediction task using the l labeled samples. The pipeline of this step is shown in Figure 1(b). For a given point xi, we learn the contextual embedding ri. For the final prediction step, we pass the embedding corresponding only to the [CLS] token through a simple MLP with a single hidden layer with ReLU activation to get the final output. We evaluate cross-entropy loss on the outputs for classification tasks and mean squared error for regression tasks.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="296"/>
+    <location value="213"/>
+    <location value="303"/>
+    5 Experimental Evaluation
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="312"/>
+    <location value="422"/>
+    <location value="339"/>
+    We evaluate SAINT on 16 tabular datasets. In this section, we discuss variants of SAINT and evaluate them in both supervised and semi-supervised scenarios. We also analyze each component of SAINT and perform ablation studies to understand the importance of each component in the model. Using visualization, we interpret the behavior of attention maps.
+  </text>
+  <text>
+    <thread thread_id="2"/>
+    <location value="90"/>
+    <location value="344"/>
+    <location value="225"/>
+    <location value="441"/>
+    Datasets We evaluate SAINT on 14 binary classification tasks and 2 multiclass classification tasks. These datasets were chosen because they were previously used to evaluate competing methods [1, 18, 49]. They are also diverse; the datasets range in size from 200 to 495,141 samples, and from 8 to 784 features, with both categorical and continuous features. Some datasets are missing data while some are complete and some are well-balanced while others have highly skewed class distributions. Each of these datasets is publicly avail-
+  </text>
+  <text>
+    <thread thread_id="2"/>
+    <location value="232"/>
+    <location value="353"/>
+    <location value="422"/>
+    <location value="396"/>
+    Table 1: Configurations of SAINT. The number of stages is denoted by L, and the number of heads in each attention layer is represented by h. The parameter count is averaged over 14 datasets and is measured for batches of 32 inputs. Time measures the cost of 100 epochs of training plus inference on the best model, averaged over 14 datasets. See Appendix Section C for hardware specifications.
+  </text>
+  <table>
+    <location value="232"/>
+    <location value="401"/>
+    <location value="420"/>
+    <location value="428"/>
+    <ched/>
+    Model
+    <ched/>
+    Attention
+    <ched/>
+    L
+    <ched/>
+    h
+    <ched/>
+    Param ×1e6
+    <ched/>
+    Time (s)
+    <nl/>
+    <fcel/>
+    SAINT-s
+    <fcel/>
+    Self
+    <fcel/>
+    6
+    <fcel/>
+    8
+    <fcel/>
+    91.6
+    <fcel/>
+    1759
+    <nl/>
+    <fcel/>
+    SAINT-i
+    <fcel/>
+    InterSample
+    <fcel/>
+    1
+    <fcel/>
+    8
+    <fcel/>
+    352.7
+    <fcel/>
+    123
+    <nl/>
+    <fcel/>
+    SAINT
+    <fcel/>
+    Both
+    <fcel/>
+    1
+    <fcel/>
+    8
+    <fcel/>
+    347.3
+    <fcel/>
+    144
+    <nl/>
+  </table>
+  <text>
+    <thread thread_id="3"/>
+    <location value="90"/>
+    <location value="442"/>
+    <location value="422"/>
+    <location value="448"/>
+    able from either UCI 1 or AutoML. 2 Details of these datasets can be found in Appendix B. As the
+  </text>
+  <footnote>
+    <location value="101"/>
+    <location value="453"/>
+    <location value="226"/>
+    <location value="460"/>
+    1 http://archive.ics.uci.edu/ml/datasets.php
+  </footnote>
+  <footnote>
+    <location value="101"/>
+    <location value="460"/>
+    <location value="199"/>
+    <location value="467"/>
+    2 https://automl.chalearn.org/data
+  </footnote>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="481"/>
+    <location value="258"/>
+    <location value="486"/>
+    6
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="3"/>
+    <location value="90"/>
+    <location value="186"/>
+    <location value="422"/>
+    <location value="198"/>
+    pre-processing step for each dataset, all the continuous features are Z-normalized, and all categorical features are label-encoded before the data is passed on to the embedding layer.
+  </text>
+  <table>
+    <location value="91"/>
+    <location value="76"/>
+    <location value="421"/>
+    <location value="166"/>
+    <caption>
+      <location value="90"/>
+      <location value="52"/>
+      <location value="422"/>
+      <location value="76"/>
+      Table 2: Mean AUROC scores (in %) for SAINT variants and competitors. Results are averaged over 5 trials and 14 binary classification datasets. The mean is over all 14 binary classification datasets. Baseline results are quoted from original papers when possible (denoted with *) and reproduced otherwise. We highlight best result in bold. Columns denoted by † are multi-class problems, and we report accuracy rather than AUC.
+    </caption>
+    <ched/>
+    Dataset size Feature size
+    <ched/>
+    45,211 16
+    <ched/>
+    7,043 20
+    <ched/>
+    452 226
+    <ched/>
+    200 783
+    <ched/>
+    495,141 49
+    <ched/>
+    12,330 17
+    <ched/>
+    32,561 14
+    <ched/>
+    58,310 147
+    <ched/>
+    60,000 784
+    <ecel/>
+    <nl/>
+    <ched/>
+    Model \ Dataset
+    <ched/>
+    Bank
+    <ched/>
+    Blastchar
+    <ched/>
+    Arrhythmia
+    <ched/>
+    Arcene
+    <ched/>
+    Forest
+    <ched/>
+    Shoppers
+    <ched/>
+    Income
+    <ched/>
+    Volkert†
+    <ched/>
+    MNIST†
+    <ched/>
+    Mean
+    <nl/>
+    <rhed/>
+    Logistic Reg.
+    <fcel/>
+    90.73
+    <fcel/>
+    82.34
+    <fcel/>
+    86.22
+    <fcel/>
+    91.59
+    <fcel/>
+    84.79
+    <fcel/>
+    87.03
+    <fcel/>
+    92.12
+    <fcel/>
+    53.87
+    <fcel/>
+    89.89*
+    <fcel/>
+    89.25
+    <nl/>
+    <rhed/>
+    Random Forest
+    <fcel/>
+    89.12
+    <fcel/>
+    80.63
+    <fcel/>
+    86.96
+    <fcel/>
+    79.17
+    <fcel/>
+    98.80
+    <fcel/>
+    89.87
+    <fcel/>
+    88.04
+    <fcel/>
+    66.25
+    <fcel/>
+    93.75
+    <fcel/>
+    89.52
+    <nl/>
+    <rhed/>
+    XGBoost [4]
+    <fcel/>
+    92.96
+    <fcel/>
+    81.78
+    <fcel/>
+    81.98
+    <fcel/>
+    81.41
+    <fcel/>
+    95.53
+    <fcel/>
+    92.51
+    <fcel/>
+    92.31
+    <fcel/>
+    68.95
+    <fcel/>
+    94.13*
+    <fcel/>
+    91.06
+    <nl/>
+    <rhed/>
+    LightGBM [22]
+    <fcel/>
+    93.39
+    <fcel/>
+    83.17
+    <fcel/>
+    88.73
+    <fcel/>
+    81.05
+    <fcel/>
+    93.29
+    <fcel/>
+    93.20
+    <fcel/>
+    92.57
+    <fcel/>
+    67.91
+    <fcel/>
+    95.2
+    <fcel/>
+    90.13
+    <nl/>
+    <rhed/>
+    CatBoost [10]
+    <fcel/>
+    90.47
+    <fcel/>
+    84.77
+    <fcel/>
+    87.91
+    <fcel/>
+    82.48
+    <fcel/>
+    85.36
+    <fcel/>
+    93.12
+    <fcel/>
+    90.80
+    <fcel/>
+    66.37
+    <fcel/>
+    96.6
+    <fcel/>
+    90.73
+    <nl/>
+    <rhed/>
+    MLP
+    <fcel/>
+    91.47
+    <fcel/>
+    59.63
+    <fcel/>
+    58.82
+    <fcel/>
+    90.26
+    <fcel/>
+    96.81
+    <fcel/>
+    84.71
+    <fcel/>
+    92.08
+    <fcel/>
+    63.02
+    <fcel/>
+    93.87*
+    <fcel/>
+    84.59
+    <nl/>
+    <rhed/>
+    VIME [49]
+    <fcel/>
+    76.64
+    <fcel/>
+    50.08
+    <fcel/>
+    65.3
+    <fcel/>
+    61.03
+    <fcel/>
+    75.06
+    <fcel/>
+    74.37
+    <fcel/>
+    88.98
+    <fcel/>
+    64.28
+    <fcel/>
+    95.77*
+    <fcel/>
+    76.07
+    <nl/>
+    <rhed/>
+    TabNet [1]
+    <fcel/>
+    91.76
+    <fcel/>
+    79.61
+    <fcel/>
+    52.12
+    <fcel/>
+    54.10
+    <fcel/>
+    96.37
+    <fcel/>
+    91.38
+    <fcel/>
+    90.72
+    <fcel/>
+    56.83
+    <fcel/>
+    96.79
+    <fcel/>
+    83.88
+    <nl/>
+    <rhed/>
+    TabTransf. [18]
+    <fcel/>
+    91.34
+    <fcel/>
+    81.67
+    <fcel/>
+    70.03
+    <fcel/>
+    86.8
+    <fcel/>
+    84.96
+    <fcel/>
+    92.70*
+    <fcel/>
+    90.60*
+    <fcel/>
+    57.98
+    <fcel/>
+    88.74
+    <fcel/>
+    90.86
+    <nl/>
+    <rhed/>
+    SAINT-s
+    <fcel/>
+    93.61
+    <fcel/>
+    84.91
+    <fcel/>
+    93.46
+    <fcel/>
+    86.88
+    <fcel/>
+    99.67
+    <fcel/>
+    92.92
+    <fcel/>
+    91.79
+    <fcel/>
+    62.91
+    <fcel/>
+    90.52
+    <fcel/>
+    92.59
+    <nl/>
+    <rhed/>
+    SAINT-i
+    <fcel/>
+    92.83
+    <fcel/>
+    84.46
+    <fcel/>
+    95.8
+    <fcel/>
+    92.75
+    <fcel/>
+    99.45
+    <fcel/>
+    92.29
+    <fcel/>
+    91.55
+    <fcel/>
+    71.27
+    <fcel/>
+    98.06
+    <fcel/>
+    93.09
+    <nl/>
+    <rhed/>
+    SAINT
+    <fcel/>
+    93.3
+    <fcel/>
+    84.67
+    <fcel/>
+    94.18
+    <fcel/>
+    91.04
+    <fcel/>
+    99.7
+    <fcel/>
+    93.06
+    <fcel/>
+    91.67
+    <fcel/>
+    70.12
+    <fcel/>
+    97.67
+    <fcel/>
+    93.13
+    <nl/>
+  </table>
+  <text>
+    <location value="90"/>
+    <location value="203"/>
+    <location value="423"/>
+    <location value="237"/>
+    Model variants The SAINT architecture discussed in the previous section has one self-attention transformer encoder block stacked with one intersample attention transformer encoder block in each stage. We also consider variants with just one of these blocks. SAINT-s variant has only self-attention, and SAINT-i has only intersample attention. SAINT-s is exactly the encoder from [41] but applied to tabular data. See Table 1 for an architectural comparison of these model variants.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="242"/>
+    <location value="423"/>
+    <location value="290"/>
+    Baselines We compare our model to traditional methods like logistic regression and random forests. We benchmark against the powerful boosting libraries XGBoost, LightGBM, and CatBoost. We also compare against deep learning methods, like multi-layer perceptrons, VIME, TabNet, and TabTransformer. For the methods that use unsupervised pre-training as a preprocessing step, we used Masked Language Modeling (MLM) for TabNet [9], and we use Replaced Token Detection (RTD) for TabTransformer [8] as mentioned in the respective papers. For multi-layer perceptrons, we use denoising [43] as suggested in VIME.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="295"/>
+    <location value="422"/>
+    <location value="322"/>
+    Metrics Since the majority of the tasks used in our analysis are binary classification, we use AUROC as the primary metric to measure performance. AUROC captures how well the model separates the two classes in the dataset. For the two multi-class datasets, Volkert and MNIST, we use the accuracy on the test set to compare performance.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="326"/>
+    <location value="423"/>
+    <location value="382"/>
+    Training We train all the models (including pre-training runs) using AdamW with β1 = 0.9, β2 = 0.999, decay = 0.01, and with a learning rate of 0.0001 with batches of size 256 (except for datasets with a large number of columns like MNIST and Arcene, for which we use smaller batch sizes). We split the data into 65%, 15%, and 25% for training, validation, and test splits, respectively. We vary the embedding size based on the number of features in the dataset. The exact configurations for each of the datasets are presented in Appendix C. We use CutMix mask parameter pcutmix = 0.3 and mixup parameter α = 0.2 for all the standard pre-training experiments. We use pre-training loss hyper-parameters λpt = 10 and temperature τ = 0.7 for all settings.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="397"/>
+    <location value="135"/>
+    <location value="402"/>
+    5.1 Results
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="412"/>
+    <location value="423"/>
+    <location value="467"/>
+    <![CDATA[Supervised setting In Table 2, we report results on 7 representative binary classification and 2 multiclass classification datasets, as well as the average performance across all 14 binary classification datasets. Note that each number reported in the Table 2 is the mean from 5 trials with different seeds. In 13 out of 16 datasets, one of the SAINT variants outperforms all baseline models. In the remaining 3 datasets, our model's performance is very close to the best model. On average, SAINT variants each perform better than all baseline models by a significant margin, and SAINT performs even better than its two variants. For complete results from every dataset as well as details including standard error, see Appendix D.]]>
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="481"/>
+    <location value="258"/>
+    <location value="486"/>
+    7
+  </page_footer>
+  <page_break/>
+  <text>
+    <location value="90"/>
+    <location value="49"/>
+    <location value="422"/>
+    <location value="83"/>
+    Semi-supervised setting We perform 3 sets of experiments with 50, 200, and 500 labeled data points (in each case the rest are unlabeled). See Table 3 for numerical results. In all cases, the pre-trained SAINT model (with both self and intersample attention) performs the best. Interestingly, we note that when all the training data samples are labeled, pre-training does not contribute appreciably, hence the results with and without pre-training are fairly close.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="87"/>
+    <location value="422"/>
+    <location value="142"/>
+    Effect of embedding continuous features To understand the effect of learning embeddings for continuous data, we perform a simple experiment with TabTransformer. We modify TabTransformer by embedding continuous features into d dimensions using a single layer ReLU MLP, just as they use on categorical features, and we pass the embedded features through the transformer block. We keep the entire architecture and all training hyper-parameters the same for both TabTransformer and its modified version. The average AUROC of the original TabTransformer is 89.38. Just by embedding the continuous features, the performance jumps to 91.72. This experiment shows that embedding the continuous data is important and can boost the performance of the model significantly.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="147"/>
+    <location value="249"/>
+    <location value="238"/>
+    <![CDATA[When to use intersample attention? From our experiments, we observe that SAINT-i consistently outperforms other variants whenever the number of features is large. In particular, whenever there are few training data points coupled with many features (which is common in biological datasets), SAINT-i outperforms SAINT-s significantly (see the "Arcene" and "Arrhythmia" results). Another advantage of using SAINT-i is that execution is fast compared to SAINT-s, despite the fact that the number of parameters of SAINT-i is much higher than that of SAINT-s (see Table 1).]]>
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="243"/>
+    <location value="249"/>
+    <location value="305"/>
+    How robust is SAINT to data corruptions? We evaluate the robustness of SAINT variants by corrupting the training data. To simulate corruption, we apply CutMix, replacing 10% to 90% of the features with values of other randomly selected samples. The drop in the mean AUROC is quite minimal until 70% data corruption when the performance drops significantly. SAINT and SAINT-i models are comparatively
+  </text>
+  <table>
+    <location value="256"/>
+    <location value="185"/>
+    <location value="420"/>
+    <location value="288"/>
+    <caption>
+      <location value="255"/>
+      <location value="156"/>
+      <location value="422"/>
+      <location value="180"/>
+      Table 3: Average AUROC scores (in %) across 14 datasets under semi-supervised scenarios. Columns vary by number of labeled training samples. The last column is a repetition of results from Table 2.
+    </caption>
+    <fcel/>
+    Model \ # Labeled
+    <ched/>
+    50
+    <ched/>
+    200
+    <ched/>
+    500
+    <ched/>
+    All
+    <nl/>
+    <rhed/>
+    Logistic Reg.
+    <fcel/>
+    78.69
+    <fcel/>
+    78.93
+    <fcel/>
+    82.13
+    <fcel/>
+    89.25
+    <nl/>
+    <rhed/>
+    Random Forest
+    <fcel/>
+    80.99
+    <fcel/>
+    82.56
+    <fcel/>
+    86.76
+    <fcel/>
+    89.52
+    <nl/>
+    <rhed/>
+    XGBoost [4]
+    <fcel/>
+    78.13
+    <fcel/>
+    83.89
+    <fcel/>
+    86.20
+    <fcel/>
+    91.06
+    <nl/>
+    <rhed/>
+    LightGBM [22]
+    <fcel/>
+    78.69
+    <fcel/>
+    85.60
+    <fcel/>
+    87.94
+    <fcel/>
+    90.13
+    <nl/>
+    <rhed/>
+    CatBoost [10]
+    <fcel/>
+    84.08
+    <fcel/>
+    88.08
+    <fcel/>
+    88.84
+    <fcel/>
+    90.73
+    <nl/>
+    <rhed/>
+    MLP w. DAE [43]
+    <fcel/>
+    71.59
+    <fcel/>
+    78.84
+    <fcel/>
+    81.98
+    <fcel/>
+    84.59
+    <nl/>
+    <rhed/>
+    VIME [49]
+    <fcel/>
+    67.22
+    <fcel/>
+    74.43
+    <fcel/>
+    76.24
+    <fcel/>
+    76.07
+    <nl/>
+    <rhed/>
+    TabNet w. MLM [1]
+    <fcel/>
+    67.31
+    <fcel/>
+    71.72
+    <fcel/>
+    76.01
+    <fcel/>
+    83.88
+    <nl/>
+    <rhed/>
+    TabTransf. w. RTD [18]
+    <fcel/>
+    82.41
+    <fcel/>
+    86.16
+    <fcel/>
+    87.36
+    <fcel/>
+    90.86
+    <nl/>
+    <rhed/>
+    SAINT-s
+    <fcel/>
+    85.14
+    <fcel/>
+    87.32
+    <fcel/>
+    88.89
+    <fcel/>
+    92.59
+    <nl/>
+    <rhed/>
+    SAINT-i
+    <fcel/>
+    83.93
+    <fcel/>
+    84.65
+    <fcel/>
+    88.12
+    <fcel/>
+    93.09
+    <nl/>
+    <rhed/>
+    SAINT
+    <fcel/>
+    85.78
+    <fcel/>
+    87.66
+    <fcel/>
+    89.12
+    <fcel/>
+    93.13
+    <nl/>
+    <rhed/>
+    SAINT-s + pre-training
+    <fcel/>
+    85.92
+    <fcel/>
+    87.94
+    <fcel/>
+    89.19
+    <fcel/>
+    92.64
+    <nl/>
+    <rhed/>
+    SAINT-i + pre-training
+    <fcel/>
+    84.88
+    <fcel/>
+    88.41
+    <fcel/>
+    88.77
+    <fcel/>
+    93.02
+    <nl/>
+    <rhed/>
+    SAINT+ pre-training
+    <fcel/>
+    86.91
+    <fcel/>
+    88.69
+    <fcel/>
+    89.22
+    <fcel/>
+    92.99
+    <nl/>
+  </table>
+  <text>
+    <location value="90"/>
+    <location value="306"/>
+    <location value="422"/>
+    <location value="347"/>
+    <![CDATA[more robust than SAINT-s. This shows that using row attention improves the model's robustness to noisy training data as we anticipated. However, we find the opposite trend when many features are missing in the training data. SAINT-s and SAINT are quite robust, and the drop in AUROC is not drastic even when 90% of the data is missing. This observation shows that SAINT is reliable for training on corrupted training data. The AUROC trend line plots for both the scenarios are shared in Appendix E.]]>
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="352"/>
+    <location value="422"/>
+    <location value="386"/>
+    <![CDATA[Effect of batch size on intersample attention performance As discussed in Section 3.2, attention is computed between batches of data points. We examine the impact of batch size using batches of size ranging from 32 to 256. We find that the variation in SAINT-i's performance is low and is comparable to that of SAINT-s, which has no intersample attention component. We present the plots in Appendix E.]]>
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="408"/>
+    <location value="187"/>
+    <location value="414"/>
+    5.2 Interpreting attention
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="426"/>
+    <location value="423"/>
+    <location value="467"/>
+    One advantage of using transformer-based models is that attention comes with some interpretability, in contrast, MLPs are hard to interpret. In particular, when we use only one transformer stage, the attention maps reveal which features and which data points are being used by the model to make decisions. We use MNIST data to examine how self-attention and intersample attention behave in our models. While MNIST is not a typical tabular dataset, it has the advantage that its features can be easily visualized as an image.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="481"/>
+    <location value="258"/>
+    <location value="486"/>
+    8
+  </page_footer>
+  <page_break/>
+  <picture>
+    <location value="91"/>
+    <location value="47"/>
+    <location value="421"/>
+    <location value="138"/>
+    <text>
+      <location value="213"/>
+      <location value="120"/>
+      <location value="303"/>
+      <location value="124"/>
+      0 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9
+    </text>
+    <text>
+      <location value="243"/>
+      <location value="125"/>
+      <location value="273"/>
+      <location value="129"/>
+      Attended to
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="48"/>
+      <location value="210"/>
+      <location value="51"/>
+      0
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="52"/>
+      <location value="210"/>
+      <location value="55"/>
+      0
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="55"/>
+      <location value="210"/>
+      <location value="58"/>
+      1
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="59"/>
+      <location value="210"/>
+      <location value="62"/>
+      1
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="62"/>
+      <location value="210"/>
+      <location value="65"/>
+      2
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="66"/>
+      <location value="210"/>
+      <location value="69"/>
+      2
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="70"/>
+      <location value="210"/>
+      <location value="73"/>
+      3
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="73"/>
+      <location value="210"/>
+      <location value="76"/>
+      3
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="77"/>
+      <location value="210"/>
+      <location value="80"/>
+      4
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="80"/>
+      <location value="210"/>
+      <location value="83"/>
+      4
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="84"/>
+      <location value="210"/>
+      <location value="87"/>
+      5
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="87"/>
+      <location value="210"/>
+      <location value="91"/>
+      5
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="91"/>
+      <location value="210"/>
+      <location value="94"/>
+      6
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="95"/>
+      <location value="210"/>
+      <location value="98"/>
+      6
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="98"/>
+      <location value="210"/>
+      <location value="101"/>
+      7
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="102"/>
+      <location value="210"/>
+      <location value="105"/>
+      7
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="105"/>
+      <location value="210"/>
+      <location value="108"/>
+      8
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="109"/>
+      <location value="210"/>
+      <location value="112"/>
+      8
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="112"/>
+      <location value="210"/>
+      <location value="116"/>
+      9
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="116"/>
+      <location value="210"/>
+      <location value="119"/>
+      9
+    </text>
+    <text>
+      <location value="201"/>
+      <location value="60"/>
+      <location value="207"/>
+      <location value="108"/>
+      Points in batch (Labels)
+    </text>
+    <text>
+      <location value="329"/>
+      <location value="120"/>
+      <location value="419"/>
+      <location value="124"/>
+      0 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9
+    </text>
+    <text>
+      <location value="359"/>
+      <location value="125"/>
+      <location value="389"/>
+      <location value="129"/>
+      Attended to
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="48"/>
+      <location value="326"/>
+      <location value="51"/>
+      0
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="52"/>
+      <location value="326"/>
+      <location value="55"/>
+      0
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="55"/>
+      <location value="326"/>
+      <location value="58"/>
+      1
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="59"/>
+      <location value="326"/>
+      <location value="62"/>
+      1
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="62"/>
+      <location value="326"/>
+      <location value="65"/>
+      2
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="66"/>
+      <location value="326"/>
+      <location value="69"/>
+      2
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="70"/>
+      <location value="326"/>
+      <location value="73"/>
+      3
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="73"/>
+      <location value="326"/>
+      <location value="76"/>
+      3
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="77"/>
+      <location value="326"/>
+      <location value="80"/>
+      4
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="80"/>
+      <location value="326"/>
+      <location value="83"/>
+      4
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="84"/>
+      <location value="326"/>
+      <location value="87"/>
+      5
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="87"/>
+      <location value="326"/>
+      <location value="91"/>
+      5
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="91"/>
+      <location value="326"/>
+      <location value="94"/>
+      6
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="95"/>
+      <location value="326"/>
+      <location value="98"/>
+      6
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="98"/>
+      <location value="326"/>
+      <location value="101"/>
+      7
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="102"/>
+      <location value="326"/>
+      <location value="105"/>
+      7
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="105"/>
+      <location value="326"/>
+      <location value="108"/>
+      8
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="109"/>
+      <location value="326"/>
+      <location value="112"/>
+      8
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="112"/>
+      <location value="326"/>
+      <location value="116"/>
+      9
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="116"/>
+      <location value="326"/>
+      <location value="119"/>
+      9
+    </text>
+    <text>
+      <location value="317"/>
+      <location value="60"/>
+      <location value="323"/>
+      <location value="108"/>
+      Points in batch (Labels)
+    </text>
+  </picture>
+  <text>
+    <location value="105"/>
+    <location value="135"/>
+    <location value="175"/>
+    <location value="140"/>
+    (a) Self-attn. in SAINT
+  </text>
+  <text>
+    <location value="206"/>
+    <location value="135"/>
+    <location value="299"/>
+    <location value="140"/>
+    (b) Intersample attn. in SAINT
+  </text>
+  <text>
+    <location value="320"/>
+    <location value="135"/>
+    <location value="417"/>
+    <location value="140"/>
+    (c) Intersample attn. in SAINT-i
+  </text>
+  <picture>
+    <location value="104"/>
+    <location value="179"/>
+    <location value="405"/>
+    <location value="241"/>
+    <caption>
+      <location value="158"/>
+      <location value="146"/>
+      <location value="354"/>
+      <location value="151"/>
+      Figure 3: Visual representations of various attention mechanisms.
+    </caption>
+    <text>
+      <location value="124"/>
+      <location value="237"/>
+      <location value="126"/>
+      <location value="239"/>
+      15
+    </text>
+    <text>
+      <location value="140"/>
+      <location value="237"/>
+      <location value="143"/>
+      <location value="239"/>
+      10
+    </text>
+    <text>
+      <location value="157"/>
+      <location value="237"/>
+      <location value="158"/>
+      <location value="239"/>
+      5
+    </text>
+    <text>
+      <location value="173"/>
+      <location value="237"/>
+      <location value="174"/>
+      <location value="239"/>
+      0
+    </text>
+    <text>
+      <location value="190"/>
+      <location value="237"/>
+      <location value="191"/>
+      <location value="239"/>
+      5
+    </text>
+    <text>
+      <location value="206"/>
+      <location value="237"/>
+      <location value="208"/>
+      <location value="239"/>
+      10
+    </text>
+    <text>
+      <location value="222"/>
+      <location value="237"/>
+      <location value="225"/>
+      <location value="239"/>
+      15
+    </text>
+    <text>
+      <location value="112"/>
+      <location value="231"/>
+      <location value="114"/>
+      <location value="232"/>
+      10
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="219"/>
+      <location value="114"/>
+      <location value="220"/>
+      5
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="206"/>
+      <location value="114"/>
+      <location value="208"/>
+      0
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="194"/>
+      <location value="114"/>
+      <location value="196"/>
+      5
+    </text>
+    <text>
+      <location value="112"/>
+      <location value="182"/>
+      <location value="114"/>
+      <location value="184"/>
+      10
+    </text>
+    <text>
+      <location value="106"/>
+      <location value="204"/>
+      <location value="108"/>
+      <location value="212"/>
+      TSNE2
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="183"/>
+      <location value="251"/>
+      <location value="185"/>
+      labels
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="187"/>
+      <location value="244"/>
+      <location value="189"/>
+      0
+    </text>
+    <text>
+      <location value="243"/>
+      <location value="192"/>
+      <location value="244"/>
+      <location value="194"/>
+      1
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="196"/>
+      <location value="244"/>
+      <location value="198"/>
+      2
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="201"/>
+      <location value="244"/>
+      <location value="203"/>
+      3
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="205"/>
+      <location value="244"/>
+      <location value="207"/>
+      4
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="210"/>
+      <location value="244"/>
+      <location value="212"/>
+      5
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="214"/>
+      <location value="244"/>
+      <location value="216"/>
+      6
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="219"/>
+      <location value="244"/>
+      <location value="221"/>
+      7
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="223"/>
+      <location value="244"/>
+      <location value="225"/>
+      8
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="228"/>
+      <location value="244"/>
+      <location value="230"/>
+      9
+    </text>
+    <text>
+      <location value="284"/>
+      <location value="237"/>
+      <location value="287"/>
+      <location value="239"/>
+      10
+    </text>
+    <text>
+      <location value="304"/>
+      <location value="237"/>
+      <location value="305"/>
+      <location value="239"/>
+      5
+    </text>
+    <text>
+      <location value="322"/>
+      <location value="237"/>
+      <location value="323"/>
+      <location value="239"/>
+      0
+    </text>
+    <text>
+      <location value="341"/>
+      <location value="237"/>
+      <location value="342"/>
+      <location value="239"/>
+      5
+    </text>
+    <text>
+      <location value="360"/>
+      <location value="237"/>
+      <location value="362"/>
+      <location value="239"/>
+      10
+    </text>
+    <text>
+      <location value="263"/>
+      <location value="233"/>
+      <location value="265"/>
+      <location value="235"/>
+      10
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="221"/>
+      <location value="265"/>
+      <location value="223"/>
+      5
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="210"/>
+      <location value="265"/>
+      <location value="211"/>
+      0
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="198"/>
+      <location value="265"/>
+      <location value="199"/>
+      5
+    </text>
+    <text>
+      <location value="263"/>
+      <location value="186"/>
+      <location value="265"/>
+      <location value="188"/>
+      10
+    </text>
+    <text>
+      <location value="257"/>
+      <location value="204"/>
+      <location value="259"/>
+      <location value="212"/>
+      TSNE2
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="183"/>
+      <location value="402"/>
+      <location value="185"/>
+      labels
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="187"/>
+      <location value="395"/>
+      <location value="189"/>
+      0
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="192"/>
+      <location value="395"/>
+      <location value="194"/>
+      1
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="196"/>
+      <location value="395"/>
+      <location value="198"/>
+      2
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="201"/>
+      <location value="395"/>
+      <location value="203"/>
+      3
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="205"/>
+      <location value="395"/>
+      <location value="207"/>
+      4
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="210"/>
+      <location value="395"/>
+      <location value="212"/>
+      5
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="214"/>
+      <location value="395"/>
+      <location value="216"/>
+      6
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="219"/>
+      <location value="395"/>
+      <location value="221"/>
+      7
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="223"/>
+      <location value="395"/>
+      <location value="225"/>
+      8
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="228"/>
+      <location value="395"/>
+      <location value="230"/>
+      9
+    </text>
+  </picture>
+  <text>
+    <location value="167"/>
+    <location value="240"/>
+    <location value="176"/>
+    <location value="242"/>
+    TSNE1
+  </text>
+  <text>
+    <location value="318"/>
+    <location value="240"/>
+    <location value="327"/>
+    <location value="242"/>
+    TSNE1
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="246"/>
+    <location value="423"/>
+    <location value="264"/>
+    Figure 4: A t-SNE visualization of value vectors in intersample attention layers of SAINT (left) and SAINT-i (right). We plot 3500 points in each figure, with classes uniformly represented. In the left plot, we observe that the most attended classes are 1, 2, 3, and 8. But in the right plot, the most attended classes are 0, 2, 6, and 7.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="299"/>
+    <location value="423"/>
+    <location value="326"/>
+    Figure 3a depicts the attention on each of the pixels/features in a self-attention layer of SAINT. Without any explicit supervision, the model learns to focus on the foreground pixels, and we clearly see from the attention map which features are most important to the model. The self-attention plots of SAINT-s are similar (Appendix F).
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="331"/>
+    <location value="423"/>
+    <location value="400"/>
+    Figures 3b and 3c depict a similar visualization on a batch of 20 points, 2 from each class in MNIST. Figure 3b shows intersample attention in SAINT. This plot shows which samples attend to which other samples in the batch. Surprisingly, very few points in a batch receive attention. We hypothesize that the model focuses on a few points that are critical because they are particularly difficult to classify without making direct comparisons to exemplars in the batch. In Figure 3c, we show the intersample attention plot from a SAINT-i model. The same sparse attention behaviour persists here too, but the points being attended to are different in this model. Interestingly, we find this behavior to be significantly different on the Volkert data, where a wide range of data becomes the focus of attention depending on the input. The intersample attention layer gets dense with the hardness (to classify) of the datasets. See Appendix F for additional MNIST and Volkert attention maps.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="405"/>
+    <location value="422"/>
+    <location value="467"/>
+    <![CDATA[Figure 4 shows the behavior of attention at the dataset (rather than batch) level. We visualize a t-SNE [40] embedding for value vectors generated in intersample attention layers, and we highlight the points that are most attended to in each batch. In Figure 4 (left), the value vectors and attention are computed on the output representations of a self-attention layer. In contrast, the value vectors and attention in Figure 4 (right) are computed on the embedding layer output, since the SAINT-i model does not use self-attention. In these two plots, the classes to which the model attends vary dramatically. Thus, the exact classes to which an attention head pays attention change with the architecture, but the trend of using a few classes as a 'pivot' seems to be prevalent in intersample attention heads. Additional analyses are presented in Appendix E.]]>
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="254"/>
+    <location value="481"/>
+    <location value="258"/>
+    <location value="486"/>
+    9
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="90"/>
+    <location value="48"/>
+    <location value="259"/>
+    <location value="55"/>
+    6 Discussion, Limitations, and Impact
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="64"/>
+    <location value="422"/>
+    <location value="98"/>
+    We introduce intersample attention, contrastive pre-training, and an improved embedding strategy for tabular data. Even though tabular data is an extremely common data format used by institutions in various domains, deep learning methods are still lagging behind tree-based boosting methods in production. With SAINT, we show that neural models can often improve upon the performance of boosting methods across numerous datasets with varying characteristics.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="103"/>
+    <location value="422"/>
+    <location value="136"/>
+    SAINT offers improvements in a widely used domain, which is quite impactful. While our method performs well on the diverse tabular datasets studied here, real-world applications contain a broad range of datasets which may be highly noisy or imbalanced. Moreover, we have tuned SAINT for the settings in which we test it. Thus, we caution practitioners against assuming that what works on the benchmarks in this paper will work in their own setting.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="148"/>
+    <location value="137"/>
+    <location value="155"/>
+    References
+  </heading>
+  <list class="ordered">
+    <ldiv>
+      <marker>[1]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="160"/>
+    <location value="422"/>
+    <location value="171"/>
+    Sercan O Arik and Tomas Pfister. Tabnet: Attentive interpretable tabular learning. arXiv preprint arXiv:1908.07442, 2019.
+    <ldiv>
+      <marker>[2]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="178"/>
+    <location value="422"/>
+    <location value="190"/>
+    Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint arXiv:1607.06450, 2016.
+    <ldiv>
+      <marker>[3]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="197"/>
+    <location value="422"/>
+    <location value="208"/>
+    Jiaoyan Chen, Ernesto Jiménez-Ruiz, Ian Horrocks, and Charles Sutton. Learning semantic annotations for tabular data. arXiv preprint arXiv:1906.00781, 2019.
+    <ldiv>
+      <marker>[4]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="215"/>
+    <location value="422"/>
+    <location value="226"/>
+    Tianqi Chen and Carlos Guestrin. Xgboost: A scalable tree boosting system. In Proceedings of the 22nd acm sigkdd international conference on knowledge discovery and data mining, pages 785-794, 2016.
+    <ldiv>
+      <marker>[5]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="233"/>
+    <location value="422"/>
+    <location value="251"/>
+    Ting Chen, Simon Kornblith, Mohammad Norouzi, and Geoffrey Hinton. A simple framework for contrastive learning of visual representations. In International conference on machine learning, pages 1597-1607. PMLR, 2020.
+    <ldiv>
+      <marker>[6]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="258"/>
+    <location value="422"/>
+    <location value="270"/>
+    Xinlei Chen and Kaiming He. Exploring simple siamese representation learning. arXiv preprint arXiv:2011.10566, 2020.
+    <ldiv>
+      <marker>[7]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="277"/>
+    <location value="422"/>
+    <location value="288"/>
+    Rewon Child, Scott Gray, Alec Radford, and Ilya Sutskever. Generating long sequences with sparse transformers. arXiv preprint arXiv:1904.10509, 2019.
+    <ldiv>
+      <marker>[8]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="295"/>
+    <location value="422"/>
+    <location value="306"/>
+    Kevin Clark, Minh-Thang Luong, Quoc V Le, and Christopher D Manning. Electra: Pre-training text encoders as discriminators rather than generators. arXiv preprint arXiv:2003.10555, 2020.
+    <ldiv>
+      <marker>[9]</marker>
+    </ldiv>
+    <location value="94"/>
+    <location value="313"/>
+    <location value="423"/>
+    <location value="325"/>
+    Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. Bert: Pre-training of deep bidirectional transformers for language understanding. arXiv preprint arXiv:1810.04805, 2018.
+    <ldiv>
+      <marker>[10]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="332"/>
+    <location value="422"/>
+    <location value="343"/>
+    Anna Veronika Dorogush, Vasily Ershov, and Andrey Gulin. Catboost: gradient boosting with categorical features support. arXiv preprint arXiv:1810.11363, 2018.
+    <ldiv>
+      <marker>[11]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="350"/>
+    <location value="424"/>
+    <location value="362"/>
+    Dheeru Dua and Casey Graff. UCI machine learning repository, 2017. URL http://archive.ics.uci. edu/ml.
+    <ldiv>
+      <marker>[12]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="369"/>
+    <location value="423"/>
+    <location value="387"/>
+    Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin Tallec, Pierre H Richemond, Elena Buchatskaya, Carl Doersch, Bernardo Avila Pires, Zhaohan Daniel Guo, Mohammad Gheshlaghi Azar, et al. Bootstrap your own latent: A new approach to self-supervised learning. arXiv preprint arXiv:2006.07733, 2020.
+    <ldiv>
+      <marker>[13]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="394"/>
+    <location value="422"/>
+    <location value="405"/>
+    Isabelle Guyon, Steve R Gunn, Asa Ben-Hur, and Gideon Dror. Result analysis of the nips 2003 feature selection challenge. In NIPS, volume 4, pages 545-552, 2004.
+    <ldiv>
+      <marker>[14]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="412"/>
+    <location value="423"/>
+    <location value="423"/>
+    Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 770-778, 2016.
+    <ldiv>
+      <marker>[15]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="430"/>
+    <location value="422"/>
+    <location value="448"/>
+    Kaiming He, Haoqi Fan, Yuxin Wu, Saining Xie, and Ross Girshick. Momentum contrast for unsupervised visual representation learning. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 9729-9738, 2020.
+    <ldiv>
+      <marker>[16]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="455"/>
+    <location value="423"/>
+    <location value="467"/>
+    Dan Hendrycks and Kevin Gimpel. Gaussian error linear units (gelus). arXiv preprint arXiv:1606.08415, 2016.
+  </list>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    10
+  </page_footer>
+  <page_break/>
+  <list class="ordered">
+    <ldiv>
+      <marker>[17]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="49"/>
+    <location value="422"/>
+    <location value="61"/>
+    Jonathan Ho, Nal Kalchbrenner, Dirk Weissenborn, and Tim Salimans. Axial attention in multidimensional transformers. arXiv preprint arXiv:1912.12180, 2019.
+    <ldiv>
+      <marker>[18]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="68"/>
+    <location value="422"/>
+    <location value="79"/>
+    Xin Huang, Ashish Khetan, Milan Cvitkovic, and Zohar Karnin. Tabtransformer: Tabular data modeling using contextual embeddings. arXiv preprint arXiv:2012.06678, 2020.
+    <ldiv>
+      <marker>[19]</marker>
+    </ldiv>
+    <text>
+      <href uri="https://community.ibm.com/community/user/businessanalytics/blogs/steven-macko/2019/07/11/telco-customer-churn-1113"/>
+      <location value="90"/>
+      <location value="86"/>
+      <location value="422"/>
+      <location value="97"/>
+      IBM. Telco customer churn (11.1.3+), 2019. URL https://community.ibm.com/community/user/ businessanalytics/blogs/steven-macko/2019/07/11/telco-customer-churn-1113.
+    </text>
+    <ldiv>
+      <marker>[20]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="104"/>
+    <location value="422"/>
+    <location value="116"/>
+    Hiroshi Iida, Dung Thai, Varun Manjunatha, and Mohit Iyyer. Tabbie: Pretrained representations of tabular data. arXiv preprint arXiv:2105.02584, 2021.
+    <ldiv>
+      <marker>[21]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="123"/>
+    <location value="389"/>
+    <location value="128"/>
+    Liran Katzir, Gal Elidan, and Ran El-Yaniv. Net-dnf: Effective deep modeling of tabular data.
+    <ldiv>
+      <marker>[22]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="135"/>
+    <location value="423"/>
+    <location value="152"/>
+    Guolin Ke, Qi Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye, and Tie-Yan Liu. Lightgbm: A highly efficient gradient boosting decision tree. Advances in neural information processing systems, 30:3146-3154, 2017.
+    <ldiv>
+      <marker>[23]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="159"/>
+    <location value="423"/>
+    <location value="177"/>
+    Fabian Keller, Emmanuel Muller, and Klemens Bohm. Hics: High contrast subspaces for density-based outlier ranking. In 2012 IEEE 28th international conference on data engineering, pages 1037-1048. IEEE, 2012.
+    <ldiv>
+      <marker>[24]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="184"/>
+    <location value="422"/>
+    <location value="196"/>
+    Yann LeCun, Léon Bottou, Yoshua Bengio, and Patrick Haffner. Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11):2278-2324, 1998.
+    <ldiv>
+      <marker>[25]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="203"/>
+    <location value="422"/>
+    <location value="214"/>
+    Fei Tony Liu, Kai Ming Ting, and Zhi-Hua Zhou. Isolation forest. In 2008 eighth ieee international conference on data mining, pages 413-422. IEEE, 2008.
+    <ldiv>
+      <marker>[26]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="221"/>
+    <location value="423"/>
+    <location value="239"/>
+    Robert J Lyon, BW Stappers, Sally Cooper, John Martin Brooke, and Joshua D Knowles. Fifty years of pulsar candidate selection: from simple filters to a new principled real-time classification approach. Monthly Notices of the Royal Astronomical Society, 459(1):1104-1123, 2016.
+    <ldiv>
+      <marker>[27]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="246"/>
+    <location value="422"/>
+    <location value="264"/>
+    Kamel Mansouri, Tine Ringsted, Davide Ballabio, Roberto Todeschini, and Viviana Consonni. Quantitative structure-activity relationship models for ready biodegradability of chemicals. Journal of chemical information and modeling, 53(4):867-878, 2013.
+    <ldiv>
+      <marker>[28]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="270"/>
+    <location value="423"/>
+    <location value="282"/>
+    Charles E McCulloch and John M Neuhaus. Generalized linear mixed models. Encyclopedia of biostatistics, 4, 2005.
+    <ldiv>
+      <marker>[29]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="289"/>
+    <location value="422"/>
+    <location value="300"/>
+    Sérgio Moro, Paulo Cortez, and Paulo Rita. A data-driven approach to predict the success of bank telemarketing. Decision Support Systems, 62:22-31, 2014.
+    <ldiv>
+      <marker>[30]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="307"/>
+    <location value="422"/>
+    <location value="319"/>
+    Aaron van den Oord, Yazhe Li, and Oriol Vinyals. Representation learning with contrastive predictive coding. arXiv preprint arXiv:1807.03748, 2018.
+    <ldiv>
+      <marker>[31]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="326"/>
+    <location value="423"/>
+    <location value="350"/>
+    Inkit Padhi, Yair Schiff, Igor Melnyk, Mattia Rigotti, Youssef Mroueh, Pierre Dognin, Jerret Ross, Ravi Nair, and Erik Altman. Tabular transformers for modeling multivariate time series. In ICASSP 2021-2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), pages 3565-3569. IEEE, 2021.
+    <ldiv>
+      <marker>[32]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="357"/>
+    <location value="423"/>
+    <location value="375"/>
+    Deepak Pathak, Philipp Krahenbuhl, Jeff Donahue, Trevor Darrell, and Alexei A Efros. Context encoders: Feature learning by inpainting. In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 2536-2544, 2016.
+    <ldiv>
+      <marker>[33]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="382"/>
+    <location value="422"/>
+    <location value="393"/>
+    Roshan Rao, Jason Liu, Robert Verkuil, Joshua Meier, John F Canny, Pieter Abbeel, Tom Sercu, and Alexander Rives. Msa transformer. bioRxiv, 2021.
+    <ldiv>
+      <marker>[34]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="400"/>
+    <location value="423"/>
+    <location value="418"/>
+    <![CDATA[C Okan Sakar, S Olcay Polat, Mete Katircioglu, and Yomi Kastro. Real-time prediction of online shoppers' purchasing intention using multilayer perceptron and lstm recurrent neural networks. Neural Computing and Applications, 31(10):6893-6908, 2019.]]>
+    <ldiv>
+      <marker>[35]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="425"/>
+    <location value="422"/>
+    <location value="436"/>
+    Ira Shavitt and Eran Segal. Regularization learning networks: deep learning for tabular datasets. arXiv preprint arXiv:1805.06440, 2018.
+    <ldiv>
+      <marker>[36]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="443"/>
+    <location value="422"/>
+    <location value="455"/>
+    Kihyuk Sohn. Improved deep metric learning with multi-class n-pair loss objective. In Proceedings of the 30th International Conference on Neural Information Processing Systems, pages 1857-1865, 2016.
+    <ldiv>
+      <marker>[37]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="462"/>
+    <location value="355"/>
+    <location value="467"/>
+    Jon Starkweather and Amanda Kay Moske. Multinomial logistic regression, 2011.
+  </list>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    11
+  </page_footer>
+  <page_break/>
+  <list class="ordered">
+    <ldiv>
+      <marker>[38]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="49"/>
+    <location value="422"/>
+    <location value="67"/>
+    J Stolfo, Wei Fan, Wenke Lee, Andreas Prodromidis, and Philip K Chan. Cost-based modeling and evaluation for data mining with application to fraud and intrusion detection. Results from the JAM Project by Salvatore, pages 1-15, 2000.
+    <ldiv>
+      <marker>[39]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="74"/>
+    <location value="422"/>
+    <location value="85"/>
+    KM Ting, SC Tan, and FT Liu. Mass: A new ranking measure for anomaly detection. Gippsland School of Information Technology, Monash University, 2009.
+    <ldiv>
+      <marker>[40]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="92"/>
+    <location value="422"/>
+    <location value="103"/>
+    Laurens Van der Maaten and Geoffrey Hinton. Visualizing data using t-sne. Journal of machine learning research, 9(11), 2008.
+    <ldiv>
+      <marker>[41]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="110"/>
+    <location value="422"/>
+    <location value="121"/>
+    Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. arXiv preprint arXiv:1706.03762, 2017.
+    <ldiv>
+      <marker>[42]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="128"/>
+    <location value="423"/>
+    <location value="139"/>
+    Petar Veliˇckovi´c, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Lio, and Yoshua Bengio. Graph attention networks. arXiv preprint arXiv:1710.10903, 2017.
+    <ldiv>
+      <marker>[43]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="146"/>
+    <location value="422"/>
+    <location value="164"/>
+    Pascal Vincent, Hugo Larochelle, Yoshua Bengio, and Pierre-Antoine Manzagol. Extracting and composing robust features with denoising autoencoders. In Proceedings of the 25th international conference on Machine learning, pages 1096-1103, 2008.
+    <ldiv>
+      <marker>[44]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="170"/>
+    <location value="364"/>
+    <location value="175"/>
+    <![CDATA[Sanford Weisberg. Applied linear regression, volume 528. John Wiley & Sons, 2005.]]>
+    <ldiv>
+      <marker>[45]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="182"/>
+    <location value="249"/>
+    <location value="187"/>
+    Raymond E Wright. Logistic regression. 1995.
+    <ldiv>
+      <marker>[46]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="193"/>
+    <location value="423"/>
+    <location value="211"/>
+    Zhirong Wu, Yuanjun Xiong, Stella X Yu, and Dahua Lin. Unsupervised feature learning via nonparametric instance discrimination. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 3733-3742, 2018.
+    <ldiv>
+      <marker>[47]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="218"/>
+    <location value="422"/>
+    <location value="236"/>
+    Zichao Yang, Diyi Yang, Chris Dyer, Xiaodong He, Alex Smola, and Eduard Hovy. Hierarchical attention networks for document classification. In Proceedings of the 2016 conference of the North American chapter of the association for computational linguistics: human language technologies, pages 1480-1489, 2016.
+    <ldiv>
+      <marker>[48]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="242"/>
+    <location value="422"/>
+    <location value="254"/>
+    Pengcheng Yin, Graham Neubig, Wen-tau Yih, and Sebastian Riedel. Tabert: Pretraining for joint understanding of textual and tabular data. arXiv preprint arXiv:2005.08314, 2020.
+    <ldiv>
+      <marker>[49]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="260"/>
+    <location value="423"/>
+    <location value="278"/>
+    Jinsung Yoon, Yao Zhang, James Jordon, and Mihaela van der Schaar. Vime: Extending the success of self-and semi-supervised learning to tabular domain. Advances in Neural Information Processing Systems, 33, 2020.
+    <ldiv>
+      <marker>[50]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="285"/>
+    <location value="423"/>
+    <location value="303"/>
+    Sangdoo Yun, Dongyoon Han, Seong Joon Oh, Sanghyuk Chun, Junsuk Choe, and Youngjoon Yoo. Cutmix: Regularization strategy to train strong classifiers with localizable features. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 6023-6032, 2019.
+    <ldiv>
+      <marker>[51]</marker>
+    </ldiv>
+    <location value="90"/>
+    <location value="309"/>
+    <location value="422"/>
+    <location value="321"/>
+    Hongyi Zhang, Moustapha Cisse, Yann N Dauphin, and David Lopez-Paz. mixup: Beyond empirical risk minimization. arXiv preprint arXiv:1710.09412, 2017.
+  </list>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    12
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="90"/>
+    <location value="47"/>
+    <location value="422"/>
+    <location value="64"/>
+    Appendix for SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-Training
+  </heading>
+  <heading level="2">
+    <location value="90"/>
+    <location value="76"/>
+    <location value="207"/>
+    <location value="83"/>
+    A Additional illustrations
+  </heading>
+  <picture>
+    <location value="90"/>
+    <location value="95"/>
+    <location value="421"/>
+    <location value="288"/>
+    <caption>
+      <location value="113"/>
+      <location value="293"/>
+      <location value="399"/>
+      <location value="299"/>
+      Figure 5: An illustration of self-attention in a point xi. Inspired by Vaswani et al [41].
+    </caption>
+    <text>
+      <location value="247"/>
+      <location value="96"/>
+      <location value="322"/>
+      <location value="101"/>
+      LayerNorm + Residual
+    </text>
+    <text>
+      <location value="214"/>
+      <location value="139"/>
+      <location value="238"/>
+      <location value="149"/>
+      *a2,0
+    </text>
+    <text>
+      <location value="297"/>
+      <location value="141"/>
+      <location value="321"/>
+      <location value="153"/>
+      *a2,3
+    </text>
+    <text>
+      <location value="139"/>
+      <location value="145"/>
+      <location value="158"/>
+      <location value="157"/>
+      a2,0
+    </text>
+    <text>
+      <location value="246"/>
+      <location value="145"/>
+      <location value="270"/>
+      <location value="157"/>
+      *a2,1
+    </text>
+    <text>
+      <location value="277"/>
+      <location value="149"/>
+      <location value="301"/>
+      <location value="160"/>
+      *a2,2
+    </text>
+    <text>
+      <location value="207"/>
+      <location value="160"/>
+      <location value="226"/>
+      <location value="171"/>
+      a2,1
+    </text>
+    <text>
+      <location value="249"/>
+      <location value="162"/>
+      <location value="266"/>
+      <location value="175"/>
+      a2,2、
+    </text>
+    <text>
+      <location value="322"/>
+      <location value="163"/>
+      <location value="340"/>
+      <location value="174"/>
+      a2,3
+    </text>
+    <text>
+      <location value="135"/>
+      <location value="174"/>
+      <location value="141"/>
+      <location value="180"/>
+      ↑
+    </text>
+    <text>
+      <location value="207"/>
+      <location value="174"/>
+      <location value="212"/>
+      <location value="180"/>
+      ↑
+    </text>
+    <text>
+      <location value="280"/>
+      <location value="174"/>
+      <location value="286"/>
+      <location value="180"/>
+      个
+    </text>
+    <text>
+      <location value="354"/>
+      <location value="174"/>
+      <location value="361"/>
+      <location value="180"/>
+      ↑
+    </text>
+    <text>
+      <location value="132"/>
+      <location value="186"/>
+      <location value="142"/>
+      <location value="194"/>
+      qo
+    </text>
+    <text>
+      <location value="205"/>
+      <location value="186"/>
+      <location value="214"/>
+      <location value="193"/>
+      q1
+    </text>
+    <text>
+      <location value="278"/>
+      <location value="186"/>
+      <location value="288"/>
+      <location value="193"/>
+      q2
+    </text>
+    <text>
+      <location value="353"/>
+      <location value="186"/>
+      <location value="363"/>
+      <location value="193"/>
+      q3
+    </text>
+    <text>
+      <location value="118"/>
+      <location value="194"/>
+      <location value="129"/>
+      <location value="204"/>
+      ko
+    </text>
+    <text>
+      <location value="145"/>
+      <location value="192"/>
+      <location value="156"/>
+      <location value="200"/>
+      vO
+    </text>
+    <text>
+      <location value="191"/>
+      <location value="194"/>
+      <location value="201"/>
+      <location value="204"/>
+      k1
+    </text>
+    <text>
+      <location value="218"/>
+      <location value="192"/>
+      <location value="228"/>
+      <location value="200"/>
+      v1
+    </text>
+    <text>
+      <location value="265"/>
+      <location value="194"/>
+      <location value="274"/>
+      <location value="204"/>
+      k2
+    </text>
+    <text>
+      <location value="291"/>
+      <location value="192"/>
+      <location value="302"/>
+      <location value="200"/>
+      v2
+    </text>
+    <text>
+      <location value="366"/>
+      <location value="191"/>
+      <location value="376"/>
+      <location value="200"/>
+      V3
+    </text>
+    <text>
+      <location value="124"/>
+      <location value="233"/>
+      <location value="146"/>
+      <location value="245"/>
+      E()
+    </text>
+    <text>
+      <location value="196"/>
+      <location value="233"/>
+      <location value="219"/>
+      <location value="245"/>
+      E()
+    </text>
+    <text>
+      <location value="268"/>
+      <location value="233"/>
+      <location value="291"/>
+      <location value="245"/>
+      E(·)
+    </text>
+    <text>
+      <location value="345"/>
+      <location value="233"/>
+      <location value="367"/>
+      <location value="245"/>
+      E()
+    </text>
+    <text>
+      <location value="123"/>
+      <location value="259"/>
+      <location value="154"/>
+      <location value="270"/>
+      [CLS]
+    </text>
+    <text>
+      <location value="205"/>
+      <location value="256"/>
+      <location value="223"/>
+      <location value="266"/>
+      f{1}
+    </text>
+    <text>
+      <location value="350"/>
+      <location value="257"/>
+      <location value="367"/>
+      <location value="266"/>
+      e{3}
+    </text>
+    <text>
+      <location value="202"/>
+      <location value="263"/>
+      <location value="212"/>
+      <location value="272"/>
+      Ji
+    </text>
+    <text>
+      <location value="346"/>
+      <location value="263"/>
+      <location value="356"/>
+      <location value="272"/>
+      Ji
+    </text>
+    <text>
+      <location value="240"/>
+      <location value="279"/>
+      <location value="256"/>
+      <location value="289"/>
+      x
+    </text>
+  </picture>
+  <heading level="2">
+    <location value="90"/>
+    <location value="318"/>
+    <location value="143"/>
+    <location value="325"/>
+    B Datasets
+  </heading>
+  <text>
+    <thread thread_id="4"/>
+    <location value="90"/>
+    <location value="334"/>
+    <location value="423"/>
+    <location value="467"/>
+    Data sources For each dataset, details and download links are listed in Tables 4 and 5. The 1995 Income Classification dataset is from a 2019 Kaggle competition and was made public without a license. The Arcene dataset, furnished by UCI [11], comprises anonymized patient records, where the goal is to classify entries as containing cancer patterns or normal patterns [13]. The Arrhythmia dataset is made available by Stonybrook University [23, 25, 39]. The Bank Marketing dataset is also compiled and organized by UCI and released for research use [29]. The BlastChar dataset is fictitious, it is also part of a Kaggle competition and was originally generated by IBM [19]. The Credit Card dataset is provided through another Kaggle competition under the CC0 license for public use. The Forest data is available through UCI and was originally donated to their archive from Colorado State University in Fort Collins. It is copyrighted by Jock A. Blackard and Colorado State University but available for unlimited use. The HTRU2 dataset is also available through the UCI archive and is available for research use [26]. The KDD 99 data consists of digital connection data where the task is to classify connections as good or bad, thereby detecting intrusions [38]. Online Shoppers data is available through UCI and is designed to capture the difference between the behavior of online shoppers who make a purchase and those who do not [34]. The Philippine dataset is available through AutoML for research use and does not have a license. The QSAR data is also available through the UCI archive [27]. The Shrutime consists of anonymized bank records that can be used to determine whether a customer closed their account at that bank. It is made available without a license for a Kaggle competition. The Spambase data was originally compiled by Hewlett-Packard and donated to
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    13
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="4"/>
+    <location value="90"/>
+    <location value="49"/>
+    <location value="422"/>
+    <location value="61"/>
+    the UCI archive. The Volkert data is available through AutoML. The MNIST data is available at the link provided [24].
+  </text>
+  <table>
+    <location value="91"/>
+    <location value="87"/>
+    <location value="421"/>
+    <location value="178"/>
+    <caption>
+      <location value="90"/>
+      <location value="75"/>
+      <location value="422"/>
+      <location value="86"/>
+      Table 4: We present statistics on 16 datasets we have used in this paper, 14 of which involve binary classification and 2 of which involve multiclass classification (10 classes).
+    </caption>
+    <ched/>
+    Dataset
+    <ched/>
+    Task
+    <ched/>
+    # Features
+    <ched/>
+    # Categorical
+    <ched/>
+    # Continuous
+    <ched/>
+    Dataset Size
+    <ched/>
+    # Positives
+    <ched/>
+    # of Neg.
+    <ched/>
+    % of Positives
+    <nl/>
+    <rhed/>
+    Income
+    <fcel/>
+    Binary
+    <fcel/>
+    14
+    <fcel/>
+    8
+    <fcel/>
+    6
+    <fcel/>
+    32,561
+    <fcel/>
+    7,841
+    <fcel/>
+    24,720
+    <fcel/>
+    24.08
+    <nl/>
+    <rhed/>
+    Arcene
+    <fcel/>
+    Binary
+    <fcel/>
+    783
+    <fcel/>
+    0
+    <fcel/>
+    783
+    <fcel/>
+    200
+    <fcel/>
+    88
+    <fcel/>
+    112
+    <fcel/>
+    44.00
+    <nl/>
+    <rhed/>
+    Arrhythmia
+    <fcel/>
+    Binary
+    <fcel/>
+    226
+    <fcel/>
+    0
+    <fcel/>
+    226
+    <fcel/>
+    452
+    <fcel/>
+    66
+    <fcel/>
+    386
+    <fcel/>
+    14.60
+    <nl/>
+    <rhed/>
+    Bank
+    <fcel/>
+    Binary
+    <fcel/>
+    16
+    <fcel/>
+    9
+    <fcel/>
+    7
+    <fcel/>
+    45,211
+    <fcel/>
+    5,289
+    <fcel/>
+    39,922
+    <fcel/>
+    11.70
+    <nl/>
+    <rhed/>
+    BlastChar
+    <fcel/>
+    Binary
+    <fcel/>
+    20
+    <fcel/>
+    17
+    <fcel/>
+    3
+    <fcel/>
+    7,043
+    <fcel/>
+    1,869
+    <fcel/>
+    5,174
+    <fcel/>
+    26.54
+    <nl/>
+    <rhed/>
+    Credit
+    <fcel/>
+    Binary
+    <fcel/>
+    29
+    <fcel/>
+    0
+    <fcel/>
+    29
+    <fcel/>
+    284,807
+    <fcel/>
+    492
+    <fcel/>
+    284,315
+    <fcel/>
+    0.17
+    <nl/>
+    <rhed/>
+    Forest
+    <fcel/>
+    Binary
+    <fcel/>
+    49
+    <fcel/>
+    0
+    <fcel/>
+    49
+    <fcel/>
+    495,141
+    <fcel/>
+    283,301
+    <fcel/>
+    211,840
+    <fcel/>
+    57.22
+    <nl/>
+    <rhed/>
+    HTRU2
+    <fcel/>
+    Binary
+    <fcel/>
+    8
+    <fcel/>
+    0
+    <fcel/>
+    8
+    <fcel/>
+    17,898
+    <fcel/>
+    1,639
+    <fcel/>
+    16,259
+    <fcel/>
+    9.16
+    <nl/>
+    <rhed/>
+    KDD99
+    <fcel/>
+    Binary
+    <fcel/>
+    39
+    <fcel/>
+    3
+    <fcel/>
+    36
+    <fcel/>
+    494,021
+    <fcel/>
+    97,278
+    <fcel/>
+    396,743
+    <fcel/>
+    19.69
+    <nl/>
+    <rhed/>
+    Shoppers
+    <fcel/>
+    Binary
+    <fcel/>
+    17
+    <fcel/>
+    2
+    <fcel/>
+    15
+    <fcel/>
+    12,330
+    <fcel/>
+    1,908
+    <fcel/>
+    10,422
+    <fcel/>
+    15.47
+    <nl/>
+    <rhed/>
+    Philippine
+    <fcel/>
+    Binary
+    <fcel/>
+    308
+    <fcel/>
+    0
+    <fcel/>
+    308
+    <fcel/>
+    5,832
+    <fcel/>
+    2,916
+    <fcel/>
+    2,916
+    <fcel/>
+    50.00
+    <nl/>
+    <rhed/>
+    QSAR Bio
+    <fcel/>
+    Binary
+    <fcel/>
+    41
+    <fcel/>
+    0
+    <fcel/>
+    41
+    <fcel/>
+    1,055
+    <fcel/>
+    356
+    <fcel/>
+    699
+    <fcel/>
+    33.74
+    <nl/>
+    <rhed/>
+    Shrutime
+    <fcel/>
+    Binary
+    <fcel/>
+    11
+    <fcel/>
+    3
+    <fcel/>
+    8
+    <fcel/>
+    10,000
+    <fcel/>
+    2,037
+    <fcel/>
+    7,963
+    <fcel/>
+    20.37
+    <nl/>
+    <rhed/>
+    Spambase
+    <fcel/>
+    Binary
+    <fcel/>
+    57
+    <fcel/>
+    0
+    <fcel/>
+    57
+    <fcel/>
+    4,601
+    <fcel/>
+    1,813
+    <fcel/>
+    2,788
+    <fcel/>
+    39.40
+    <nl/>
+    <rhed/>
+    Volkert
+    <fcel/>
+    Multiclass (10)
+    <fcel/>
+    147
+    <fcel/>
+    0
+    <fcel/>
+    147
+    <fcel/>
+    58,310
+    <fcel/>
+    -
+    <fcel/>
+    -
+    <fcel/>
+    -
+    <nl/>
+    <rhed/>
+    MNIST
+    <fcel/>
+    Multiclass (10)
+    <fcel/>
+    784
+    <fcel/>
+    784
+    <fcel/>
+    0
+    <fcel/>
+    60,000
+    <fcel/>
+    -
+    <fcel/>
+    -
+    <fcel/>
+    -
+    <nl/>
+  </table>
+  <table>
+    <location value="91"/>
+    <location value="201"/>
+    <location value="420"/>
+    <location value="300"/>
+    <caption>
+      <location value="223"/>
+      <location value="196"/>
+      <location value="289"/>
+      <location value="201"/>
+      Table 5: Dataset links
+    </caption>
+    <ched/>
+    Dataset
+    <ched/>
+    Download Link
+    <nl/>
+    <fcel/>
+    Income Arcene Arrhythmia Bank BlastChar Credit Forest HTRU2 KDD 99 Shoppers Philippine QSAR Bio Shrutime Spambase Volkert MNIST
+    <fcel/>
+    https://www.kaggle.com/lodetomasi1995/income-classification https://archive.ics.uci.edu/ml/machine-learning-databases/arcene/ http://odds.cs.stonybrook.edu/arrhythmia-dataset/ https://archive.ics.uci.edu/ml/datasets/bank+marketing https://www.kaggle.com/blastchar/telco-customer-churn https://www.kaggle.com/jacklizhi/creditcard https://kdd.ics.uci.edu/databases/covertype https://archive.ics.uci.edu/ml/datasets/HTRU2 http://kdd.ics.uci.edu/databases/kddcup99 https://archive.ics.uci.edu/ml/datasets/Online+Shoppers+Purchasing+Intention+Dataset http://automl.chalearn.org/data https://archive.ics.uci.edu/ml/datasets/QSAR+biodegradation https://www.kaggle.com/shrutimechlearn/churn-modelling https://archive.ics.uci.edu/ml/datasets/Spambase http://automl.chalearn.org/data http://yann.lecun.com/exdb/mnist/
+    <nl/>
+  </table>
+  <text>
+    <location value="90"/>
+    <location value="314"/>
+    <location value="422"/>
+    <location value="362"/>
+    Data preprocessing In each dataset, the categorical features are label encoded, and continuous features are z-normalized before passing them into the embedding layer. Each feature (or column) has a different missing value token to account for missing data. Additionally, individual datasets contain the following assumptions. In the Arcene, Arrhythmia, and KDD99 datasets, many features have identical values across samples (i.e. zero standard deviation), so we have removed these features. In the Forest dataset, following [1], we have considered only the top 2 classes as a binary classification problem.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="367"/>
+    <location value="423"/>
+    <location value="387"/>
+    For MNIST, we unravel each image into a vector of 784 features and consider each image as a single row. Since each feature is of same type in this dataset, we encode all the features into the same embedding space. To distinguish the features, we also use positional encodings in the encoding layer.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="399"/>
+    <location value="216"/>
+    <location value="406"/>
+    C Complete training details
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="415"/>
+    <location value="422"/>
+    <location value="435"/>
+    In each of our experiments, we use a single Nvidia GeForce RTX 2080Ti GPU. Individual training runs take between 5 minutes and 6 hours. In total, the experiments in this paper account for around 4 GPU days (including semi-supervised experiments and ablation studies).
+  </text>
+  <text>
+    <thread thread_id="5"/>
+    <location value="90"/>
+    <location value="440"/>
+    <location value="422"/>
+    <location value="467"/>
+    For most of the datasets, we use embedding size d = 32. For MNIST, we use d = 12, for the Arrhythmia, Philippine, and Credit datasets we used d = 8, for Arcene we use d = 4. The variance in the embedding size is only due to the memory constraints of a single GPU. We used L = 6 layers in the SAINT-s variant for most of the datasets except for Arrhythmia, Philippine and Arcene, where we
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    14
+  </page_footer>
+  <page_break/>
+  <text>
+    <thread thread_id="5"/>
+    <location value="90"/>
+    <location value="49"/>
+    <location value="423"/>
+    <location value="83"/>
+    use L = 4 due to memory constraints. We use dropout of 0.1 in all attention layers. In feed-forward layers, use dropout of 0.1 in the SAINT-s variant, and we use 0.8 in SAINT-i and SAINT models. We use attention heads h = 8 in all datasets except Arrhythmia, Philippine, Credit, Arcene, and MNIST where we use h = 4 since we are using a lower embedding size. Inside the self-attention layer, the q, k, and v vectors are of dimension 16, and in the intersample attention layer, they are of size 64.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="88"/>
+    <location value="232"/>
+    <location value="93"/>
+    Other minor details are shared in the code.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="104"/>
+    <location value="422"/>
+    <location value="152"/>
+    Positional Encoding Transformers for vision and language typically employ positional encodings along with the patch/word embeddings to retain spatial information. These encodings are necessary when all features in a data point are of same type, hence these models use the same function to embed all inputs. This is not the case with most of the datasets used in this paper; each feature may be of a different type and thus possesses a unique embedding function. However, when we train the model on MNIST (treated as tabular data), positional encodings are used since all pixels are of the same type and share a single embedding function.
+  </text>
+  <heading level="2">
+    <location value="90"/>
+    <location value="165"/>
+    <location value="184"/>
+    <location value="172"/>
+    D Additional results
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="182"/>
+    <location value="422"/>
+    <location value="216"/>
+    <![CDATA[Standard errors of datasets shown in main In Table 6, we include standard errors on AUROC scores across the various datasets shared in the main document. We see that Arrhythmia and Arcene have high standard error across all models which can be attributed to the size of the datasets (400 and 200 datapoints respectively). Boosting methods are more consistent than previous deep learning approaches, but SAINT's variants exhibit the same consistency as boosting methods.]]>
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="227"/>
+    <location value="422"/>
+    <location value="246"/>
+    Remaining datasets In Table 7, we share the average AUROC scores over 5 runs for the remaining 7 binary classification datasets which are not shown in the main paper. In Table 8, we show the standard errors over these 7 datasets.
+  </text>
+  <table>
+    <location value="107"/>
+    <location value="278"/>
+    <location value="403"/>
+    <location value="352"/>
+    <caption>
+      <location value="90"/>
+      <location value="259"/>
+      <location value="423"/>
+      <location value="277"/>
+      Table 6: Std. errors on AUROC scores (in %) for SAINT variants and competitors. Computed over 5 runs. Columns denoted by † are multi-class problems, and we report standard errors (over 2 runs) on accuracy rather than AUC.
+    </caption>
+    <ched/>
+    Model \ Dataset
+    <ched/>
+    Bank
+    <ched/>
+    Blastchar
+    <ched/>
+    Arrhythmia
+    <ched/>
+    Arcene
+    <ched/>
+    Forest
+    <ched/>
+    Shoppers
+    <ched/>
+    Income
+    <ched/>
+    Volkert†
+    <ched/>
+    MNIST†
+    <nl/>
+    <rhed/>
+    Logistic Regression
+    <fcel/>
+    0.25
+    <fcel/>
+    0.20
+    <fcel/>
+    2.92
+    <fcel/>
+    2.43
+    <fcel/>
+    0.11
+    <fcel/>
+    0.41
+    <fcel/>
+    6.34
+    <fcel/>
+    1.33
+    <fcel/>
+    3.19
+    <nl/>
+    <rhed/>
+    RandomForest
+    <fcel/>
+    0.27
+    <fcel/>
+    0.70
+    <fcel/>
+    1.51
+    <fcel/>
+    3.29
+    <fcel/>
+    0.01
+    <fcel/>
+    0.60
+    <fcel/>
+    0.30
+    <fcel/>
+    1.27
+    <fcel/>
+    4.59
+    <nl/>
+    <rhed/>
+    XGBoost
+    <fcel/>
+    0.15
+    <fcel/>
+    0.34
+    <fcel/>
+    3.03
+    <fcel/>
+    1.91
+    <fcel/>
+    0.01
+    <fcel/>
+    0.50
+    <fcel/>
+    0.15
+    <fcel/>
+    0.51
+    <fcel/>
+    1.98
+    <nl/>
+    <rhed/>
+    LightGBM
+    <fcel/>
+    0.21
+    <fcel/>
+    0.34
+    <fcel/>
+    1.98
+    <fcel/>
+    1.11
+    <fcel/>
+    0.01
+    <fcel/>
+    0.48
+    <fcel/>
+    0.13
+    <fcel/>
+    0.64
+    <fcel/>
+    3.78
+    <nl/>
+    <rhed/>
+    CatBoost
+    <fcel/>
+    0.17
+    <fcel/>
+    0.19
+    <fcel/>
+    2.60
+    <fcel/>
+    1.62
+    <fcel/>
+    0.01
+    <fcel/>
+    0.41
+    <fcel/>
+    0.15
+    <fcel/>
+    1.17
+    <fcel/>
+    1.66
+    <nl/>
+    <rhed/>
+    MLP
+    <fcel/>
+    0.21
+    <fcel/>
+    0.32
+    <fcel/>
+    2.76
+    <fcel/>
+    3.46
+    <fcel/>
+    0.68
+    <fcel/>
+    0.60
+    <fcel/>
+    2.74
+    <fcel/>
+    1.56
+    <fcel/>
+    3.74
+    <nl/>
+    <rhed/>
+    VIME
+    <fcel/>
+    2.03
+    <fcel/>
+    0.26
+    <fcel/>
+    2.14
+    <fcel/>
+    3.45
+    <fcel/>
+    6.91
+    <fcel/>
+    2.74
+    <fcel/>
+    5.10
+    <fcel/>
+    6.67
+    <fcel/>
+    8.15
+    <nl/>
+    <rhed/>
+    TabNet
+    <fcel/>
+    0.33
+    <fcel/>
+    0.30
+    <fcel/>
+    6.38
+    <fcel/>
+    2.72
+    <fcel/>
+    0.01
+    <fcel/>
+    0.68
+    <fcel/>
+    0.17
+    <fcel/>
+    1.47
+    <fcel/>
+    2.22
+    <nl/>
+    <rhed/>
+    Tabtransformer
+    <fcel/>
+    0.34
+    <fcel/>
+    0.30
+    <fcel/>
+    6.45
+    <fcel/>
+    2.75
+    <fcel/>
+    0.01
+    <fcel/>
+    0.69
+    <fcel/>
+    0.17
+    <fcel/>
+    1.48
+    <fcel/>
+    2.24
+    <nl/>
+    <rhed/>
+    SAINT-s
+    <fcel/>
+    0.15
+    <fcel/>
+    0.39
+    <fcel/>
+    1.49
+    <fcel/>
+    2.07
+    <fcel/>
+    0.00
+    <fcel/>
+    0.33
+    <fcel/>
+    0.24
+    <fcel/>
+    0.49
+    <fcel/>
+    1.71
+    <nl/>
+    <rhed/>
+    SAINT-i
+    <fcel/>
+    0.09
+    <fcel/>
+    0.22
+    <fcel/>
+    3.37
+    <fcel/>
+    1.78
+    <fcel/>
+    0.02
+    <fcel/>
+    0.42
+    <fcel/>
+    0.24
+    <fcel/>
+    0.67
+    <fcel/>
+    1.49
+    <nl/>
+    <rhed/>
+    SAINT
+    <fcel/>
+    0.09
+    <fcel/>
+    0.28
+    <fcel/>
+    1.94
+    <fcel/>
+    1.41
+    <fcel/>
+    0.01
+    <fcel/>
+    0.30
+    <fcel/>
+    0.27
+    <fcel/>
+    0.58
+    <fcel/>
+    1.13
+    <nl/>
+  </table>
+  <heading level="2">
+    <location value="90"/>
+    <location value="371"/>
+    <location value="191"/>
+    <location value="378"/>
+    E Additional analyses
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="388"/>
+    <location value="422"/>
+    <location value="429"/>
+    Corrupted training data We show in Figure 6 how the mean AUROC varies as we vary the percentage of the training data that is corrupted. We consider 2 types of corruptions - missing data as shown in Figure 6a and noisy data as shown in Figure 6b. We observe that the SAINT model is quite robust across both variants, and the drop in performance is minimal until 70% of training data is corrupted. We also observe that the self-attention variant SAINT-s is more robust in the case of missing data, while the intersample attention variant SAINT-i is more robust in case of noisy data.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="440"/>
+    <location value="422"/>
+    <location value="467"/>
+    Effect of batch size on intersample attention performance (cont.) As discussed in the main body, we examine the affect of batch size on different SAINT variants in Figure 7. We pick 5 datasets with varying numbers of features and samples. In all cases, we see that the variance in AUROC is minimal when varying the batch size from 32 to 256.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    15
+  </page_footer>
+  <page_break/>
+  <table>
+    <location value="123"/>
+    <location value="64"/>
+    <location value="387"/>
+    <location value="140"/>
+    <caption>
+      <location value="90"/>
+      <location value="52"/>
+      <location value="422"/>
+      <location value="63"/>
+      Table 7: Average AUROC scores (in %) for SAINT variants and competitors on 7 the remaining binary classification datasets. Computed over 5 runs.
+    </caption>
+    <ched/>
+    Model \Dataset
+    <ched/>
+    Credit
+    <ched/>
+    HTRU2
+    <ched/>
+    QSAR Bio
+    <ched/>
+    Shrutime
+    <ched/>
+    Spambase
+    <ched/>
+    Philippine
+    <ched/>
+    KDD99
+    <nl/>
+    <rhed/>
+    Logistic Regression
+    <fcel/>
+    96.85
+    <fcel/>
+    98.23
+    <fcel/>
+    84.06
+    <fcel/>
+    83.37
+    <fcel/>
+    92.77
+    <fcel/>
+    79.48
+    <fcel/>
+    99.98
+    <nl/>
+    <rhed/>
+    Random Forest
+    <fcel/>
+    92.66
+    <fcel/>
+    96.41
+    <fcel/>
+    91.49
+    <fcel/>
+    80.87
+    <fcel/>
+    98.02
+    <fcel/>
+    81.29
+    <fcel/>
+    100.00
+    <nl/>
+    <rhed/>
+    XGBoost
+    <fcel/>
+    98.20
+    <fcel/>
+    97.81
+    <fcel/>
+    92.70
+    <fcel/>
+    83.59
+    <fcel/>
+    98.91
+    <fcel/>
+    85.15
+    <fcel/>
+    100.00
+    <nl/>
+    <rhed/>
+    LightGBM
+    <fcel/>
+    76.07
+    <fcel/>
+    98.10
+    <fcel/>
+    92.97
+    <fcel/>
+    85.36
+    <fcel/>
+    99.01
+    <fcel/>
+    84.97
+    <fcel/>
+    100.00
+    <nl/>
+    <rhed/>
+    CatBoost
+    <fcel/>
+    96.83
+    <fcel/>
+    97.85
+    <fcel/>
+    93.05
+    <fcel/>
+    85.44
+    <fcel/>
+    98.47
+    <fcel/>
+    83.63
+    <fcel/>
+    100.00
+    <nl/>
+    <rhed/>
+    MLP
+    <fcel/>
+    97.76
+    <fcel/>
+    98.35
+    <fcel/>
+    79.66
+    <fcel/>
+    73.70
+    <fcel/>
+    66.74
+    <fcel/>
+    79.70
+    <fcel/>
+    99.99
+    <nl/>
+    <rhed/>
+    VIME
+    <fcel/>
+    82.63
+    <fcel/>
+    97.02
+    <fcel/>
+    81.04
+    <fcel/>
+    70.24
+    <fcel/>
+    69.24
+    <fcel/>
+    73.51
+    <fcel/>
+    99.89
+    <nl/>
+    <rhed/>
+    TabNet
+    <fcel/>
+    95.24
+    <fcel/>
+    97.58
+    <fcel/>
+    67.55
+    <fcel/>
+    75.24
+    <fcel/>
+    97.93
+    <fcel/>
+    74.21
+    <fcel/>
+    100.00
+    <nl/>
+    <rhed/>
+    Tab Transformer
+    <fcel/>
+    97.31
+    <fcel/>
+    96.56
+    <fcel/>
+    91.80
+    <fcel/>
+    85.60
+    <fcel/>
+    98.50
+    <fcel/>
+    83.40
+    <fcel/>
+    100.00
+    <nl/>
+    <rhed/>
+    SAINT-s
+    <fcel/>
+    98.08
+    <fcel/>
+    98.16
+    <fcel/>
+    92.89
+    <fcel/>
+    86.40
+    <fcel/>
+    98.21
+    <fcel/>
+    79.30
+    <fcel/>
+    100.00
+    <nl/>
+    <rhed/>
+    SAINT-i
+    <fcel/>
+    98.12
+    <fcel/>
+    98.36
+    <fcel/>
+    93.48
+    <fcel/>
+    85.68
+    <fcel/>
+    98.40
+    <fcel/>
+    80.08
+    <fcel/>
+    100.00
+    <nl/>
+    <rhed/>
+    SAINT
+    <fcel/>
+    97.92
+    <fcel/>
+    98.08
+    <fcel/>
+    93.21
+    <fcel/>
+    86.47
+    <fcel/>
+    98.54
+    <fcel/>
+    81.96
+    <fcel/>
+    100.00
+    <nl/>
+  </table>
+  <table>
+    <location value="123"/>
+    <location value="165"/>
+    <location value="386"/>
+    <location value="240"/>
+    <caption>
+      <location value="90"/>
+      <location value="153"/>
+      <location value="422"/>
+      <location value="164"/>
+      Table 8: Std. errors on AUROC (in %) scores for SAINT variants and competitors on the 7 remaining binary classification datasets. Computed over 5 runs.
+    </caption>
+    <ched/>
+    Model \Dataset
+    <ched/>
+    Credit
+    <ched/>
+    HTRU2
+    <ched/>
+    QSAR Bio
+    <ched/>
+    Shrutime
+    <ched/>
+    Spambase
+    <ched/>
+    Philippine
+    <ched/>
+    KDD99
+    <nl/>
+    <rhed/>
+    Logistic Regression
+    <fcel/>
+    0.61
+    <fcel/>
+    0.26
+    <fcel/>
+    0.70
+    <fcel/>
+    0.53
+    <fcel/>
+    0.12
+    <fcel/>
+    0.09
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    RandomForest
+    <fcel/>
+    0.87
+    <fcel/>
+    0.25
+    <fcel/>
+    0.80
+    <fcel/>
+    0.38
+    <fcel/>
+    0.27
+    <fcel/>
+    0.09
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    XGBoost
+    <fcel/>
+    0.38
+    <fcel/>
+    0.10
+    <fcel/>
+    0.45
+    <fcel/>
+    0.39
+    <fcel/>
+    0.08
+    <fcel/>
+    0.09
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    LightGBM
+    <fcel/>
+    0.72
+    <fcel/>
+    0.13
+    <fcel/>
+    0.67
+    <fcel/>
+    0.58
+    <fcel/>
+    0.05
+    <fcel/>
+    0.14
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    CatBoost
+    <fcel/>
+    0.31
+    <fcel/>
+    0.23
+    <fcel/>
+    0.79
+    <fcel/>
+    0.41
+    <fcel/>
+    0.11
+    <fcel/>
+    0.31
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    MLP
+    <fcel/>
+    0.71
+    <fcel/>
+    0.31
+    <fcel/>
+    1.00
+    <fcel/>
+    1.65
+    <fcel/>
+    0.15
+    <fcel/>
+    0.84
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    VIME
+    <fcel/>
+    2.18
+    <fcel/>
+    2.52
+    <fcel/>
+    0.71
+    <fcel/>
+    1.15
+    <fcel/>
+    3.03
+    <fcel/>
+    4.67
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    TabNet
+    <fcel/>
+    0.42
+    <fcel/>
+    0.29
+    <fcel/>
+    2.67
+    <fcel/>
+    5.12
+    <fcel/>
+    0.15
+    <fcel/>
+    1.21
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    Tabtransformer
+    <fcel/>
+    0.43
+    <fcel/>
+    0.29
+    <fcel/>
+    2.70
+    <fcel/>
+    5.18
+    <fcel/>
+    0.15
+    <fcel/>
+    1.23
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    SAINT-s
+    <fcel/>
+    0.32
+    <fcel/>
+    0.10
+    <fcel/>
+    0.81
+    <fcel/>
+    0.68
+    <fcel/>
+    0.21
+    <fcel/>
+    0.16
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    SAINT-i
+    <fcel/>
+    0.28
+    <fcel/>
+    0.13
+    <fcel/>
+    1.04
+    <fcel/>
+    0.58
+    <fcel/>
+    0.14
+    <fcel/>
+    0.20
+    <fcel/>
+    0.00
+    <nl/>
+    <rhed/>
+    SAINT
+    <fcel/>
+    0.21
+    <fcel/>
+    0.12
+    <fcel/>
+    0.91
+    <fcel/>
+    0.52
+    <fcel/>
+    0.29
+    <fcel/>
+    0.40
+    <fcel/>
+    0.00
+    <nl/>
+  </table>
+  <heading level="2">
+    <location value="90"/>
+    <location value="255"/>
+    <location value="191"/>
+    <location value="261"/>
+    E.1 Pre-training Ablations
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="268"/>
+    <location value="423"/>
+    <location value="302"/>
+    In Table 9, we study various configurations of pre-training components. We perform 3 primary studies: we vary (1) projection head, (2) pre-training loss, and (3) data augmentation method. Note, the final result in all 3 studies refers to the same experiment (hence the row is repeated), which is the final chosen configuration for our model. In addition to the table, in Figure 8, we study the connection between the temperature τ and the type of projection head.
+  </text>
+  <table>
+    <location value="141"/>
+    <location value="340"/>
+    <location value="370"/>
+    <location value="442"/>
+    <caption>
+      <location value="140"/>
+      <location value="315"/>
+      <location value="372"/>
+      <location value="339"/>
+      Table 9: Ablation studies on the pre-training pipeline of SAINT. We break down the effect of the projection head, pre-training loss, and augmentation method. We report average AUC (in %) over 14 datasets for the case where only 50 points in the dataset are labeled.
+    </caption>
+    <ched/>
+    Study
+    <ched/>
+    Variation
+    <ched/>
+    SAINT-s
+    <ched/>
+    SAINT-i
+    <ched/>
+    SAINT
+    <nl/>
+    <fcel/>
+    1
+    <fcel/>
+    no proj. head weight sharing head w. diff proj. head
+    <fcel/>
+    84.26
+    <fcel/>
+    83.56
+    <fcel/>
+    84.90
+    <nl/>
+    <ucel/>
+    <ecel/>
+    <fcel/>
+    85.31
+    <fcel/>
+    85.20
+    <fcel/>
+    86.89
+    <nl/>
+    <ucel/>
+    <ecel/>
+    <fcel/>
+    86.02
+    <fcel/>
+    85.26
+    <fcel/>
+    86.96
+    <nl/>
+    <fcel/>
+    2
+    <fcel/>
+    no pre-training contrastive denoising cosine similarity
+    <fcel/>
+    85.14
+    <fcel/>
+    83.93
+    <fcel/>
+    85.78
+    <nl/>
+    <ucel/>
+    <ecel/>
+    <fcel/>
+    85.40
+    <fcel/>
+    84.42
+    <fcel/>
+    85.58
+    <nl/>
+    <ucel/>
+    <ecel/>
+    <fcel/>
+    84.74
+    <fcel/>
+    84.93
+    <fcel/>
+    86.21
+    <nl/>
+    <ucel/>
+    <ecel/>
+    <fcel/>
+    85.03
+    <fcel/>
+    84.35
+    <fcel/>
+    85.70
+    <nl/>
+    <ucel/>
+    <fcel/>
+    contra. + denois.
+    <fcel/>
+    86.02
+    <fcel/>
+    85.26
+    <fcel/>
+    86.96
+    <nl/>
+    <fcel/>
+    3
+    <fcel/>
+    CutMix mixup CutMix +
+    <fcel/>
+    82.80
+    <fcel/>
+    84.61
+    <fcel/>
+    85.37
+    <nl/>
+    <ucel/>
+    <ecel/>
+    <fcel/>
+    86.01
+    <fcel/>
+    84.41
+    <fcel/>
+    86.45
+    <nl/>
+    <ucel/>
+    <fcel/>
+    mixup
+    <fcel/>
+    86.02
+    <fcel/>
+    85.26
+    <fcel/>
+    86.96
+    <nl/>
+  </table>
+  <text>
+    <location value="90"/>
+    <location value="454"/>
+    <location value="423"/>
+    <location value="467"/>
+    Effect of projection heads: As described in Section 4, we use two different projection heads, g1(·) and g2(·), to project the contextual representations to lower dimensions and then compute contrastive
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    16
+  </page_footer>
+  <page_break/>
+  <picture>
+    <location value="92"/>
+    <location value="47"/>
+    <location value="420"/>
+    <location value="160"/>
+    <text>
+      <location value="119"/>
+      <location value="149"/>
+      <location value="127"/>
+      <location value="152"/>
+      0.0
+    </text>
+    <text>
+      <location value="145"/>
+      <location value="149"/>
+      <location value="153"/>
+      <location value="152"/>
+      0.2
+    </text>
+    <text>
+      <location value="171"/>
+      <location value="149"/>
+      <location value="180"/>
+      <location value="152"/>
+      0.4
+    </text>
+    <text>
+      <location value="197"/>
+      <location value="149"/>
+      <location value="206"/>
+      <location value="152"/>
+      0.6
+    </text>
+    <text>
+      <location value="224"/>
+      <location value="149"/>
+      <location value="232"/>
+      <location value="152"/>
+      0.8
+    </text>
+    <text>
+      <location value="153"/>
+      <location value="155"/>
+      <location value="211"/>
+      <location value="160"/>
+      % of missing data
+    </text>
+    <text>
+      <location value="102"/>
+      <location value="144"/>
+      <location value="114"/>
+      <location value="148"/>
+      0.70
+    </text>
+    <text>
+      <location value="102"/>
+      <location value="123"/>
+      <location value="114"/>
+      <location value="127"/>
+      0.75
+    </text>
+    <text>
+      <location value="102"/>
+      <location value="102"/>
+      <location value="114"/>
+      <location value="106"/>
+      0.80
+    </text>
+    <text>
+      <location value="102"/>
+      <location value="81"/>
+      <location value="114"/>
+      <location value="85"/>
+      0.85
+    </text>
+    <text>
+      <location value="102"/>
+      <location value="60"/>
+      <location value="114"/>
+      <location value="64"/>
+      0.90
+    </text>
+    <text>
+      <location value="93"/>
+      <location value="78"/>
+      <location value="100"/>
+      <location value="117"/>
+      AUROC(mean)
+    </text>
+    <text>
+      <location value="144"/>
+      <location value="112"/>
+      <location value="163"/>
+      <location value="116"/>
+      Model
+    </text>
+    <text>
+      <location value="144"/>
+      <location value="120"/>
+      <location value="165"/>
+      <location value="124"/>
+      SAINT
+    </text>
+    <text>
+      <location value="144"/>
+      <location value="128"/>
+      <location value="170"/>
+      <location value="132"/>
+      SAINT-i
+    </text>
+    <text>
+      <location value="144"/>
+      <location value="136"/>
+      <location value="171"/>
+      <location value="140"/>
+      SAINT-s
+    </text>
+    <text>
+      <location value="306"/>
+      <location value="149"/>
+      <location value="314"/>
+      <location value="152"/>
+      0.2
+    </text>
+    <text>
+      <location value="335"/>
+      <location value="149"/>
+      <location value="344"/>
+      <location value="152"/>
+      0.4
+    </text>
+    <text>
+      <location value="365"/>
+      <location value="149"/>
+      <location value="373"/>
+      <location value="152"/>
+      0.6
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="149"/>
+      <location value="403"/>
+      <location value="152"/>
+      0.8
+    </text>
+    <text>
+      <location value="330"/>
+      <location value="155"/>
+      <location value="379"/>
+      <location value="160"/>
+      % of noisy data
+    </text>
+    <text>
+      <location value="274"/>
+      <location value="128"/>
+      <location value="286"/>
+      <location value="132"/>
+      0.89
+    </text>
+    <text>
+      <location value="274"/>
+      <location value="108"/>
+      <location value="286"/>
+      <location value="112"/>
+      0.90
+    </text>
+    <text>
+      <location value="274"/>
+      <location value="87"/>
+      <location value="286"/>
+      <location value="91"/>
+      0.91
+    </text>
+    <text>
+      <location value="274"/>
+      <location value="67"/>
+      <location value="286"/>
+      <location value="71"/>
+      0.92
+    </text>
+    <text>
+      <location value="265"/>
+      <location value="78"/>
+      <location value="272"/>
+      <location value="117"/>
+      AUROC(mean)
+    </text>
+    <text>
+      <location value="316"/>
+      <location value="112"/>
+      <location value="335"/>
+      <location value="116"/>
+      Model
+    </text>
+    <text>
+      <location value="317"/>
+      <location value="120"/>
+      <location value="338"/>
+      <location value="124"/>
+      SAINT
+    </text>
+    <text>
+      <location value="317"/>
+      <location value="128"/>
+      <location value="342"/>
+      <location value="132"/>
+      SAINT-i
+    </text>
+    <text>
+      <location value="317"/>
+      <location value="136"/>
+      <location value="343"/>
+      <location value="140"/>
+      SAINT-s
+    </text>
+  </picture>
+  <list>
+    <ldiv/>
+    <location value="90"/>
+    <location value="167"/>
+    <location value="249"/>
+    <location value="178"/>
+    <![CDATA[(a) Trendlines of mean AUROC of SAINT's variants with varying % of missing data.]]>
+    <ldiv/>
+    <location value="262"/>
+    <location value="167"/>
+    <location value="422"/>
+    <location value="178"/>
+    <![CDATA[(b) Trendlines of mean AUROC of SAINT's variants with varying % of noisy data.]]>
+  </list>
+  <picture>
+    <location value="91"/>
+    <location value="199"/>
+    <location value="420"/>
+    <location value="288"/>
+    <caption>
+      <location value="153"/>
+      <location value="184"/>
+      <location value="359"/>
+      <location value="190"/>
+      <![CDATA[Figure 6: Robustness of SAINT's variants to data corruptions.]]>
+    </caption>
+    <text>
+      <location value="101"/>
+      <location value="227"/>
+      <location value="108"/>
+      <location value="231"/>
+      0.8
+    </text>
+    <text>
+      <location value="101"/>
+      <location value="216"/>
+      <location value="108"/>
+      <location value="219"/>
+      0.9
+    </text>
+    <text>
+      <location value="93"/>
+      <location value="200"/>
+      <location value="99"/>
+      <location value="237"/>
+      AUROC (mean)
+    </text>
+    <text>
+      <location value="136"/>
+      <location value="201"/>
+      <location value="184"/>
+      <location value="205"/>
+      dataset = income
+    </text>
+    <text>
+      <location value="244"/>
+      <location value="201"/>
+      <location value="287"/>
+      <location value="205"/>
+      dataset = htru2
+    </text>
+    <text>
+      <location value="349"/>
+      <location value="233"/>
+      <location value="358"/>
+      <location value="236"/>
+      100
+    </text>
+    <text>
+      <location value="388"/>
+      <location value="233"/>
+      <location value="398"/>
+      <location value="236"/>
+      200
+    </text>
+    <text>
+      <location value="357"/>
+      <location value="238"/>
+      <location value="384"/>
+      <location value="242"/>
+      batchsize
+    </text>
+    <text>
+      <location value="346"/>
+      <location value="201"/>
+      <location value="395"/>
+      <location value="206"/>
+      dataset = qsarbio
+    </text>
+    <text>
+      <location value="138"/>
+      <location value="277"/>
+      <location value="147"/>
+      <location value="281"/>
+      100
+    </text>
+    <text>
+      <location value="177"/>
+      <location value="277"/>
+      <location value="187"/>
+      <location value="281"/>
+      200
+    </text>
+    <text>
+      <location value="146"/>
+      <location value="283"/>
+      <location value="173"/>
+      <location value="287"/>
+      batchsize
+    </text>
+    <text>
+      <location value="101"/>
+      <location value="272"/>
+      <location value="108"/>
+      <location value="276"/>
+      0.8
+    </text>
+    <text>
+      <location value="101"/>
+      <location value="260"/>
+      <location value="108"/>
+      <location value="264"/>
+      0.9
+    </text>
+    <text>
+      <location value="93"/>
+      <location value="245"/>
+      <location value="99"/>
+      <location value="282"/>
+      AUROC (mean)
+    </text>
+    <text>
+      <location value="132"/>
+      <location value="246"/>
+      <location value="188"/>
+      <location value="251"/>
+      dataset = philippine
+    </text>
+    <text>
+      <location value="244"/>
+      <location value="277"/>
+      <location value="253"/>
+      <location value="281"/>
+      100
+    </text>
+    <text>
+      <location value="283"/>
+      <location value="277"/>
+      <location value="292"/>
+      <location value="281"/>
+      200
+    </text>
+    <text>
+      <location value="252"/>
+      <location value="283"/>
+      <location value="279"/>
+      <location value="287"/>
+      batchsize
+    </text>
+    <text>
+      <location value="236"/>
+      <location value="246"/>
+      <location value="295"/>
+      <location value="251"/>
+      dataset = arrhythmia
+    </text>
+    <text>
+      <location value="368"/>
+      <location value="258"/>
+      <location value="386"/>
+      <location value="261"/>
+      Model
+    </text>
+    <text>
+      <location value="369"/>
+      <location value="265"/>
+      <location value="388"/>
+      <location value="268"/>
+      SAINT
+    </text>
+    <text>
+      <location value="369"/>
+      <location value="272"/>
+      <location value="392"/>
+      <location value="276"/>
+      SAINT-i
+    </text>
+    <text>
+      <location value="369"/>
+      <location value="279"/>
+      <location value="392"/>
+      <location value="283"/>
+      SAINT-s
+    </text>
+  </picture>
+  <text>
+    <location value="98"/>
+    <location value="296"/>
+    <location value="414"/>
+    <location value="302"/>
+    Figure 7: Trend lines of AUROC with varying training batch size. Results shown for 5 datasets
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="318"/>
+    <location value="422"/>
+    <location value="338"/>
+    losses. We study three different options for the heads: (1) distinct projection heads (2) heads with weight sharing, and (3) no projection heads at all. Table 9 shows that using distinct projection heads performs best.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="342"/>
+    <location value="422"/>
+    <location value="369"/>
+    <![CDATA[Varying pre-training loss: We train SAINT's variants with different loss functions, as shown in Study 2 of Table 9. We try denoising and contrastive losses, in addition to a cosine similarity loss on positive pairs (inspired by [6, 12]). The combination of contrastive and denoising consistently yields the best results in all SAINT variants.]]>
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="374"/>
+    <location value="422"/>
+    <location value="401"/>
+    Varying the pre-training augmentations: We also try to understand how important it is to use CutMix and mixup to generate augmented embeddings in the pre-training pipeline. We tinker with various configurations in Study 3 of Table 9, and we observe that using these two augmentations in unison results in the best performance across all SAINT variants.
+  </text>
+  <picture>
+    <location value="92"/>
+    <location value="411"/>
+    <location value="416"/>
+    <location value="452"/>
+    <caption>
+      <location value="170"/>
+      <location value="459"/>
+      <location value="342"/>
+      <location value="465"/>
+      Figure 8: Temperature and Projection head ablation
+    </caption>
+    <text>
+      <location value="151"/>
+      <location value="442"/>
+      <location value="159"/>
+      <location value="445"/>
+      0.5
+    </text>
+    <text>
+      <location value="190"/>
+      <location value="442"/>
+      <location value="197"/>
+      <location value="445"/>
+      1.0
+    </text>
+    <text>
+      <location value="133"/>
+      <location value="447"/>
+      <location value="182"/>
+      <location value="452"/>
+      Temperature, tau
+    </text>
+    <text>
+      <location value="101"/>
+      <location value="432"/>
+      <location value="115"/>
+      <location value="435"/>
+      0.825
+    </text>
+    <text>
+      <location value="101"/>
+      <location value="424"/>
+      <location value="115"/>
+      <location value="428"/>
+      0.850
+    </text>
+    <text>
+      <location value="93"/>
+      <location value="411"/>
+      <location value="99"/>
+      <location value="448"/>
+      AUROC (mean)
+    </text>
+    <text>
+      <location value="119"/>
+      <location value="414"/>
+      <location value="149"/>
+      <location value="419"/>
+      Projection
+    </text>
+    <text>
+      <location value="149"/>
+      <location value="419"/>
+      <location value="153"/>
+      <location value="419"/>
+      _
+    </text>
+    <text>
+      <location value="153"/>
+      <location value="414"/>
+      <location value="195"/>
+      <location value="418"/>
+      head = nohead
+    </text>
+    <text>
+      <location value="239"/>
+      <location value="442"/>
+      <location value="246"/>
+      <location value="445"/>
+      0.5
+    </text>
+    <text>
+      <location value="277"/>
+      <location value="442"/>
+      <location value="284"/>
+      <location value="445"/>
+      1.0
+    </text>
+    <text>
+      <location value="220"/>
+      <location value="447"/>
+      <location value="269"/>
+      <location value="452"/>
+      Temperature, tau
+    </text>
+    <text>
+      <location value="212"/>
+      <location value="414"/>
+      <location value="241"/>
+      <location value="419"/>
+      Projection
+    </text>
+    <text>
+      <location value="241"/>
+      <location value="419"/>
+      <location value="245"/>
+      <location value="419"/>
+      _
+    </text>
+    <text>
+      <location value="245"/>
+      <location value="414"/>
+      <location value="278"/>
+      <location value="418"/>
+      head = diff
+    </text>
+    <text>
+      <location value="326"/>
+      <location value="442"/>
+      <location value="333"/>
+      <location value="445"/>
+      0.5
+    </text>
+    <text>
+      <location value="364"/>
+      <location value="442"/>
+      <location value="371"/>
+      <location value="445"/>
+      1.0
+    </text>
+    <text>
+      <location value="307"/>
+      <location value="447"/>
+      <location value="356"/>
+      <location value="452"/>
+      Temperature, tau
+    </text>
+    <text>
+      <location value="297"/>
+      <location value="414"/>
+      <location value="326"/>
+      <location value="419"/>
+      Projection
+    </text>
+    <text>
+      <location value="326"/>
+      <location value="419"/>
+      <location value="330"/>
+      <location value="419"/>
+      _
+    </text>
+    <text>
+      <location value="330"/>
+      <location value="414"/>
+      <location value="366"/>
+      <location value="418"/>
+      head = same
+    </text>
+    <text>
+      <location value="391"/>
+      <location value="418"/>
+      <location value="408"/>
+      <location value="422"/>
+      Model
+    </text>
+    <text>
+      <location value="392"/>
+      <location value="426"/>
+      <location value="411"/>
+      <location value="429"/>
+      SAINT
+    </text>
+    <text>
+      <location value="392"/>
+      <location value="433"/>
+      <location value="415"/>
+      <location value="436"/>
+      SAINT-i
+    </text>
+    <text>
+      <location value="392"/>
+      <location value="440"/>
+      <location value="415"/>
+      <location value="444"/>
+      SAINT-s
+    </text>
+  </picture>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    17
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="90"/>
+    <location value="48"/>
+    <location value="243"/>
+    <location value="55"/>
+    F Additional interpretability plots
+  </heading>
+  <text>
+    <location value="90"/>
+    <location value="64"/>
+    <location value="423"/>
+    <location value="83"/>
+    In Figure 9a, we show a self-attention plot for the SAINT-s variant (with L = 1) on MNIST. The self-attention in one stage SAINT-s model behaves similar to a one stage SAINT model. However, when there are more stages, the attention in the last stage is not quite as interpretible.
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="88"/>
+    <location value="423"/>
+    <location value="129"/>
+    In Figure 9b, we show the intersample attention between a batch of points from different classes in SAINT model on the Volkert dataset. Similarly in Figure 9c, we show intersample attention in the SAINT-i variant on the same batch of points from the Volkert dataset. As mentioned in the main body, the intersample behaviour is not quite as sparse as that of MNIST. We hypothesize that the sparsity of the intersample attention layer depends on how separable the classes in the dataset are. (Volkert is a harder dataset than MNIST).
+  </text>
+  <text>
+    <location value="90"/>
+    <location value="134"/>
+    <location value="423"/>
+    <location value="147"/>
+    In Figure 10, we show the t-SNE plots on value vectors for SAINT and SAINT-i variants on Volkert. Unlike MNIST, all the classes are attended to equally.
+  </text>
+  <picture>
+    <location value="91"/>
+    <location value="155"/>
+    <location value="191"/>
+    <location value="231"/>
+    <caption>
+      <location value="90"/>
+      <location value="243"/>
+      <location value="191"/>
+      <location value="255"/>
+      (a) Self-attn. in 1 layered SAINT-s on MNIST dataset
+    </caption>
+  </picture>
+  <picture>
+    <location value="200"/>
+    <location value="155"/>
+    <location value="305"/>
+    <location value="237"/>
+    <caption>
+      <location value="199"/>
+      <location value="243"/>
+      <location value="306"/>
+      <location value="255"/>
+      (b) Intersample attn. in SAINT in Volkert dataset
+    </caption>
+    <text>
+      <location value="213"/>
+      <location value="229"/>
+      <location value="303"/>
+      <location value="232"/>
+      0 0 1 1 2 2 3 4 4 5 5 6 6 7 7 8 8 9 9
+    </text>
+    <text>
+      <location value="243"/>
+      <location value="233"/>
+      <location value="273"/>
+      <location value="237"/>
+      Attended to
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="156"/>
+      <location value="210"/>
+      <location value="159"/>
+      0
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="160"/>
+      <location value="210"/>
+      <location value="163"/>
+      0
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="164"/>
+      <location value="210"/>
+      <location value="167"/>
+      1
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="168"/>
+      <location value="210"/>
+      <location value="171"/>
+      1
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="171"/>
+      <location value="210"/>
+      <location value="174"/>
+      2
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="175"/>
+      <location value="210"/>
+      <location value="178"/>
+      2
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="179"/>
+      <location value="210"/>
+      <location value="182"/>
+      3
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="183"/>
+      <location value="210"/>
+      <location value="186"/>
+      4
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="186"/>
+      <location value="210"/>
+      <location value="189"/>
+      4
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="190"/>
+      <location value="210"/>
+      <location value="193"/>
+      5
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="194"/>
+      <location value="210"/>
+      <location value="197"/>
+      5
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="198"/>
+      <location value="210"/>
+      <location value="201"/>
+      6
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="201"/>
+      <location value="210"/>
+      <location value="205"/>
+      6
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="205"/>
+      <location value="210"/>
+      <location value="208"/>
+      7
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="209"/>
+      <location value="210"/>
+      <location value="212"/>
+      7
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="213"/>
+      <location value="210"/>
+      <location value="216"/>
+      8
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="216"/>
+      <location value="210"/>
+      <location value="220"/>
+      8
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="220"/>
+      <location value="210"/>
+      <location value="223"/>
+      9
+    </text>
+    <text>
+      <location value="208"/>
+      <location value="224"/>
+      <location value="210"/>
+      <location value="227"/>
+      9
+    </text>
+    <text>
+      <location value="201"/>
+      <location value="168"/>
+      <location value="207"/>
+      <location value="216"/>
+      Points in batch (Labels)
+    </text>
+  </picture>
+  <picture>
+    <location value="315"/>
+    <location value="155"/>
+    <location value="421"/>
+    <location value="237"/>
+    <text>
+      <location value="329"/>
+      <location value="229"/>
+      <location value="419"/>
+      <location value="232"/>
+      0 0 1 1 2 2 3 4 4 5 5 6 6 7 7 8 8 9 9
+    </text>
+    <text>
+      <location value="359"/>
+      <location value="233"/>
+      <location value="389"/>
+      <location value="237"/>
+      Attended to
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="156"/>
+      <location value="326"/>
+      <location value="159"/>
+      0
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="160"/>
+      <location value="326"/>
+      <location value="163"/>
+      0
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="164"/>
+      <location value="326"/>
+      <location value="167"/>
+      1
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="168"/>
+      <location value="326"/>
+      <location value="171"/>
+      1
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="171"/>
+      <location value="326"/>
+      <location value="174"/>
+      2
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="175"/>
+      <location value="326"/>
+      <location value="178"/>
+      2
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="179"/>
+      <location value="326"/>
+      <location value="182"/>
+      3
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="183"/>
+      <location value="326"/>
+      <location value="186"/>
+      4
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="186"/>
+      <location value="326"/>
+      <location value="189"/>
+      4
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="190"/>
+      <location value="326"/>
+      <location value="193"/>
+      5
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="194"/>
+      <location value="326"/>
+      <location value="197"/>
+      5
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="198"/>
+      <location value="326"/>
+      <location value="201"/>
+      6
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="201"/>
+      <location value="326"/>
+      <location value="205"/>
+      6
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="205"/>
+      <location value="326"/>
+      <location value="208"/>
+      7
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="209"/>
+      <location value="326"/>
+      <location value="212"/>
+      7
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="213"/>
+      <location value="326"/>
+      <location value="216"/>
+      8
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="216"/>
+      <location value="326"/>
+      <location value="220"/>
+      8
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="220"/>
+      <location value="326"/>
+      <location value="223"/>
+      9
+    </text>
+    <text>
+      <location value="324"/>
+      <location value="224"/>
+      <location value="326"/>
+      <location value="227"/>
+      9
+    </text>
+    <text>
+      <location value="317"/>
+      <location value="168"/>
+      <location value="323"/>
+      <location value="216"/>
+      Points in batch (Labels)
+    </text>
+  </picture>
+  <list>
+    <ldiv/>
+    <location value="315"/>
+    <location value="243"/>
+    <location value="422"/>
+    <location value="255"/>
+    (c) Intersample attn. in SAINT-i in Volkert dataset
+  </list>
+  <picture>
+    <location value="105"/>
+    <location value="285"/>
+    <location value="405"/>
+    <location value="348"/>
+    <caption>
+      <location value="90"/>
+      <location value="261"/>
+      <location value="422"/>
+      <location value="272"/>
+      Figure 9: Visual representations of various attention mechanisms. (a) Self-attention in SAINT-s on MNIST (b,c) Intersample attention in SAINT and SAINT-i on the Volkert dataset.
+    </caption>
+    <text>
+      <location value="125"/>
+      <location value="343"/>
+      <location value="127"/>
+      <location value="345"/>
+      15
+    </text>
+    <text>
+      <location value="140"/>
+      <location value="343"/>
+      <location value="142"/>
+      <location value="345"/>
+      10
+    </text>
+    <text>
+      <location value="156"/>
+      <location value="343"/>
+      <location value="157"/>
+      <location value="345"/>
+      5
+    </text>
+    <text>
+      <location value="170"/>
+      <location value="343"/>
+      <location value="172"/>
+      <location value="345"/>
+      0
+    </text>
+    <text>
+      <location value="186"/>
+      <location value="343"/>
+      <location value="187"/>
+      <location value="345"/>
+      5
+    </text>
+    <text>
+      <location value="200"/>
+      <location value="343"/>
+      <location value="203"/>
+      <location value="345"/>
+      10
+    </text>
+    <text>
+      <location value="216"/>
+      <location value="343"/>
+      <location value="218"/>
+      <location value="345"/>
+      15
+    </text>
+    <text>
+      <location value="168"/>
+      <location value="346"/>
+      <location value="177"/>
+      <location value="347"/>
+      TSNE1
+    </text>
+    <text>
+      <location value="112"/>
+      <location value="339"/>
+      <location value="116"/>
+      <location value="340"/>
+      10.0
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="332"/>
+      <location value="116"/>
+      <location value="334"/>
+      7.5
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="326"/>
+      <location value="116"/>
+      <location value="327"/>
+      5.0
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="319"/>
+      <location value="116"/>
+      <location value="321"/>
+      2.5
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="313"/>
+      <location value="116"/>
+      <location value="314"/>
+      0.0
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="306"/>
+      <location value="116"/>
+      <location value="308"/>
+      2.5
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="300"/>
+      <location value="116"/>
+      <location value="301"/>
+      5.0
+    </text>
+    <text>
+      <location value="113"/>
+      <location value="293"/>
+      <location value="116"/>
+      <location value="295"/>
+      7.5
+    </text>
+    <text>
+      <location value="112"/>
+      <location value="287"/>
+      <location value="116"/>
+      <location value="288"/>
+      10.0
+    </text>
+    <text>
+      <location value="106"/>
+      <location value="311"/>
+      <location value="108"/>
+      <location value="318"/>
+      TSNE2
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="290"/>
+      <location value="251"/>
+      <location value="292"/>
+      labels
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="294"/>
+      <location value="244"/>
+      <location value="296"/>
+      0
+    </text>
+    <text>
+      <location value="243"/>
+      <location value="298"/>
+      <location value="244"/>
+      <location value="300"/>
+      1
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="303"/>
+      <location value="244"/>
+      <location value="305"/>
+      2
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="307"/>
+      <location value="244"/>
+      <location value="309"/>
+      3
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="312"/>
+      <location value="244"/>
+      <location value="314"/>
+      4
+    </text>
+    <text>
+      <location value="243"/>
+      <location value="316"/>
+      <location value="244"/>
+      <location value="318"/>
+      5
+    </text>
+    <text>
+      <location value="243"/>
+      <location value="321"/>
+      <location value="244"/>
+      <location value="323"/>
+      6
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="325"/>
+      <location value="244"/>
+      <location value="327"/>
+      7
+    </text>
+    <text>
+      <location value="243"/>
+      <location value="329"/>
+      <location value="244"/>
+      <location value="331"/>
+      8
+    </text>
+    <text>
+      <location value="242"/>
+      <location value="334"/>
+      <location value="244"/>
+      <location value="336"/>
+      9
+    </text>
+    <text>
+      <location value="271"/>
+      <location value="343"/>
+      <location value="273"/>
+      <location value="345"/>
+      15
+    </text>
+    <text>
+      <location value="288"/>
+      <location value="343"/>
+      <location value="291"/>
+      <location value="345"/>
+      10
+    </text>
+    <text>
+      <location value="306"/>
+      <location value="343"/>
+      <location value="307"/>
+      <location value="345"/>
+      5
+    </text>
+    <text>
+      <location value="323"/>
+      <location value="343"/>
+      <location value="324"/>
+      <location value="345"/>
+      0
+    </text>
+    <text>
+      <location value="340"/>
+      <location value="343"/>
+      <location value="341"/>
+      <location value="345"/>
+      5
+    </text>
+    <text>
+      <location value="357"/>
+      <location value="343"/>
+      <location value="359"/>
+      <location value="345"/>
+      10
+    </text>
+    <text>
+      <location value="374"/>
+      <location value="343"/>
+      <location value="377"/>
+      <location value="345"/>
+      15
+    </text>
+    <text>
+      <location value="318"/>
+      <location value="346"/>
+      <location value="327"/>
+      <location value="347"/>
+      TSNE1
+    </text>
+    <text>
+      <location value="263"/>
+      <location value="338"/>
+      <location value="265"/>
+      <location value="339"/>
+      10
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="326"/>
+      <location value="265"/>
+      <location value="327"/>
+      5
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="314"/>
+      <location value="265"/>
+      <location value="316"/>
+      0
+    </text>
+    <text>
+      <location value="264"/>
+      <location value="302"/>
+      <location value="265"/>
+      <location value="304"/>
+      5
+    </text>
+    <text>
+      <location value="263"/>
+      <location value="291"/>
+      <location value="265"/>
+      <location value="292"/>
+      10
+    </text>
+    <text>
+      <location value="257"/>
+      <location value="310"/>
+      <location value="259"/>
+      <location value="318"/>
+      TSNE2
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="289"/>
+      <location value="402"/>
+      <location value="291"/>
+      labels
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="293"/>
+      <location value="395"/>
+      <location value="295"/>
+      0
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="298"/>
+      <location value="395"/>
+      <location value="300"/>
+      1
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="302"/>
+      <location value="395"/>
+      <location value="304"/>
+      2
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="307"/>
+      <location value="395"/>
+      <location value="309"/>
+      3
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="311"/>
+      <location value="395"/>
+      <location value="313"/>
+      4
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="316"/>
+      <location value="395"/>
+      <location value="318"/>
+      5
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="320"/>
+      <location value="395"/>
+      <location value="322"/>
+      6
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="325"/>
+      <location value="395"/>
+      <location value="327"/>
+      7
+    </text>
+    <text>
+      <location value="394"/>
+      <location value="329"/>
+      <location value="395"/>
+      <location value="331"/>
+      8
+    </text>
+    <text>
+      <location value="393"/>
+      <location value="334"/>
+      <location value="395"/>
+      <location value="336"/>
+      9
+    </text>
+    <text>
+      <location value="386"/>
+      <location value="298"/>
+      <location value="387"/>
+      <location value="299"/>
+      e
+    </text>
+  </picture>
+  <text>
+    <location value="90"/>
+    <location value="352"/>
+    <location value="423"/>
+    <location value="370"/>
+    Figure 10: A t-SNE visualization of value vectors in intersample attention layers of SAINT (left) and SAINT-i (right) on the Volkert dataset. We plot 3000 points in each figure, with classes uniformly represented. Unlike MNIST, all classes are uniformly attended to in this dataset.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="252"/>
+    <location value="481"/>
+    <location value="260"/>
+    <location value="486"/>
+    18
+  </page_footer>
+</doclang>

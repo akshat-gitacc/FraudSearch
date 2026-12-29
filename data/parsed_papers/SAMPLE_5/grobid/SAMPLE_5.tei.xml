@@ -1,0 +1,1455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-Training</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability status="unknown"><licence/></availability>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author>
+							<persName><forename type="first">Gowthami</forename><surname>Somepalli</surname></persName>
+							<email>gowthami@umd.edu</email>
+							<affiliation key="aff0">
+								<orgName type="department">Department of Computer Science</orgName>
+								<orgName type="institution">University of Maryland</orgName>
+								<address>
+									<settlement>College Park</settlement>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Micah</forename><surname>Goldblum</surname></persName>
+							<email>goldblum@umd.edu</email>
+							<affiliation key="aff1">
+								<orgName type="department">Department of Computer Science</orgName>
+								<orgName type="institution">University of Maryland</orgName>
+								<address>
+									<settlement>College Park</settlement>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Avi</forename><surname>Schwarzschild</surname></persName>
+							<affiliation key="aff2">
+								<orgName type="department">Department of Mathematics</orgName>
+								<orgName type="institution">University of Maryland</orgName>
+								<address>
+									<settlement>College Park</settlement>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Bayan</forename><surname>Bruss</surname></persName>
+							<email>bayan.bruss@capitalone.com</email>
+						</author>
+						<author>
+							<persName><forename type="first">Tom</forename><surname>Goldstein</surname></persName>
+							<email>tomg@umd.edu</email>
+							<affiliation key="aff3">
+								<orgName type="department">Department of Computer Science</orgName>
+								<orgName type="institution">University of Maryland</orgName>
+								<address>
+									<settlement>College Park</settlement>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-Training</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date/>
+						</imprint>
+					</monogr>
+					<idno type="MD5">397DF4225DF047F4FE0E2D278021862D</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-12-29T13:51+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision">0.9.1</label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=true, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Tabular data underpins numerous high-impact applications of machine learning from fraud detection to genomics and healthcare. Classical approaches to solving tabular problems, such as gradient boosting and random forests, are widely used by practitioners. However, recent deep learning methods have achieved a degree of performance competitive with popular techniques. We devise a hybrid deep learning approach to solving tabular data problems. Our method, SAINT, performs attention over both rows and columns, and it includes an enhanced embedding method. We also study a new contrastive self-supervised pre-training method for use when labels are scarce. SAINT consistently improves performance over previous deep learning methods, and it even outperforms gradient boosting methods, including XGBoost, CatBoost, and LightGBM, on average over a variety of benchmark tasks.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1">Introduction</head><p>While machine learning for image and language processing has seen major advances over the last decade, many critical industries, including financial services, health care, and logistics, rely heavily on data in structured table format. Tabular data is unique in several ways that have prevented it from benefiting from the impressive success of deep learning in vision and language. First, tabular data often contain heterogeneous features that represent a mixture of continuous, categorical, and ordinal values, and these values can be independent or correlated. Second, there is no inherent positional information in tabular data, meaning that the order of columns is arbitrary. This differs from text, where tokens are always discrete, and ordering impacts semantic meaning. It also differs from images, where pixels are typically continuous, and nearby pixels are correlated. Tabular models must handle features from multiple discrete and continuous distributions, and they must discover correlations without relying on the positional information. Sufficiently powerful deep learning systems for tabular data have the potential to improve performance beyond what is achieved by classical methods, like linear classifiers and random forests. Furthermore, without performant deep learning models for tabular data, we lack the ability to exploit compositionality, end-to-end multi-task models, fusion with multiple modalities (e.g. image and text), and representation learning.</p><p>We introduce SAINT, the Self-Attention and Intersample Attention Transformer, a specialized architecture for learning with tabular data. SAINT leverages several mechanisms to overcome the difficulties of training on tabular data. SAINT projects all features -categorical and continuousinto a combined dense vector space. These projected values are passed as tokens into a transformer encoder which uses attention in the following two ways. First, there is "self-attention," which attends to individual features within each data sample. Second, we propose a novel "intersample attention," which enhances the classification of a row (i.e., a data sample) by relating it to other rows in the table. Intersample attention is akin to a nearest-neighbor classification, where the distance metric is learned end-to-end rather than fixed. In addition to this hybrid attention mechanism, we also leverage self-supervised contrastive pre-training to boost performance for semi-supervised problems.</p><p>We provide comparisons of SAINT to a wide variety of deep tabular architectures and commonly used tree-based methods using a diverse battery of datasets. We observe that SAINT, on average, outperforms all other methods on supervised and semi-supervised tasks. More importantly, SAINT often out-performs boosted trees (including XGBoost <ref type="bibr" target="#b3">[4]</ref>, CatBoost <ref type="bibr" target="#b9">[10]</ref>, and LightGBM <ref type="bibr" target="#b21">[22]</ref>), which have long been an industry favorite for complex tabular datasets. Finally, we visualize the attention matrices produced by our models to gain insights into how they behave.</p><p>2 Related Work Classical Models The most widely adopted approaches for supervised and semi-supervised learning on tabular datasets eschew neural models due to their black-box nature and high compute requirements. When one has reasonable expectations of linear relationships, a variety of modeling approaches are available <ref type="bibr" target="#b27">[28,</ref><ref type="bibr" target="#b36">37,</ref><ref type="bibr" target="#b43">44,</ref><ref type="bibr" target="#b44">45]</ref>. In more complex settings, non-parametric tree-based models are used. Commonly used tools such as XGBoost <ref type="bibr" target="#b3">[4]</ref>, CatBoost <ref type="bibr" target="#b9">[10]</ref>, and LightGBM <ref type="bibr" target="#b21">[22]</ref> provide several benefits such as interpretability, the ability to handle a variety of feature types including null values, as well as performance in both high and low data regimes.</p><p>Deep Tabular Models While classical methods are still the industry favorite, some recent work brings deep learning to the tabular domain. For example, TabNet <ref type="bibr" target="#b0">[1]</ref> uses neural networks to mimic decision trees by placing importance on only a few features at each layer. The attention layers in that model do not use the regular dot-product self-attention common in transformer-based models, rather there is a type of sparse layer that allows only certain features to pass through. Yoon et al. <ref type="bibr" target="#b48">[49]</ref> propose VIME, which employs MLPs in a technique for pre-training based on denoising. TABERT <ref type="bibr" target="#b47">[48]</ref>, a more elaborate neural approach inspired by the large language transformer model BERT <ref type="bibr" target="#b8">[9]</ref>, is trained on semi-structured test data to perform language-specific tasks. Several other studies utilize tabular data, but their problem settings are outside of our scope <ref type="bibr" target="#b2">[3,</ref><ref type="bibr" target="#b20">21,</ref><ref type="bibr" target="#b30">31,</ref><ref type="bibr" target="#b31">32,</ref><ref type="bibr" target="#b34">35]</ref>.</p><p>Transformer models for more general tabular data include TabTransformer <ref type="bibr" target="#b17">[18]</ref>, which uses a transformer encoder to learn contextual embeddings only on categorical features. The continuous features are concatenated to the embedded features and fed to an MLP. The main issue with this model is that continuous data do not go through the self-attention block. That means any information about correlations between categorical and continuous features is lost. In our model, we address that issue by projecting continuous features and categorical features to the higher dimensional embedding space and passing them both through the transformer blocks. In addition, we propose a new type of attention to explicitly allow data points to attend to each other to get better representations.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Axial Attention</head><p>Ho et al. <ref type="bibr" target="#b16">[17]</ref> are the first to propose row and column attention in the context of localized attention in 2-dimensional inputs (like images) in their Axial Transformer. This is where for a given pixel, the attention is computed only on the pixels that are on the same row and column, rather than using all the pixels in the image. The MSA Transformer <ref type="bibr" target="#b32">[33]</ref> extends this work to protein sequences and applies both column and row attention across similar rows (tied row attention). TABBIE <ref type="bibr" target="#b19">[20]</ref> is an adaptation of axial attention that applies self-attention to rows and columns separately, then averages the representations and passes them as input to the next layer. In all these works, different features from the same data point communicate with each other and with the same feature from a whole batch of data. Our approach, intersample attention, is hierarchical in nature; first features of a given data point interact with each other, then data points interact with each other using entire rows/samples.</p><p>In a similar vein, Graph Attention Networks (GAT) <ref type="bibr" target="#b41">[42]</ref> seek to compute attention over neighbors on a graph, thereby learning which neighbor's information is most relevant to a given node's prediction. One way to view our intersample attention is as a GAT on a complete graph where all tabular rows are connected to all other rows. Yang et al. <ref type="bibr" target="#b46">[47]</ref> explore hierarchical attention for the task of document classification where attention is computed between words in a given sentence and then between the sentences, but they did not attempt to compute the attention between entire documents themselves.</p><p>Self-Supervised Learning Self-supervision via a 'pretext task' on unlabeled data coupled with finetuning on labeled data is widely used for improving model performance in language and computer vision. Some of the tasks previously used for self-supervision on tabular data include masking, denoising, and replaced token detection. Masking (or Masked Language Modeling(MLM)) is when individual features are masked and the model's objective is to impute their value <ref type="bibr" target="#b0">[1,</ref><ref type="bibr" target="#b17">18,</ref><ref type="bibr" target="#b31">32]</ref>. Denoising injects various types of noise into the data, and the objective there is to recover the original values <ref type="bibr" target="#b42">[43,</ref><ref type="bibr" target="#b48">49]</ref>. Replaced token detection (RTD) inserts random values into a given feature vector and seeks to detect the location of these replacements <ref type="bibr" target="#b17">[18,</ref><ref type="bibr" target="#b19">20]</ref>. Contrastive pre-training, where the distance between two views of the same point is minimized while maximizing the distance between two different points <ref type="bibr" target="#b4">[5,</ref><ref type="bibr" target="#b11">12,</ref><ref type="bibr" target="#b14">15]</ref>, is another pretext task that applies to tabular data. In this paper, to the best of our knowledge, we are the first to adopt contrastive learning for tabular data. We couple this strategy with denoising to perform pre-training on a plethora of datasets with varied volumes of labeled data, and we show that our method outperforms traditional boosting methods.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3">Self-Attention and Intersample Attention Transformer (SAINT)</head><p>(a) Mixup in latent space InfoNCE loss CutMix in real space Contrastive Stack of MLPs, one for each feature except for CLS MSE/CE Denoising SELF SUPERVISED PRE-TRAINING SUPERVISED / FINETUNING (b) Multi-Head Self-Attention Add &amp; Norm Multi-Head Intersample Attention FeedForward Add &amp; Norm Add &amp; Norm FeedForward Add &amp; Norm Self-Attention block Intersample Attention block Embedded inputs of a batch Contextual representations of a batch Projection Head Projection Head Embedding layer SAINT MLP on ..</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Cross-Entropy (Classification)/ MSE (Regression)</head><p>Embedding layer SAINT Figure <ref type="figure">1</ref>: The SAINT architecture, including pre-training and training pipelines. (a) Inspired by <ref type="bibr" target="#b40">[41]</ref>, we use L layers with 2 attention blocks each, one self-attention block, and one of our novel intersample attention blocks that computes attention across samples (see Section 3.2). (b) For pre-training, we minimize contrastive and denoising losses between a given data point and its views generated by CutMix and mixup (Section 4). During finetuning/regular training, data passes through an embedding layer and then the SAINT model. We take the contextual embeddings from SAINT and pass only the embedding correspond to the CLS token through an MLP to obtain the final prediction.</p><p>In this section, we introduce our model, Self-Attention and Intersample Attention Transformer (SAINT), and explain in detail its various components.</p><p>Suppose D = {x i , y i } m i=1 is a tabular dataset with m points, where each x i is an n-dimensional feature vector, and y i is a label or target variable. Similar to BERT <ref type="bibr" target="#b8">[9]</ref>, we append a [CLS] token with a learned embedding to each data sample. Let</p><formula xml:id="formula_0">x i = [[CLS], f {1} i , f {2} i , .., f {n} i</formula><p>] be a single data-point with categorical or continuous features f {j} i , and let E be the embedding layer that embeds each feature into a d-dimensional space. Note that E may use different embedding functions for different features. For a given x i ∈ R (n+1) , we get E(x i ) ∈ R (n+1)×d .</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Encoding the Data</head><p>In language models, all tokens are embedded using the same procedure. However, in the tabular domain, different features can come from distinct distributions, necessitating a heterogeneous embedding approach. Note that tabular data can contain multiple categorical features which may use the same set of tokens. Unless it is known that common tokens possess identical relationships within multiple columns, it is important to embed these columns independently. Unlike the embedding of TabTransformer <ref type="bibr" target="#b17">[18]</ref>, which uses attention to embed only categorical features, we propose also projecting continuous features into a d-dimensional space before passing their embedding through the transformer encoder. To this end, we use a separate single fully-connected layer with a ReLU nonlinearity for each continuous feature, thus projecting the 1-dimensional input into d-dimensional space. With this simple trick alone, we significantly improve the performance of the TabTransformer model as discussed in Section 5.1. An additional discussion concerning positional encodings can be found in Appendix C.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.1">Architecture</head><p>SAINT is inspired by the transformer encoder of Vaswani et al. <ref type="bibr" target="#b40">[41]</ref>, designed for natural language, where the model takes in a sequence of feature embeddings and outputs contextual representations of the same dimension. A graphical overview of SAINT is presented in Figure <ref type="figure">1(a)</ref>.</p><p>SAINT is composed of a stack of L identical stages. Each stage consists of one self-attention transformer block and one intersample attention transformer block. The self-attention transformer block is identical to the encoder from <ref type="bibr" target="#b40">[41]</ref>. It has a multi-head self-attention layer (MSA) (with h heads), followed by two fully-connected feed-forward (FF) layers with a GELU non-linearity <ref type="bibr" target="#b15">[16]</ref>. Each layer has a skip connection <ref type="bibr" target="#b13">[14]</ref> and layer normalization (LN) <ref type="bibr" target="#b1">[2]</ref>. The intersample attention transformer block is similar to the self-attention transformer block, except that the self-attention layer is replaced by an intersample attention layer (MISA). The details of the intersample attention layer are presented in the following subsection.</p><p>The SAINT pipeline, with a single stage (L = 1) and a batch of b inputs, is described by the following equations. We denote multi-head self-attention by MSA, multi-head intersample attention by MISA, feed-forward layers by FF, and layer norm by LN:</p><formula xml:id="formula_1">z (1) i = LN(MSA(E(x i ))) + E(x i ) z (2) i = LN(FF 1 (z (<label>1</label></formula><formula xml:id="formula_2">) i )) + z (1) i (<label>1</label></formula><formula xml:id="formula_3">)</formula><formula xml:id="formula_4">z (3) i = LN(MISA({z (<label>2</label></formula><formula xml:id="formula_5">) i } b i=1 )) + z<label>(2)</label></formula><formula xml:id="formula_6">i r i = LN(FF 2 (z<label>(3)</label></formula><formula xml:id="formula_7">i )) + z<label>(3)</label></formula><formula xml:id="formula_8">i<label>(2)</label></formula><p>where r i is SAINT's contextual representation output corresponding to data point x i . This contextual embedding can be used in downstream tasks such as self-supervision or classification.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.2">Intersample attention</head><p>We introduce intersample attention (a type of row attention) where the attention is computed across different data points (rows of a tabular data matrix) in a given batch rather than just the features of a single data point. Specifically, we concatenated the embeddings of each feature for a single data point, then compute attention over samples (rather than features). This enables us to improve the representation of a given point by inspecting other points. When a feature is missing or noisy in one row, intersample attention enables SAINT to borrow the corresponding features from other similar data samples in the batch.</p><p>An illustration of how intersample attention is performed in a single head is shown in Figure <ref type="figure" target="#fig_0">2</ref> and the pseudo-code is presented in Algorithm 1. Unlike the row attention used in <ref type="bibr" target="#b6">[7,</ref><ref type="bibr" target="#b16">17,</ref><ref type="bibr" target="#b19">20,</ref><ref type="bibr" target="#b32">33]</ref>, intersample attention allows all features from different samples to communicate with each other. In our experiments, we show that this ability boosts performance appreciably. In the multi-head case, instead of projecting q, k, v to a given dimension d, we project them to d/h where h is the number of heads. Then we concatenate all the updated value vectors, v i , to get back a vector of length d. Algorithm 1 PyTorch-style pseudo-code for intersample attention. For simplicity, we describe just one head and assume the value vector dimension is same as the input embedding dimension.</p><p># b : batch size , n : number of features , d : embedding dimension # W_q , W_k , W_v are weight matrices of dimension dxd # mm : matrix -matrix m ultipl icatio n def self_a ttenti on ( x ): # x is bxnxd q , k , v = mm ( W_q , x ) , mm ( W_k , x ) , mm ( W_v , x ) #q ,k , v are bxnxd attn = softmax ( mm (q , np . transpose (k , (0 , 2 , 1)))/ sqrt ( d )) # bxnxn out = mm ( attn , v ) # out is bxnxd return out def i n t e r s a m p l e _ a t t e n t i o n ( x ): # x is bxnxd b ,n , d = x . shape # as mentioned above x = reshape (x , (1 ,b , n * d )) # reshape x to 1 xbx ( n * d ) x = se lf_att ention ( x ) # the output x is 1 xbx ( n * d ) out = reshape (x ,( b ,n , d )) # out is bxnxd return out</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4">Pre-training &amp; Finetuning</head><p>Contrastive learning, in which models are pre-trained to be invariant to reordering, cropping, or other label-preserving "views" of the data <ref type="bibr" target="#b4">[5,</ref><ref type="bibr" target="#b11">12,</ref><ref type="bibr" target="#b14">15,</ref><ref type="bibr" target="#b31">32,</ref><ref type="bibr" target="#b42">43]</ref>, is a powerful tool in the vision and language domains that has never (to our knowledge) been applied to tabular data. We present a contrastive pipeline for tabular data, a visual description of which is shown in Figure <ref type="figure">1</ref>. Existing self-supervised objectives for tabular data include denoising <ref type="bibr" target="#b42">[43]</ref>, a variation of which was used by VIME <ref type="bibr" target="#b48">[49]</ref>, masking, and replaced token detection as used by TabTransformer <ref type="bibr" target="#b17">[18]</ref>. We find that, while these methods are effective, superior results are achieved by contrastive learning.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Generating augmentations</head><p>Standard contrastive methods in vision craft different "views" of images using crops and flips. It is difficult to craft invariance transforms for tabular data. The authors of VIME <ref type="bibr" target="#b48">[49]</ref> use mixup in the non-embedded space as a data augmentation method, but this is limited to continuous data. We instead use CutMix <ref type="bibr" target="#b49">[50]</ref> to augment samples in the input space and we use mixup <ref type="bibr" target="#b50">[51]</ref> in the embedding space. These two augmentations combined yield a challenging and effective self-supervision task. Assume that only l of m data points are labeled. We denote the embedding layer by E, the SAINT network by S, and 2 projection heads as g 1 (•) and g 2 (•). The CutMix augmentation probability is denoted p cutmix and the mixup parameter is α. Given point x i , the original embedding is p i = E(x i ), while the augmented representation is generated as follows:</p><formula xml:id="formula_9">x i = x i m + x a (1 -m) CutMix in raw data space (<label>3</label></formula><formula xml:id="formula_10">) p i = α * E(x i ) + (1 -α) * E(x b ) mixup in embedding space (<label>4</label></formula><formula xml:id="formula_11">)</formula><p>where x a , x b are random samples from the current batch, x b is the CutMix version of x b , m is the binary mask vector sampled from a Bernoulli distribution with probability p cutmix , and α is the mixup parameter. Note that we first obtain a CutMix version of every data point in a batch by randomly selecting a partner to mix with. We then embed the samples and choose new partners before performing mixup.</p><p>SAINT and projection heads Now that we have both the clean p i and mixed p i embeddings, we pass them through SAINT, then through two projection heads, each consisting of an MLP with one hidden layer and a ReLU. The use of a projection head to reduce dimensionality before computing contrastive loss is common in vision <ref type="bibr" target="#b4">[5,</ref><ref type="bibr" target="#b11">12,</ref><ref type="bibr" target="#b14">15]</ref> and indeed also improves results on tabular data. Ablation studies and further discussion are available in Appendix E.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Loss functions</head><p>We consider two losses for the pre-training phase. (i) The first is a contrastive loss that pushes the latent representations of two views of the same data point (z i and z i ) close together and encourages different points (z i and z j , i = j) to lie far apart. For this, we borrow the InfoNCE loss from metric-learning works <ref type="bibr" target="#b4">[5,</ref><ref type="bibr" target="#b29">30,</ref><ref type="bibr" target="#b35">36,</ref><ref type="bibr" target="#b45">46]</ref>; (ii) The second loss comes from a denoising task.</p><p>For denoising, we try to predict the original data sample from a noisy view. Formally, we are given r i and we reconstruct the inputs as x i to minimize the difference between the original and the reconstruction.The combined pre-training loss is:</p><formula xml:id="formula_12">L pre-training = - m i=1 log exp(z i • z i /τ ) m k=1 exp(z i • z k /τ ) Contrastive Loss +λ pt m i=1 n j=1 [L j (MLP j (r i ), x i )] Denoising Loss (<label>5</label></formula><formula xml:id="formula_13">)</formula><p>where</p><formula xml:id="formula_14">r i = S(p i ), r i = S(p i ), z i = g 1 (r i ), z i = g 2 (r i</formula><p>). L j is cross-entropy loss or mean squared error depending on the j th feature being categorical or continuous. Each MLP j is a single hidden layer perceptron with a ReLU non-linearity. There are n in number, one for each input feature. λ pt is a hyper-parameter and τ is temperature parameter and both of these are tuned using validation data.</p><p>Finetuning Once SAINT is pre-trained on all unlabeled data, we finetune the model on the target prediction task using the l labeled samples. The pipeline of this step is shown in Figure <ref type="figure">1(b)</ref>. For a given point x i , we learn the contextual embedding r i . For the final prediction step, we pass the embedding corresponding only to the [CLS] token through a simple MLP with a single hidden layer with ReLU activation to get the final output. We evaluate cross-entropy loss on the outputs for classification tasks and mean squared error for regression tasks.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5">Experimental Evaluation</head><p>We evaluate SAINT on 16 tabular datasets. In this section, we discuss variants of SAINT and evaluate them in both supervised and semi-supervised scenarios. We also analyze each component of SAINT and perform ablation studies to understand the importance of each component in the model. Using visualization, we interpret the behavior of attention maps. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Datasets</head><p>We evaluate SAINT on 14 binary classification tasks and 2 multiclass classification tasks. These datasets were chosen because they were previously used to evaluate competing methods <ref type="bibr" target="#b0">[1,</ref><ref type="bibr" target="#b17">18,</ref><ref type="bibr" target="#b48">49]</ref>. They are also diverse; the datasets range in size from 200 to 495,141 samples, and from 8 to 784 features, with both categorical and continuous features. Some datasets are missing data while some are complete and some are well-balanced while others have highly skewed class distributions. Each of these datasets is publicly available from either UCI<ref type="foot" target="#foot_1">foot_1</ref> or AutoML. <ref type="foot" target="#foot_2">2</ref> Details of these datasets can be found in Appendix B. As the pre-processing step for each dataset, all the continuous features are Z-normalized, and all categorical features are label-encoded before the data is passed on to the embedding layer.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Model variants</head><p>The SAINT architecture discussed in the previous section has one self-attention transformer encoder block stacked with one intersample attention transformer encoder block in each stage. We also consider variants with just one of these blocks. SAINT-s variant has only self-attention, and SAINT-i has only intersample attention. SAINT-s is exactly the encoder from <ref type="bibr" target="#b40">[41]</ref> but applied to tabular data. See Table <ref type="table" target="#tab_0">1</ref> for an architectural comparison of these model variants.</p><p>Baselines We compare our model to traditional methods like logistic regression and random forests. We benchmark against the powerful boosting libraries XGBoost, LightGBM, and CatBoost. We also compare against deep learning methods, like multi-layer perceptrons, VIME, TabNet, and TabTransformer. For the methods that use unsupervised pre-training as a preprocessing step, we used Masked Language Modeling (MLM) for TabNet <ref type="bibr" target="#b8">[9]</ref>, and we use Replaced Token Detection (RTD) for TabTransformer <ref type="bibr" target="#b7">[8]</ref> as mentioned in the respective papers. For multi-layer perceptrons, we use denoising <ref type="bibr" target="#b42">[43]</ref> as suggested in VIME.</p><p>Metrics Since the majority of the tasks used in our analysis are binary classification, we use AUROC as the primary metric to measure performance. AUROC captures how well the model separates the two classes in the dataset. For the two multi-class datasets, Volkert and MNIST, we use the accuracy on the test set to compare performance.</p><p>Training We train all the models (including pre-training runs) using AdamW with β 1 = 0.9, β 2 = 0.999, decay = 0.01, and with a learning rate of 0.0001 with batches of size 256 (except for datasets with a large number of columns like MNIST and Arcene, for which we use smaller batch sizes). We split the data into 65%, 15%, and 25% for training, validation, and test splits, respectively. We vary the embedding size based on the number of features in the dataset. The exact configurations for each of the datasets are presented in Appendix C. We use CutMix mask parameter p cutmix = 0.3 and mixup parameter α = 0.2 for all the standard pre-training experiments. We use pre-training loss hyper-parameters λ pt = 10 and temperature τ = 0.7 for all settings.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.1">Results</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Supervised setting</head><p>In Table <ref type="table" target="#tab_1">2</ref>, we report results on 7 representative binary classification and 2 multiclass classification datasets, as well as the average performance across all 14 binary classification datasets. Note that each number reported in the Table <ref type="table" target="#tab_1">2</ref> is the mean from 5 trials with different seeds. In 13 out of 16 datasets, one of the SAINT variants outperforms all baseline models. In the remaining 3 datasets, our model's performance is very close to the best model. On average, SAINT variants each perform better than all baseline models by a significant margin, and SAINT performs even better than its two variants. For complete results from every dataset as well as details including standard error, see Appendix D.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Semi-supervised setting</head><p>We perform 3 sets of experiments with 50, 200, and 500 labeled data points (in each case the rest are unlabeled). See Table <ref type="table" target="#tab_2">3</ref> for numerical results. In all cases, the pre-trained SAINT model (with both self and intersample attention) performs the best. Interestingly, we note that when all the training data samples are labeled, pre-training does not contribute appreciably, hence the results with and without pre-training are fairly close.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Effect of embedding continuous features</head><p>To understand the effect of learning embeddings for continuous data, we perform a simple experiment with TabTransformer. We modify TabTransformer by embedding continuous features into d dimensions using a single layer ReLU MLP, just as they use on categorical features, and we pass the embedded features through the transformer block. We keep the entire architecture and all training hyper-parameters the same for both TabTransformer and its modified version. The average AUROC of the original TabTransformer is 89.38. Just by embedding the continuous features, the performance jumps to 91.72. This experiment shows that embedding the continuous data is important and can boost the performance of the model significantly. 78.13 83.89 86.20 91.06 LightGBM <ref type="bibr" target="#b21">[22]</ref> 78.69 85.60 87.94 90.13 CatBoost <ref type="bibr" target="#b9">[10]</ref> 84.08 88.08 88.84 90.73 MLP w. DAE <ref type="bibr" target="#b42">[43]</ref> 71.59 78.84 81.98 84.59 VIME <ref type="bibr" target="#b48">[49]</ref> 67.22 74.43 76.24 76.07 TabNet w. MLM <ref type="bibr" target="#b0">[1]</ref> 67.31 71.72 76.01 83.88 TabTransf. w. RTD <ref type="bibr" target="#b17">[18]</ref> 82.41 86.16 87.36 90.86 SAINT-s 85.14 87.32 88.89 92.59 SAINT-i 83.93 84.65 88.12 93.09 SAINT 85.78 87.66 89.12 93.13 SAINT-s + pre-training 85.92 87.94 89.19 92.64 SAINT-i + pre-training 84.88 88.41 88.77 93.02 SAINT+ pre-training 86.91 88.69 89.22 92.99</p><p>When to use intersample attention? From our experiments, we observe that SAINT-i consistently outperforms other variants whenever the number of features is large. In particular, whenever there are few training data points coupled with many features (which is common in biological datasets), SAINT-i outperforms SAINT-s significantly (see the "Arcene" and "Arrhythmia" results). Another advantage of using SAINT-i is that execution is fast compared to SAINT-s, despite the fact that the number of parameters of SAINT-i is much higher than that of SAINT-s (see Table <ref type="table" target="#tab_0">1</ref>).</p><p>How robust is SAINT to data corruptions?</p><p>We evaluate the robustness of SAINT variants by corrupting the training data. To simulate corruption, we apply CutMix, replacing 10% to 90% of the features with values of other randomly selected samples. The drop in the mean AUROC is quite minimal until 70% data corruption when the performance drops significantly. SAINT and SAINT-i models are comparatively more robust than SAINT-s. This shows that using row attention improves the model's robustness to noisy training data as we anticipated. However, we find the opposite trend when many features are missing in the training data. SAINT-s and SAINT are quite robust, and the drop in AUROC is not drastic even when 90% of the data is missing. This observation shows that SAINT is reliable for training on corrupted training data. The AUROC trend line plots for both the scenarios are shared in Appendix E.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Effect of batch size on intersample attention performance</head><p>As discussed in Section 3.2, attention is computed between batches of data points. We examine the impact of batch size using batches of size ranging from 32 to 256. We find that the variation in SAINT-i's performance is low and is comparable to that of SAINT-s, which has no intersample attention component. We present the plots in Appendix E.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.2">Interpreting attention</head><p>One advantage of using transformer-based models is that attention comes with some interpretability, in contrast, MLPs are hard to interpret. In particular, when we use only one transformer stage, the attention maps reveal which features and which data points are being used by the model to make decisions. We use MNIST data to examine how self-attention and intersample attention behave in our models. While MNIST is not a typical tabular dataset, it has the advantage that its features can be easily visualized as an image.  Figure <ref type="figure" target="#fig_1">3a</ref> depicts the attention on each of the pixels/features in a self-attention layer of SAINT. Without any explicit supervision, the model learns to focus on the foreground pixels, and we clearly see from the attention map which features are most important to the model. The self-attention plots of SAINT-s are similar (Appendix F).</p><p>Figures <ref type="figure" target="#fig_1">3b</ref> and <ref type="figure" target="#fig_1">3c</ref> depict a similar visualization on a batch of 20 points, 2 from each class in MNIST. Figure <ref type="figure" target="#fig_1">3b</ref> shows intersample attention in SAINT. This plot shows which samples attend to which other samples in the batch. Surprisingly, very few points in a batch receive attention. We hypothesize that the model focuses on a few points that are critical because they are particularly difficult to classify without making direct comparisons to exemplars in the batch. In Figure <ref type="figure" target="#fig_1">3c</ref>, we show the intersample attention plot from a SAINT-i model. The same sparse attention behaviour persists here too, but the points being attended to are different in this model. Interestingly, we find this behavior to be significantly different on the Volkert data, where a wide range of data becomes the focus of attention depending on the input. The intersample attention layer gets dense with the hardness (to classify) of the datasets. See Appendix F for additional MNIST and Volkert attention maps.</p><p>Figure <ref type="figure" target="#fig_2">4</ref> shows the behavior of attention at the dataset (rather than batch) level. We visualize a t-SNE <ref type="bibr" target="#b39">[40]</ref> embedding for value vectors generated in intersample attention layers, and we highlight the points that are most attended to in each batch. In Figure <ref type="figure" target="#fig_2">4</ref> (left), the value vectors and attention are computed on the output representations of a self-attention layer. In contrast, the value vectors and attention in Figure <ref type="figure" target="#fig_2">4</ref> (right) are computed on the embedding layer output, since the SAINT-i model does not use self-attention. In these two plots, the classes to which the model attends vary dramatically. Thus, the exact classes to which an attention head pays attention change with the architecture, but the trend of using a few classes as a 'pivot' seems to be prevalent in intersample attention heads. Additional analyses are presented in Appendix E.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="6">Discussion, Limitations, and Impact</head><p>We introduce intersample attention, contrastive pre-training, and an improved embedding strategy for tabular data. Even though tabular data is an extremely common data format used by institutions in various domains, deep learning methods are still lagging behind tree-based boosting methods in production. With SAINT, we show that neural models can often improve upon the performance of boosting methods across numerous datasets with varying characteristics.</p><p>SAINT offers improvements in a widely used domain, which is quite impactful. While our method performs well on the diverse tabular datasets studied here, real-world applications contain a broad range of datasets which may be highly noisy or imbalanced. Moreover, we have tuned SAINT for the settings in which we test it. Thus, we caution practitioners against assuming that what works on the benchmarks in this paper will work in their own setting.</p><p>the UCI archive. The Volkert data is available through AutoML. The MNIST data is available at the link provided <ref type="bibr" target="#b23">[24]</ref>. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data preprocessing</head><p>In each dataset, the categorical features are label encoded, and continuous features are z-normalized before passing them into the embedding layer. Each feature (or column) has a different missing value token to account for missing data. Additionally, individual datasets contain the following assumptions. In the Arcene, Arrhythmia, and KDD99 datasets, many features have identical values across samples (i.e. zero standard deviation), so we have removed these features. In the Forest dataset, following <ref type="bibr" target="#b0">[1]</ref>, we have considered only the top 2 classes as a binary classification problem.</p><p>For MNIST, we unravel each image into a vector of 784 features and consider each image as a single row. Since each feature is of same type in this dataset, we encode all the features into the same embedding space. To distinguish the features, we also use positional encodings in the encoding layer.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>C Complete training details</head><p>In each of our experiments, we use a single Nvidia GeForce RTX 2080Ti GPU. Individual training runs take between 5 minutes and 6 hours. In total, the experiments in this paper account for around 4 GPU days (including semi-supervised experiments and ablation studies).</p><p>For most of the datasets, we use embedding size d = 32. For MNIST, we use d = 12, for the Arrhythmia, Philippine, and Credit datasets we used d = 8, for Arcene we use d = 4. The variance in the embedding size is only due to the memory constraints of a single GPU. We used L = 6 layers in the SAINT-s variant for most of the datasets except for Arrhythmia, Philippine and Arcene, where we use L = 4 due to memory constraints. We use dropout of 0.1 in all attention layers. In feed-forward layers, use dropout of 0.1 in the SAINT-s variant, and we use 0.8 in SAINT-i and SAINT models. We use attention heads h = 8 in all datasets except Arrhythmia, Philippine, Credit, Arcene, and MNIST where we use h = 4 since we are using a lower embedding size. Inside the self-attention layer, the q, k, and v vectors are of dimension 16, and in the intersample attention layer, they are of size 64.</p><p>Other minor details are shared in the code.</p><p>Positional Encoding Transformers for vision and language typically employ positional encodings along with the patch/word embeddings to retain spatial information. These encodings are necessary when all features in a data point are of same type, hence these models use the same function to embed all inputs. This is not the case with most of the datasets used in this paper; each feature may be of a different type and thus possesses a unique embedding function. However, when we train the model on MNIST (treated as tabular data), positional encodings are used since all pixels are of the same type and share a single embedding function.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>D Additional results</head><p>Standard errors of datasets shown in main In Table <ref type="table" target="#tab_5">6</ref>, we include standard errors on AUROC scores across the various datasets shared in the main document. We see that Arrhythmia and Arcene have high standard error across all models which can be attributed to the size of the datasets (400 and 200 datapoints respectively). Boosting methods are more consistent than previous deep learning approaches, but SAINT's variants exhibit the same consistency as boosting methods.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Remaining datasets</head><p>In Table <ref type="table" target="#tab_6">7</ref>, we share the average AUROC scores over 5 runs for the remaining 7 binary classification datasets which are not shown in the main paper. In Table <ref type="table" target="#tab_7">8</ref>, we show the standard errors over these 7 datasets. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>E Additional analyses</head><p>Corrupted training data We show in Figure <ref type="figure">6</ref> how the mean AUROC varies as we vary the percentage of the training data that is corrupted. We consider 2 types of corruptions -missing data as shown in Figure <ref type="figure">6a</ref> and noisy data as shown in Figure <ref type="figure">6b</ref>. We observe that the SAINT model is quite robust across both variants, and the drop in performance is minimal until 70% of training data is corrupted. We also observe that the self-attention variant SAINT-s is more robust in the case of missing data, while the intersample attention variant SAINT-i is more robust in case of noisy data.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Effect of batch size on intersample attention performance (cont.)</head><p>As discussed in the main body, we examine the affect of batch size on different SAINT variants in Figure <ref type="figure">7</ref>. We pick 5 datasets with varying numbers of features and samples. In all cases, we see that the variance in AUROC is minimal when varying the batch size from 32 to 256. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>E.1 Pre-training Ablations</head><p>In Table <ref type="table" target="#tab_8">9</ref>, we study various configurations of pre-training components. We perform 3 primary studies: we vary (1) projection head, (2) pre-training loss, and (3) data augmentation method. Note, the final result in all 3 studies refers to the same experiment (hence the row is repeated), which is the final chosen configuration for our model. In addition to the table, in Figure <ref type="figure">8</ref>, we study the connection between the temperature τ and the type of projection head. </p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Figure 2 :</head><label>2</label><figDesc>Figure2: Intersample attention on a batch of 3 points. In this plot, d is the size of value vectors vi. See Section 3.2 for details.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Figure 3 :</head><label>3</label><figDesc>Figure 3: Visual representations of various attention mechanisms.</figDesc><graphic coords="9,169.32,131.35,58.11,58.11" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Figure 4 :</head><label>4</label><figDesc>Figure 4: A t-SNE visualization of value vectors in intersample attention layers of SAINT (left) and SAINTi (right). We plot 3500 points in each figure, with classes uniformly represented. In the left plot, we observe that the most attended classes are 1, 2, 3, and 8. But in the right plot, the most attended classes are 0, 2, 6, and 7.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0"><head>Table 1 :</head><label>1</label><figDesc>Configurations of SAINT.The number of stages is denoted by L, and the number of heads in each attention layer is represented by h. The parameter count is averaged over 14 datasets and is measured for batches of 32 inputs. Time measures the cost of 100 epochs of training plus inference on the best model, averaged over 14 datasets. See Appendix Section C for hardware specifications.</figDesc><table><row><cell>Model</cell><cell>Attention</cell><cell cols="3">L h Param ×1e6 Time (s)</cell></row><row><cell>SAINT-s</cell><cell>Self</cell><cell>6 8</cell><cell>91.6</cell><cell>1759</cell></row><row><cell cols="3">SAINT-i InterSample 1 8</cell><cell>352.7</cell><cell>123</cell></row><row><cell>SAINT</cell><cell>Both</cell><cell>1 8</cell><cell>347.3</cell><cell>144</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_1"><head>Table 2 :</head><label>2</label><figDesc>Mean AUROC scores (in %) for SAINT variants and competitors. Results are averaged over 5 trials and 14 binary classification datasets. The mean is over all 14 binary classification datasets. Baseline results are quoted from original papers when possible (denoted with *) and reproduced otherwise. We highlight best result in bold. Columns denoted by † are multi-class problems, and we report accuracy rather than AUC.</figDesc><table><row><cell cols="2">Dataset size 45,211</cell><cell>7,043</cell><cell>452</cell><cell>200</cell><cell>495,141</cell><cell>12,330</cell><cell>32,561</cell><cell>58,310</cell><cell>60,000</cell><cell></cell></row><row><cell>Feature size</cell><cell>16</cell><cell>20</cell><cell>226</cell><cell>783</cell><cell>49</cell><cell>17</cell><cell>14</cell><cell>147</cell><cell>784</cell><cell></cell></row><row><cell>Model \ Dataset</cell><cell>Bank</cell><cell cols="3">Blastchar Arrhythmia Arcene</cell><cell>Forest</cell><cell cols="5">Shoppers Income Volkert † MNIST † Mean</cell></row><row><cell>Logistic Reg.</cell><cell>90.73</cell><cell>82.34</cell><cell>86.22</cell><cell>91.59</cell><cell>84.79</cell><cell>87.03</cell><cell>92.12</cell><cell>53.87</cell><cell>89.89*</cell><cell>89.25</cell></row><row><cell>Random Forest</cell><cell>89.12</cell><cell>80.63</cell><cell>86.96</cell><cell>79.17</cell><cell>98.80</cell><cell>89.87</cell><cell>88.04</cell><cell>66.25</cell><cell>93.75</cell><cell>89.52</cell></row><row><cell>XGBoost [4]</cell><cell>92.96</cell><cell>81.78</cell><cell>81.98</cell><cell>81.41</cell><cell>95.53</cell><cell>92.51</cell><cell>92.31</cell><cell>68.95</cell><cell>94.13*</cell><cell>91.06</cell></row><row><cell>LightGBM [22]</cell><cell>93.39</cell><cell>83.17</cell><cell>88.73</cell><cell>81.05</cell><cell>93.29</cell><cell>93.20</cell><cell>92.57</cell><cell>67.91</cell><cell>95.2</cell><cell>90.13</cell></row><row><cell>CatBoost [10]</cell><cell>90.47</cell><cell>84.77</cell><cell>87.91</cell><cell>82.48</cell><cell>85.36</cell><cell>93.12</cell><cell>90.80</cell><cell>66.37</cell><cell>96.6</cell><cell>90.73</cell></row><row><cell>MLP</cell><cell>91.47</cell><cell>59.63</cell><cell>58.82</cell><cell>90.26</cell><cell>96.81</cell><cell>84.71</cell><cell>92.08</cell><cell>63.02</cell><cell>93.87*</cell><cell>84.59</cell></row><row><cell>VIME [49]</cell><cell>76.64</cell><cell>50.08</cell><cell>65.3</cell><cell>61.03</cell><cell>75.06</cell><cell>74.37</cell><cell>88.98</cell><cell>64.28</cell><cell>95.77*</cell><cell>76.07</cell></row><row><cell>TabNet [1]</cell><cell>91.76</cell><cell>79.61</cell><cell>52.12</cell><cell>54.10</cell><cell>96.37</cell><cell>91.38</cell><cell>90.72</cell><cell>56.83</cell><cell>96.79</cell><cell>83.88</cell></row><row><cell>TabTransf. [18]</cell><cell>91.34</cell><cell>81.67</cell><cell>70.03</cell><cell>86.8</cell><cell>84.96</cell><cell>92.70*</cell><cell>90.60*</cell><cell>57.98</cell><cell>88.74</cell><cell>90.86</cell></row><row><cell>SAINT-s</cell><cell>93.61</cell><cell>84.91</cell><cell>93.46</cell><cell>86.88</cell><cell>99.67</cell><cell>92.92</cell><cell>91.79</cell><cell>62.91</cell><cell>90.52</cell><cell>92.59</cell></row><row><cell>SAINT-i</cell><cell>92.83</cell><cell>84.46</cell><cell>95.8</cell><cell>92.75</cell><cell>99.45</cell><cell>92.29</cell><cell>91.55</cell><cell>71.27</cell><cell>98.06</cell><cell>93.09</cell></row><row><cell>SAINT</cell><cell>93.3</cell><cell>84.67</cell><cell>94.18</cell><cell>91.04</cell><cell>99.7</cell><cell>93.06</cell><cell>91.67</cell><cell>70.12</cell><cell>97.67</cell><cell>93.13</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_2"><head>Table 3 :</head><label>3</label><figDesc>Average AUROC scores (in %) across 14 datasets under semi-supervised scenarios. Columns vary by number of labeled training samples. The last column is a repetition of results from Table2.</figDesc><table><row><cell>Model \ # Labeled</cell><cell>50</cell><cell>200</cell><cell>500</cell><cell>All</cell></row><row><cell>Logistic Reg.</cell><cell cols="4">78.69 78.93 82.13 89.25</cell></row><row><cell>Random Forest</cell><cell cols="4">80.99 82.56 86.76 89.52</cell></row><row><cell>XGBoost [4]</cell><cell></cell><cell></cell><cell></cell><cell></cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_3"><head>Table 4 :</head><label>4</label><figDesc>We present statistics on 16 datasets we have used in this paper, 14 of which involve binary classification and 2 of which involve multiclass classification (10 classes).</figDesc><table><row><cell>Dataset</cell><cell>Task</cell><cell cols="7"># Features # Categorical # Continuous Dataset Size # Positives # of Neg. % of Positives</cell></row><row><cell>Income</cell><cell>Binary</cell><cell>14</cell><cell>8</cell><cell>6</cell><cell>32,561</cell><cell>7,841</cell><cell>24,720</cell><cell>24.08</cell></row><row><cell>Arcene</cell><cell>Binary</cell><cell>783</cell><cell>0</cell><cell>783</cell><cell>200</cell><cell>88</cell><cell>112</cell><cell>44.00</cell></row><row><cell>Arrhythmia</cell><cell>Binary</cell><cell>226</cell><cell>0</cell><cell>226</cell><cell>452</cell><cell>66</cell><cell>386</cell><cell>14.60</cell></row><row><cell>Bank</cell><cell>Binary</cell><cell>16</cell><cell>9</cell><cell>7</cell><cell>45,211</cell><cell>5,289</cell><cell>39,922</cell><cell>11.70</cell></row><row><cell>BlastChar</cell><cell>Binary</cell><cell>20</cell><cell>17</cell><cell>3</cell><cell>7,043</cell><cell>1,869</cell><cell>5,174</cell><cell>26.54</cell></row><row><cell>Credit</cell><cell>Binary</cell><cell>29</cell><cell>0</cell><cell>29</cell><cell>284,807</cell><cell>492</cell><cell>284,315</cell><cell>0.17</cell></row><row><cell>Forest</cell><cell>Binary</cell><cell>49</cell><cell>0</cell><cell>49</cell><cell>495,141</cell><cell>283,301</cell><cell>211,840</cell><cell>57.22</cell></row><row><cell>HTRU2</cell><cell>Binary</cell><cell>8</cell><cell>0</cell><cell>8</cell><cell>17,898</cell><cell>1,639</cell><cell>16,259</cell><cell>9.16</cell></row><row><cell>KDD99</cell><cell>Binary</cell><cell>39</cell><cell>3</cell><cell>36</cell><cell>494,021</cell><cell>97,278</cell><cell>396,743</cell><cell>19.69</cell></row><row><cell>Shoppers</cell><cell>Binary</cell><cell>17</cell><cell>2</cell><cell>15</cell><cell>12,330</cell><cell>1,908</cell><cell>10,422</cell><cell>15.47</cell></row><row><cell>Philippine</cell><cell>Binary</cell><cell>308</cell><cell>0</cell><cell>308</cell><cell>5,832</cell><cell>2,916</cell><cell>2,916</cell><cell>50.00</cell></row><row><cell>QSAR Bio</cell><cell>Binary</cell><cell>41</cell><cell>0</cell><cell>41</cell><cell>1,055</cell><cell>356</cell><cell>699</cell><cell>33.74</cell></row><row><cell>Shrutime</cell><cell>Binary</cell><cell>11</cell><cell>3</cell><cell>8</cell><cell>10,000</cell><cell>2,037</cell><cell>7,963</cell><cell>20.37</cell></row><row><cell>Spambase</cell><cell>Binary</cell><cell>57</cell><cell>0</cell><cell>57</cell><cell>4,601</cell><cell>1,813</cell><cell>2,788</cell><cell>39.40</cell></row><row><cell>Volkert</cell><cell>Multiclass (10)</cell><cell>147</cell><cell>0</cell><cell>147</cell><cell>58,310</cell><cell>-</cell><cell>-</cell><cell>-</cell></row><row><cell>MNIST</cell><cell>Multiclass (10)</cell><cell>784</cell><cell>784</cell><cell>0</cell><cell>60,000</cell><cell>-</cell><cell>-</cell><cell>-</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_4"><head>Table 5 :</head><label>5</label><figDesc>Dataset links</figDesc><table><row><cell>Dataset</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_5"><head>Table 6 :</head><label>6</label><figDesc>Std. errors on AUROC scores (in %) for SAINT variants and competitors. Computed over 5 runs. Columns denoted by † are multi-class problems, and we report standard errors (over 2 runs) on accuracy rather than AUC.</figDesc><table><row><cell>Model \ Dataset</cell><cell cols="9">Bank Blastchar Arrhythmia Arcene Forest Shoppers Income Volkert † MNIST †</cell></row><row><cell cols="2">Logistic Regression 0.25</cell><cell>0.20</cell><cell>2.92</cell><cell>2.43</cell><cell>0.11</cell><cell>0.41</cell><cell>6.34</cell><cell>1.33</cell><cell>3.19</cell></row><row><cell>RandomForest</cell><cell>0.27</cell><cell>0.70</cell><cell>1.51</cell><cell>3.29</cell><cell>0.01</cell><cell>0.60</cell><cell>0.30</cell><cell>1.27</cell><cell>4.59</cell></row><row><cell>XGBoost</cell><cell>0.15</cell><cell>0.34</cell><cell>3.03</cell><cell>1.91</cell><cell>0.01</cell><cell>0.50</cell><cell>0.15</cell><cell>0.51</cell><cell>1.98</cell></row><row><cell>LightGBM</cell><cell>0.21</cell><cell>0.34</cell><cell>1.98</cell><cell>1.11</cell><cell>0.01</cell><cell>0.48</cell><cell>0.13</cell><cell>0.64</cell><cell>3.78</cell></row><row><cell>CatBoost</cell><cell>0.17</cell><cell>0.19</cell><cell>2.60</cell><cell>1.62</cell><cell>0.01</cell><cell>0.41</cell><cell>0.15</cell><cell>1.17</cell><cell>1.66</cell></row><row><cell>MLP</cell><cell>0.21</cell><cell>0.32</cell><cell>2.76</cell><cell>3.46</cell><cell>0.68</cell><cell>0.60</cell><cell>2.74</cell><cell>1.56</cell><cell>3.74</cell></row><row><cell>VIME</cell><cell>2.03</cell><cell>0.26</cell><cell>2.14</cell><cell>3.45</cell><cell>6.91</cell><cell>2.74</cell><cell>5.10</cell><cell>6.67</cell><cell>8.15</cell></row><row><cell>TabNet</cell><cell>0.33</cell><cell>0.30</cell><cell>6.38</cell><cell>2.72</cell><cell>0.01</cell><cell>0.68</cell><cell>0.17</cell><cell>1.47</cell><cell>2.22</cell></row><row><cell>Tabtransformer</cell><cell>0.34</cell><cell>0.30</cell><cell>6.45</cell><cell>2.75</cell><cell>0.01</cell><cell>0.69</cell><cell>0.17</cell><cell>1.48</cell><cell>2.24</cell></row><row><cell>SAINT-s</cell><cell>0.15</cell><cell>0.39</cell><cell>1.49</cell><cell>2.07</cell><cell>0.00</cell><cell>0.33</cell><cell>0.24</cell><cell>0.49</cell><cell>1.71</cell></row><row><cell>SAINT-i</cell><cell>0.09</cell><cell>0.22</cell><cell>3.37</cell><cell>1.78</cell><cell>0.02</cell><cell>0.42</cell><cell>0.24</cell><cell>0.67</cell><cell>1.49</cell></row><row><cell>SAINT</cell><cell>0.09</cell><cell>0.28</cell><cell>1.94</cell><cell>1.41</cell><cell>0.01</cell><cell>0.30</cell><cell>0.27</cell><cell>0.58</cell><cell>1.13</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_6"><head>Table 7 :</head><label>7</label><figDesc>Average AUROC scores (in %) for SAINT variants and competitors on 7 the remaining binary classification datasets. Computed over 5 runs.</figDesc><table><row><cell>Model \Dataset</cell><cell cols="7">Credit HTRU2 QSAR Bio Shrutime Spambase Philippine KDD99</cell></row><row><cell cols="2">Logistic Regression 96.85</cell><cell>98.23</cell><cell>84.06</cell><cell>83.37</cell><cell>92.77</cell><cell>79.48</cell><cell>99.98</cell></row><row><cell>Random Forest</cell><cell>92.66</cell><cell>96.41</cell><cell>91.49</cell><cell>80.87</cell><cell>98.02</cell><cell>81.29</cell><cell>100.00</cell></row><row><cell>XGBoost</cell><cell>98.20</cell><cell>97.81</cell><cell>92.70</cell><cell>83.59</cell><cell>98.91</cell><cell>85.15</cell><cell>100.00</cell></row><row><cell>LightGBM</cell><cell>76.07</cell><cell>98.10</cell><cell>92.97</cell><cell>85.36</cell><cell>99.01</cell><cell>84.97</cell><cell>100.00</cell></row><row><cell>CatBoost</cell><cell>96.83</cell><cell>97.85</cell><cell>93.05</cell><cell>85.44</cell><cell>98.47</cell><cell>83.63</cell><cell>100.00</cell></row><row><cell>MLP</cell><cell>97.76</cell><cell>98.35</cell><cell>79.66</cell><cell>73.70</cell><cell>66.74</cell><cell>79.70</cell><cell>99.99</cell></row><row><cell>VIME</cell><cell>82.63</cell><cell>97.02</cell><cell>81.04</cell><cell>70.24</cell><cell>69.24</cell><cell>73.51</cell><cell>99.89</cell></row><row><cell>TabNet</cell><cell>95.24</cell><cell>97.58</cell><cell>67.55</cell><cell>75.24</cell><cell>97.93</cell><cell>74.21</cell><cell>100.00</cell></row><row><cell>Tab Transformer</cell><cell>97.31</cell><cell>96.56</cell><cell>91.80</cell><cell>85.60</cell><cell>98.50</cell><cell>83.40</cell><cell>100.00</cell></row><row><cell>SAINT-s</cell><cell>98.08</cell><cell>98.16</cell><cell>92.89</cell><cell>86.40</cell><cell>98.21</cell><cell>79.30</cell><cell>100.00</cell></row><row><cell>SAINT-i</cell><cell>98.12</cell><cell>98.36</cell><cell>93.48</cell><cell>85.68</cell><cell>98.40</cell><cell>80.08</cell><cell>100.00</cell></row><row><cell>SAINT</cell><cell>97.92</cell><cell>98.08</cell><cell>93.21</cell><cell>86.47</cell><cell>98.54</cell><cell>81.96</cell><cell>100.00</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_7"><head>Table 8 :</head><label>8</label><figDesc>Std. errors on AUROC (in %) scores for SAINT variants and competitors on the 7 remaining binary classification datasets. Computed over 5 runs.</figDesc><table><row><cell>Model \Dataset</cell><cell cols="7">Credit HTRU2 QSAR Bio Shrutime Spambase Philippine KDD99</cell></row><row><cell>Logistic Regression</cell><cell>0.61</cell><cell>0.26</cell><cell>0.70</cell><cell>0.53</cell><cell>0.12</cell><cell>0.09</cell><cell>0.00</cell></row><row><cell>RandomForest</cell><cell>0.87</cell><cell>0.25</cell><cell>0.80</cell><cell>0.38</cell><cell>0.27</cell><cell>0.09</cell><cell>0.00</cell></row><row><cell>XGBoost</cell><cell>0.38</cell><cell>0.10</cell><cell>0.45</cell><cell>0.39</cell><cell>0.08</cell><cell>0.09</cell><cell>0.00</cell></row><row><cell>LightGBM</cell><cell>0.72</cell><cell>0.13</cell><cell>0.67</cell><cell>0.58</cell><cell>0.05</cell><cell>0.14</cell><cell>0.00</cell></row><row><cell>CatBoost</cell><cell>0.31</cell><cell>0.23</cell><cell>0.79</cell><cell>0.41</cell><cell>0.11</cell><cell>0.31</cell><cell>0.00</cell></row><row><cell>MLP</cell><cell>0.71</cell><cell>0.31</cell><cell>1.00</cell><cell>1.65</cell><cell>0.15</cell><cell>0.84</cell><cell>0.00</cell></row><row><cell>VIME</cell><cell>2.18</cell><cell>2.52</cell><cell>0.71</cell><cell>1.15</cell><cell>3.03</cell><cell>4.67</cell><cell>0.00</cell></row><row><cell>TabNet</cell><cell>0.42</cell><cell>0.29</cell><cell>2.67</cell><cell>5.12</cell><cell>0.15</cell><cell>1.21</cell><cell>0.00</cell></row><row><cell>Tabtransformer</cell><cell>0.43</cell><cell>0.29</cell><cell>2.70</cell><cell>5.18</cell><cell>0.15</cell><cell>1.23</cell><cell>0.00</cell></row><row><cell>SAINT-s</cell><cell>0.32</cell><cell>0.10</cell><cell>0.81</cell><cell>0.68</cell><cell>0.21</cell><cell>0.16</cell><cell>0.00</cell></row><row><cell>SAINT-i</cell><cell>0.28</cell><cell>0.13</cell><cell>1.04</cell><cell>0.58</cell><cell>0.14</cell><cell>0.20</cell><cell>0.00</cell></row><row><cell>SAINT</cell><cell>0.21</cell><cell>0.12</cell><cell>0.91</cell><cell>0.52</cell><cell>0.29</cell><cell>0.40</cell><cell>0.00</cell></row></table></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_8"><head>Table 9 :</head><label>9</label><figDesc>Ablation studies on the pre-training pipeline of SAINT. We break down the effect of the projection head, pre-training loss, and augmentation method. We report average AUC (in %) over 14 datasets for the case where only 50 points in the dataset are labeled.</figDesc><table><row><cell>Study</cell><cell>Variation</cell><cell cols="3">SAINT-s SAINT-i SAINT</cell></row><row><cell></cell><cell>no proj. head</cell><cell>84.26</cell><cell>83.56</cell><cell>84.90</cell></row><row><cell>1</cell><cell>weight sharing head</cell><cell>85.31</cell><cell>85.20</cell><cell>86.89</cell></row><row><cell></cell><cell>w. diff proj. head</cell><cell>86.02</cell><cell>85.26</cell><cell>86.96</cell></row><row><cell></cell><cell>no pre-training</cell><cell>85.14</cell><cell>83.93</cell><cell>85.78</cell></row><row><cell></cell><cell>contrastive</cell><cell>85.40</cell><cell>84.42</cell><cell>85.58</cell></row><row><cell>2</cell><cell>denoising</cell><cell>84.74</cell><cell>84.93</cell><cell>86.21</cell></row><row><cell></cell><cell>cosine similarity</cell><cell>85.03</cell><cell>84.35</cell><cell>85.70</cell></row><row><cell></cell><cell>contra. + denois.</cell><cell>86.02</cell><cell>85.26</cell><cell>86.96</cell></row><row><cell></cell><cell>CutMix</cell><cell>82.80</cell><cell>84.61</cell><cell>85.37</cell></row><row><cell>3</cell><cell>mixup</cell><cell>86.01</cell><cell>84.41</cell><cell>86.45</cell></row><row><cell></cell><cell>CutMix + mixup</cell><cell>86.02</cell><cell>85.26</cell><cell>86.96</cell></row></table><note><p>Effect of projection heads: As described in Section 4, we use two different projection heads, g 1 (•) and g 2 (•), to project the contextual representations to lower dimensions and then compute contrastive</p></note></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" xml:id="foot_0"><p>Preprint. Under review.</p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="1" xml:id="foot_1"><p>http://archive.ics.uci.edu/ml/datasets.php</p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="2" xml:id="foot_2"><p>https://automl.chalearn.org/data</p></note>
+		</body>
+		<back>
+
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Download Link Income <ref type="url" target="https://www.kaggle.com/lodetomasi1995/income-classification">https://www.kaggle.com/lodetomasi1995/income-classification</ref> Arcene <ref type="url" target="https://archive.ics.uci.edu/ml/machine-learning-databases/arcene/">https://archive.ics.uci.edu/ml/machine-learning-databases/arcene/</ref> Arrhythmia <ref type="url" target="http://odds.cs.stonybrook.edu/arrhythmia-dataset/">http://odds.cs.stonybrook.edu/arrhythmia-dataset/</ref> Bank <ref type="url" target="https://archive.ics.uci.edu/ml/datasets/bank+marketing">https://archive.ics.uci.edu/ml/datasets/bank+marketing</ref> BlastChar <ref type="url" target="https://www.kaggle.com/blastchar/telco-customer-churn">https://www.kaggle.com/blastchar/telco-customer-churn</ref> Credit <ref type="url" target="https://www.kaggle.com/jacklizhi/creditcard">https://www.kaggle.com/jacklizhi/creditcard</ref> Forest <ref type="url" target="https://kdd.ics.uci.edu/databases/covertype">https://kdd.ics.uci.edu/databases/covertype</ref> HTRU2 <ref type="url" target="https://archive.ics.uci.edu/ml/datasets/HTRU2">https://archive.ics.uci.edu/ml/datasets/HTRU2</ref> KDD 99 <ref type="url" target="http://kdd.ics.uci.edu/databases/kddcup99">http://kdd.ics.uci.edu/databases/kddcup99</ref> Shoppers <ref type="url" target="https://archive.ics.uci.edu/ml/datasets/Online+Shoppers+Purchasing+Intention+Dataset">https://archive.ics.uci.edu/ml/datasets/Online+Shoppers+Purchasing+Intention+Dataset</ref> Philippine <ref type="url" target="http://automl.chalearn.org/data">http://automl.chalearn.org/data</ref> QSAR Bio <ref type="url" target="https://archive.ics.uci.edu/ml/datasets/QSAR+biodegradation">https://archive.ics.uci.edu/ml/datasets/QSAR+biodegradation</ref> Shrutime <ref type="url" target="https://www.kaggle.com/shrutimechlearn/churn-modelling">https://www.kaggle.com/shrutimechlearn/churn-modelling</ref> Spambase <ref type="url" target="https://archive.ics.uci.edu/ml/datasets/Spambase">https://archive.ics.uci.edu/ml/datasets/Spambase</ref> Volkert http://automl.chalearn.org/data MNIST <ref type="url" target="http://yann.lecun.com/exdb/mnist/">http://yann.lecun.com/exdb/mnist/</ref> </p></div>
+			</div>
+
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Appendix for SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-Training</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A Additional illustrations</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>LayerNorm + Residual</head><p>Figure <ref type="figure">5</ref>: An illustration of self-attention in a point x i . Inspired by Vaswani et al <ref type="bibr" target="#b40">[41]</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>B Datasets</head><p>Data sources For each dataset, details and download links are listed in Tables <ref type="table">4</ref> and <ref type="table">5</ref>. The 1995 Income Classification dataset is from a 2019 Kaggle competition and was made public without a license. The Arcene dataset, furnished by UCI <ref type="bibr" target="#b10">[11]</ref>, comprises anonymized patient records, where the goal is to classify entries as containing cancer patterns or normal patterns <ref type="bibr" target="#b12">[13]</ref>. The Arrhythmia dataset is made available by Stonybrook University <ref type="bibr" target="#b22">[23,</ref><ref type="bibr" target="#b24">25,</ref><ref type="bibr" target="#b38">39]</ref>. The Bank Marketing dataset is also compiled and organized by UCI and released for research use <ref type="bibr" target="#b28">[29]</ref>. The BlastChar dataset is fictitious, it is also part of a Kaggle competition and was originally generated by IBM <ref type="bibr" target="#b18">[19]</ref>. The Credit Card dataset is provided through another Kaggle competition under the CC0 license for public use. The Forest data is available through UCI and was originally donated to their archive from Colorado State University in Fort Collins. It is copyrighted by Jock A. Blackard and Colorado State University but available for unlimited use. The HTRU2 dataset is also available through the UCI archive and is available for research use <ref type="bibr" target="#b25">[26]</ref>. The KDD 99 data consists of digital connection data where the task is to classify connections as good or bad, thereby detecting intrusions <ref type="bibr" target="#b37">[38]</ref>. Online Shoppers data is available through UCI and is designed to capture the difference between the behavior of online shoppers who make a purchase and those who do not <ref type="bibr" target="#b33">[34]</ref>. The Philippine dataset is available through AutoML for research use and does not have a license. The QSAR data is also available through the UCI archive <ref type="bibr" target="#b26">[27]</ref>. The Shrutime consists of anonymized bank records that can be used to determine whether a customer closed their account at that bank. It is made available without a license for a Kaggle competition. The Spambase data was originally compiled by Hewlett-Packard and donated to  losses. We study three different options for the heads: (1) distinct projection heads (2) heads with weight sharing, and (3) no projection heads at all. Table <ref type="table">9</ref> shows that using distinct projection heads performs best.</p><p>Varying pre-training loss: We train SAINT's variants with different loss functions, as shown in Study 2 of Table <ref type="table">9</ref>. We try denoising and contrastive losses, in addition to a cosine similarity loss on positive pairs (inspired by <ref type="bibr" target="#b5">[6,</ref><ref type="bibr" target="#b11">12]</ref>). The combination of contrastive and denoising consistently yields the best results in all SAINT variants.</p><p>Varying the pre-training augmentations: We also try to understand how important it is to use CutMix and mixup to generate augmented embeddings in the pre-training pipeline. We tinker with various configurations in Study 3 of Table <ref type="table">9</ref>, and we observe that using these two augmentations in unison results in the best performance across all SAINT variants. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>F Additional interpretability plots</head><p>In Figure <ref type="figure" target="#fig_6">9a</ref>, we show a self-attention plot for the SAINT-s variant (with L = 1) on MNIST. The self-attention in one stage SAINT-s model behaves similar to a one stage SAINT model. However, when there are more stages, the attention in the last stage is not quite as interpretible.</p><p>In Figure <ref type="figure" target="#fig_6">9b</ref>, we show the intersample attention between a batch of points from different classes in SAINT model on the Volkert dataset. Similarly in Figure <ref type="figure" target="#fig_6">9c</ref>, we show intersample attention in the SAINT-i variant on the same batch of points from the Volkert dataset. As mentioned in the main body, the intersample behaviour is not quite as sparse as that of MNIST. We hypothesize that the sparsity of the intersample attention layer depends on how separable the classes in the dataset are.</p><p>(Volkert is a harder dataset than MNIST).</p><p>In Figure <ref type="figure" target="#fig_7">10</ref>, we show the t-SNE plots on value vectors for SAINT and SAINT-i variants on Volkert.</p><p>Unlike MNIST, all the classes are attended to equally.  </p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><figDesc>Trendlines of mean AUROC of SAINT's variants with varying % of missing data.Trendlines of mean AUROC of SAINT's variants with varying % of noisy data.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head>Figure 6 :Figure 7 :</head><label>67</label><figDesc>Robustness of SAINT's variants to data corruptions.Trend lines of AUROC with varying training batch size. Results shown for 5 datasets</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Figure 8 :</head><label>8</label><figDesc>Temperature and Projection head ablation</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><head>Figure 9 :</head><label>9</label><figDesc>Intersample attn. in SAINT-i in Volkert dataset Visual representations of various attention mechanisms. (a) Self-attention in SAINT-s on MNIST (b,c) Intersample attention in SAINT and SAINT-i on the Volkert dataset.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><head>Figure 10 :</head><label>10</label><figDesc>A t-SNE visualization of value vectors in intersample attention layers of SAINT (left) and SAINTi (right) on the Volkert dataset. We plot 3000 points in each figure, with classes uniformly represented. Unlike MNIST, all classes are uniformly attended to in this dataset.</figDesc></figure>
+			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<monogr>
+		<author>
+			<persName><forename type="first">O</forename><surname>Sercan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tomas</forename><surname>Arik</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Pfister</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1908.07442</idno>
+		<title level="m">Tabnet: Attentive interpretable tabular learning</title>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Sercan O Arik and Tomas Pfister. Tabnet: Attentive interpretable tabular learning. arXiv preprint arXiv:1908.07442, 2019.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">Jimmy</forename><surname>Lei Ba</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jamie</forename><surname>Ryan Kiros</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Geoffrey</forename><forename type="middle">E</forename><surname>Hinton</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1607.06450</idno>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">Layer normalization. arXiv preprint</note>
+	<note type="raw_reference">Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint arXiv:1607.06450, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<monogr>
+		<title level="m" type="main">Learning semantic annotations for tabular data</title>
+		<author>
+			<persName><forename type="first">Jiaoyan</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ernesto</forename><surname>Jiménez-Ruiz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ian</forename><surname>Horrocks</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Charles</forename><surname>Sutton</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1906.00781</idno>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Jiaoyan Chen, Ernesto Jiménez-Ruiz, Ian Horrocks, and Charles Sutton. Learning semantic annotations for tabular data. arXiv preprint arXiv:1906.00781, 2019.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">Xgboost: A scalable tree boosting system</title>
+		<author>
+			<persName><forename type="first">Tianqi</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Carlos</forename><surname>Guestrin</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 22nd acm sigkdd international conference on knowledge discovery and data mining</title>
+		<meeting>the 22nd acm sigkdd international conference on knowledge discovery and data mining</meeting>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<biblScope unit="page" from="785" to="794" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Tianqi Chen and Carlos Guestrin. Xgboost: A scalable tree boosting system. In Proceedings of the 22nd acm sigkdd international conference on knowledge discovery and data mining, pages 785-794, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">A simple framework for contrastive learning of visual representations</title>
+		<author>
+			<persName><forename type="first">Ting</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Simon</forename><surname>Kornblith</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mohammad</forename><surname>Norouzi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Geoffrey</forename><surname>Hinton</surname></persName>
+		</author>
+		<idno>PMLR</idno>
+	</analytic>
+	<monogr>
+		<title level="m">International conference on machine learning</title>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+			<biblScope unit="page" from="1597" to="1607" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Ting Chen, Simon Kornblith, Mohammad Norouzi, and Geoffrey Hinton. A simple framework for contrastive learning of visual representations. In International conference on machine learning, pages 1597-1607. PMLR, 2020.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<monogr>
+		<title level="m" type="main">Exploring simple siamese representation learning</title>
+		<author>
+			<persName><forename type="first">Xinlei</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kaiming</forename><surname>He</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2011.10566</idno>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Xinlei Chen and Kaiming He. Exploring simple siamese representation learning. arXiv preprint arXiv:2011.10566, 2020.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<monogr>
+		<title level="m" type="main">Generating long sequences with sparse transformers</title>
+		<author>
+			<persName><forename type="first">Rewon</forename><surname>Child</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Scott</forename><surname>Gray</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alec</forename><surname>Radford</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ilya</forename><surname>Sutskever</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1904.10509</idno>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Rewon Child, Scott Gray, Alec Radford, and Ilya Sutskever. Generating long sequences with sparse transformers. arXiv preprint arXiv:1904.10509, 2019.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<monogr>
+		<author>
+			<persName><forename type="first">Kevin</forename><surname>Clark</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Minh-Thang</forename><surname>Luong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Quoc V</forename><surname>Le</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Christopher</forename><forename type="middle">D</forename><surname>Manning</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Electra</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2003.10555</idno>
+		<title level="m">Pre-training text encoders as discriminators rather than generators</title>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Kevin Clark, Minh-Thang Luong, Quoc V Le, and Christopher D Manning. Electra: Pre-training text encoders as discriminators rather than generators. arXiv preprint arXiv:2003.10555, 2020.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<monogr>
+		<title level="m" type="main">Bert: Pre-training of deep bidirectional transformers for language understanding</title>
+		<author>
+			<persName><forename type="first">Jacob</forename><surname>Devlin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ming-Wei</forename><surname>Chang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kenton</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kristina</forename><surname>Toutanova</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1810.04805</idno>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. Bert: Pre-training of deep bidirec- tional transformers for language understanding. arXiv preprint arXiv:1810.04805, 2018.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<monogr>
+		<author>
+			<persName><forename type="first">Anna</forename><surname>Veronika Dorogush</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vasily</forename><surname>Ershov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andrey</forename><surname>Gulin</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1810.11363</idno>
+		<title level="m">Catboost: gradient boosting with categorical features support</title>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Anna Veronika Dorogush, Vasily Ershov, and Andrey Gulin. Catboost: gradient boosting with categorical features support. arXiv preprint arXiv:1810.11363, 2018.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<monogr>
+		<title level="m" type="main">UCI machine learning repository</title>
+		<author>
+			<persName><forename type="first">Dheeru</forename><surname>Dua</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Casey</forename><surname>Graff</surname></persName>
+		</author>
+		<ptr target="http://archive.ics.uci.edu/ml" />
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Dheeru Dua and Casey Graff. UCI machine learning repository, 2017. URL http://archive.ics.uci. edu/ml.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<monogr>
+		<title level="m" type="main">Bootstrap your own latent: A new approach to self-supervised learning</title>
+		<author>
+			<persName><forename type="first">Jean-Bastien</forename><surname>Grill</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Florian</forename><surname>Strub</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Florent</forename><surname>Altché</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Corentin</forename><surname>Tallec</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Elena</forename><surname>Pierre H Richemond</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Carl</forename><surname>Buchatskaya</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bernardo</forename><surname>Doersch</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhaohan</forename><surname>Avila Pires</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mohammad</forename><surname>Daniel Guo</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Gheshlaghi Azar</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2006.07733</idno>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin Tallec, Pierre H Richemond, Elena Buchatskaya, Carl Doersch, Bernardo Avila Pires, Zhaohan Daniel Guo, Mohammad Gheshlaghi Azar, et al. Bootstrap your own latent: A new approach to self-supervised learning. arXiv preprint arXiv:2006.07733, 2020.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Result analysis of the nips 2003 feature selection challenge</title>
+		<author>
+			<persName><forename type="first">Isabelle</forename><surname>Guyon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Steve</forename><forename type="middle">R</forename><surname>Gunn</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Asa</forename><surname>Ben-Hur</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Gideon</forename><surname>Dror</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">NIPS</title>
+		<imprint>
+			<date type="published" when="2004">2004</date>
+			<biblScope unit="volume">4</biblScope>
+			<biblScope unit="page" from="545" to="552" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Isabelle Guyon, Steve R Gunn, Asa Ben-Hur, and Gideon Dror. Result analysis of the nips 2003 feature selection challenge. In NIPS, volume 4, pages 545-552, 2004.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Deep residual learning for image recognition</title>
+		<author>
+			<persName><forename type="first">Kaiming</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiangyu</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shaoqing</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jian</forename><surname>Sun</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the IEEE conference on computer vision and pattern recognition</title>
+		<meeting>the IEEE conference on computer vision and pattern recognition</meeting>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<biblScope unit="page" from="770" to="778" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 770-778, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Momentum contrast for unsupervised visual representation learning</title>
+		<author>
+			<persName><forename type="first">Kaiming</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Haoqi</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuxin</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Saining</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ross</forename><surname>Girshick</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition</title>
+		<meeting>the IEEE/CVF Conference on Computer Vision and Pattern Recognition</meeting>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+			<biblScope unit="page" from="9729" to="9738" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Kaiming He, Haoqi Fan, Yuxin Wu, Saining Xie, and Ross Girshick. Momentum contrast for unsupervised visual representation learning. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 9729-9738, 2020.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<monogr>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Hendrycks</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kevin</forename><surname>Gimpel</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1606.08415</idno>
+		<title level="m">Gaussian error linear units (gelus)</title>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Dan Hendrycks and Kevin Gimpel. Gaussian error linear units (gelus). arXiv preprint arXiv:1606.08415, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<monogr>
+		<title level="m" type="main">Axial attention in multidimensional transformers</title>
+		<author>
+			<persName><forename type="first">Jonathan</forename><surname>Ho</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nal</forename><surname>Kalchbrenner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dirk</forename><surname>Weissenborn</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tim</forename><surname>Salimans</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1912.12180</idno>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Jonathan Ho, Nal Kalchbrenner, Dirk Weissenborn, and Tim Salimans. Axial attention in multidimensional transformers. arXiv preprint arXiv:1912.12180, 2019.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<monogr>
+		<author>
+			<persName><forename type="first">Xin</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ashish</forename><surname>Khetan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Milan</forename><surname>Cvitkovic</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zohar</forename><surname>Karnin</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Tabtransformer</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2012.06678</idno>
+		<title level="m">Tabular data modeling using contextual embeddings</title>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Xin Huang, Ashish Khetan, Milan Cvitkovic, and Zohar Karnin. Tabtransformer: Tabular data modeling using contextual embeddings. arXiv preprint arXiv:2012.06678, 2020.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<monogr>
+		<title level="m" type="main">Telco customer churn (11.1.3+)</title>
+		<author>
+			<persName><surname>Ibm</surname></persName>
+		</author>
+		<ptr target="https://community.ibm.com/community/user/businessanalytics/blogs/steven-macko/2019/07/11/telco-customer-churn-1113" />
+		<imprint>
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">IBM. Telco customer churn (11.1.3+), 2019. URL https://community.ibm.com/community/user/ businessanalytics/blogs/steven-macko/2019/07/11/telco-customer-churn-1113.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<monogr>
+		<author>
+			<persName><forename type="first">Hiroshi</forename><surname>Iida</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dung</forename><surname>Thai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Varun</forename><surname>Manjunatha</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mohit</forename><surname>Iyyer</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Tabbie</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2105.02584</idno>
+		<title level="m">Pretrained representations of tabular data</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Hiroshi Iida, Dung Thai, Varun Manjunatha, and Mohit Iyyer. Tabbie: Pretrained representations of tabular data. arXiv preprint arXiv:2105.02584, 2021.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<monogr>
+		<title level="m" type="main">Net-dnf: Effective deep modeling of tabular data</title>
+		<author>
+			<persName><forename type="first">Liran</forename><surname>Katzir</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Gal</forename><surname>Elidan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ran</forename><surname>El-Yaniv</surname></persName>
+		</author>
+		<imprint/>
+	</monogr>
+	<note type="raw_reference">Liran Katzir, Gal Elidan, and Ran El-Yaniv. Net-dnf: Effective deep modeling of tabular data.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Lightgbm: A highly efficient gradient boosting decision tree</title>
+		<author>
+			<persName><forename type="first">Guolin</forename><surname>Ke</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qi</forename><surname>Meng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Thomas</forename><surname>Finley</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Taifeng</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wei</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weidong</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qiwei</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tie-Yan</forename><surname>Liu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Advances in neural information processing systems</title>
+		<imprint>
+			<biblScope unit="volume">30</biblScope>
+			<biblScope unit="page" from="3146" to="3154" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Guolin Ke, Qi Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye, and Tie-Yan Liu. Lightgbm: A highly efficient gradient boosting decision tree. Advances in neural information processing systems, 30:3146-3154, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Hics: High contrast subspaces for density-based outlier ranking</title>
+		<author>
+			<persName><forename type="first">Fabian</forename><surname>Keller</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Emmanuel</forename><surname>Muller</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Klemens</forename><surname>Bohm</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">IEEE</title>
+		<imprint>
+			<biblScope unit="page" from="1037" to="1048" />
+			<date type="published" when="2012">2012. 2012</date>
+			<publisher>IEEE</publisher>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Fabian Keller, Emmanuel Muller, and Klemens Bohm. Hics: High contrast subspaces for density-based outlier ranking. In 2012 IEEE 28th international conference on data engineering, pages 1037-1048. IEEE, 2012.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Gradient-based learning applied to document recognition</title>
+		<author>
+			<persName><forename type="first">Yann</forename><surname>Lecun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Léon</forename><surname>Bottou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yoshua</forename><surname>Bengio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Patrick</forename><surname>Haffner</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Proceedings of the IEEE</title>
+		<imprint>
+			<biblScope unit="volume">86</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<biblScope unit="page" from="2278" to="2324" />
+			<date type="published" when="1998">1998</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Yann LeCun, Léon Bottou, Yoshua Bengio, and Patrick Haffner. Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11):2278-2324, 1998.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<monogr>
+		<author>
+			<persName><forename type="first">Tony</forename><surname>Fei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kai</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ming</forename><surname>Ting</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhi-Hua</forename><surname>Zhou</surname></persName>
+		</author>
+		<title level="m">2008 eighth ieee international conference on data mining</title>
+		<imprint>
+			<publisher>IEEE</publisher>
+			<date type="published" when="2008">2008</date>
+			<biblScope unit="page" from="413" to="422" />
+		</imprint>
+	</monogr>
+	<note>Isolation</note>
+	<note type="raw_reference">Fei Tony Liu, Kai Ming Ting, and Zhi-Hua Zhou. Isolation forest. In 2008 eighth ieee international conference on data mining, pages 413-422. IEEE, 2008.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">Fifty years of pulsar candidate selection: from simple filters to a new principled real-time classification approach</title>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">W</forename><surname>Robert J Lyon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sally</forename><surname>Stappers</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">John</forename><forename type="middle">Martin</forename><surname>Cooper</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Joshua</forename><forename type="middle">D</forename><surname>Brooke</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Knowles</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Monthly Notices of the Royal Astronomical Society</title>
+		<imprint>
+			<biblScope unit="volume">459</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="1104" to="1123" />
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Robert J Lyon, BW Stappers, Sally Cooper, John Martin Brooke, and Joshua D Knowles. Fifty years of pulsar candidate selection: from simple filters to a new principled real-time classification approach. Monthly Notices of the Royal Astronomical Society, 459(1):1104-1123, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">Quantitative structure-activity relationship models for ready biodegradability of chemicals</title>
+		<author>
+			<persName><forename type="first">Kamel</forename><surname>Mansouri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tine</forename><surname>Ringsted</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Davide</forename><surname>Ballabio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Roberto</forename><surname>Todeschini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Viviana</forename><surname>Consonni</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of chemical information and modeling</title>
+		<imprint>
+			<biblScope unit="volume">53</biblScope>
+			<biblScope unit="issue">4</biblScope>
+			<biblScope unit="page" from="867" to="878" />
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Kamel Mansouri, Tine Ringsted, Davide Ballabio, Roberto Todeschini, and Viviana Consonni. Quantitative structure-activity relationship models for ready biodegradability of chemicals. Journal of chemical information and modeling, 53(4):867-878, 2013.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">Generalized linear mixed models</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Charles</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">John</forename><forename type="middle">M</forename><surname>Mcculloch</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Neuhaus</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Encyclopedia of biostatistics</title>
+		<imprint>
+			<biblScope unit="volume">4</biblScope>
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Charles E McCulloch and John M Neuhaus. Generalized linear mixed models. Encyclopedia of biostatistics, 4, 2005.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">A data-driven approach to predict the success of bank telemarketing</title>
+		<author>
+			<persName><forename type="first">Sérgio</forename><surname>Moro</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Paulo</forename><surname>Cortez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Paulo</forename><surname>Rita</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Decision Support Systems</title>
+		<imprint>
+			<biblScope unit="volume">62</biblScope>
+			<biblScope unit="page" from="22" to="31" />
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Sérgio Moro, Paulo Cortez, and Paulo Rita. A data-driven approach to predict the success of bank telemarketing. Decision Support Systems, 62:22-31, 2014.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<monogr>
+		<author>
+			<persName><forename type="first">Aaron</forename><surname>Van Den Oord</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yazhe</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oriol</forename><surname>Vinyals</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1807.03748</idno>
+		<title level="m">Representation learning with contrastive predictive coding</title>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Aaron van den Oord, Yazhe Li, and Oriol Vinyals. Representation learning with contrastive predictive coding. arXiv preprint arXiv:1807.03748, 2018.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Tabular transformers for modeling multivariate time series</title>
+		<author>
+			<persName><forename type="first">Inkit</forename><surname>Padhi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yair</forename><surname>Schiff</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Igor</forename><surname>Melnyk</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mattia</forename><surname>Rigotti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Youssef</forename><surname>Mroueh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pierre</forename><surname>Dognin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jerret</forename><surname>Ross</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ravi</forename><surname>Nair</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Erik</forename><surname>Altman</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">ICASSP 2021-2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</title>
+		<imprint>
+			<publisher>IEEE</publisher>
+			<date type="published" when="2021">2021</date>
+			<biblScope unit="page" from="3565" to="3569" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Inkit Padhi, Yair Schiff, Igor Melnyk, Mattia Rigotti, Youssef Mroueh, Pierre Dognin, Jerret Ross, Ravi Nair, and Erik Altman. Tabular transformers for modeling multivariate time series. In ICASSP 2021-2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), pages 3565-3569. IEEE, 2021.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<analytic>
+		<title level="a" type="main">Context encoders: Feature learning by inpainting</title>
+		<author>
+			<persName><forename type="first">Deepak</forename><surname>Pathak</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Philipp</forename><surname>Krahenbuhl</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jeff</forename><surname>Donahue</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Trevor</forename><surname>Darrell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexei</forename><forename type="middle">A</forename><surname>Efros</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the IEEE conference on computer vision and pattern recognition</title>
+		<meeting>the IEEE conference on computer vision and pattern recognition</meeting>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<biblScope unit="page" from="2536" to="2544" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Deepak Pathak, Philipp Krahenbuhl, Jeff Donahue, Trevor Darrell, and Alexei A Efros. Context encoders: Feature learning by inpainting. In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 2536-2544, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<analytic>
+		<title/>
+		<author>
+			<persName><forename type="first">Roshan</forename><surname>Rao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jason</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Robert</forename><surname>Verkuil</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Joshua</forename><surname>Meier</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">John</forename><forename type="middle">F</forename><surname>Canny</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pieter</forename><surname>Abbeel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tom</forename><surname>Sercu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Rives</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Msa transformer. bioRxiv</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Roshan Rao, Jason Liu, Robert Verkuil, Joshua Meier, John F Canny, Pieter Abbeel, Tom Sercu, and Alexander Rives. Msa transformer. bioRxiv, 2021.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Real-time prediction of online shoppers&apos; purchasing intention using multilayer perceptron and lstm recurrent neural networks</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>C Okan Sakar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mete</forename><surname>Olcay Polat</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yomi</forename><surname>Katircioglu</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Kastro</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Neural Computing and Applications</title>
+		<imprint>
+			<biblScope unit="volume">31</biblScope>
+			<biblScope unit="issue">10</biblScope>
+			<biblScope unit="page" from="6893" to="6908" />
+			<date type="published" when="2019">2019</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">C Okan Sakar, S Olcay Polat, Mete Katircioglu, and Yomi Kastro. Real-time prediction of online shoppers&apos; purchasing intention using multilayer perceptron and lstm recurrent neural networks. Neural Computing and Applications, 31(10):6893-6908, 2019.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<monogr>
+		<title level="m" type="main">Regularization learning networks: deep learning for tabular datasets</title>
+		<author>
+			<persName><forename type="first">Ira</forename><surname>Shavitt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eran</forename><surname>Segal</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1805.06440</idno>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Ira Shavitt and Eran Segal. Regularization learning networks: deep learning for tabular datasets. arXiv preprint arXiv:1805.06440, 2018.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<analytic>
+		<title level="a" type="main">Improved deep metric learning with multi-class n-pair loss objective</title>
+		<author>
+			<persName><forename type="first">Kihyuk</forename><surname>Sohn</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 30th International Conference on Neural Information Processing Systems</title>
+		<meeting>the 30th International Conference on Neural Information Processing Systems</meeting>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<biblScope unit="page" from="1857" to="1865" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Kihyuk Sohn. Improved deep metric learning with multi-class n-pair loss objective. In Proceedings of the 30th International Conference on Neural Information Processing Systems, pages 1857-1865, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">Jon</forename><surname>Starkweather</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Amanda</forename><surname>Kay Moske</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2011">2011</date>
+			<publisher>Multinomial logistic regression</publisher>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Jon Starkweather and Amanda Kay Moske. Multinomial logistic regression, 2011.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<monogr>
+		<title level="m" type="main">Cost-based modeling and evaluation for data mining with application to fraud and intrusion detection. Results from the JAM Project by Salvatore</title>
+		<author>
+			<persName><forename type="first">Wei</forename><surname>Stolfo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenke</forename><surname>Fan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andreas</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Philip</forename><forename type="middle">K</forename><surname>Prodromidis</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Chan</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2000">2000</date>
+			<biblScope unit="page" from="1" to="15" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">J Stolfo, Wei Fan, Wenke Lee, Andreas Prodromidis, and Philip K Chan. Cost-based modeling and evaluation for data mining with application to fraud and intrusion detection. Results from the JAM Project by Salvatore, pages 1-15, 2000.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<monogr>
+		<title level="m" type="main">Mass: A new ranking measure for anomaly detection</title>
+		<author>
+			<persName><surname>Ting</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Tan</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Liu</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2009">2009</date>
+		</imprint>
+		<respStmt>
+			<orgName>Gippsland School of Information Technology, Monash University</orgName>
+		</respStmt>
+	</monogr>
+	<note type="raw_reference">KM Ting, SC Tan, and FT Liu. Mass: A new ranking measure for anomaly detection. Gippsland School of Information Technology, Monash University, 2009.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<analytic>
+		<title level="a" type="main">Visualizing data using t-sne</title>
+		<author>
+			<persName><forename type="first">Laurens</forename><surname>Van Der Maaten</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Geoffrey</forename><surname>Hinton</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of machine learning research</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="issue">11</biblScope>
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Laurens Van der Maaten and Geoffrey Hinton. Visualizing data using t-sne. Journal of machine learning research, 9(11), 2008.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b40">
+	<monogr>
+		<author>
+			<persName><forename type="first">Ashish</forename><surname>Vaswani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Noam</forename><surname>Shazeer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Niki</forename><surname>Parmar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jakob</forename><surname>Uszkoreit</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Llion</forename><surname>Jones</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aidan</forename><forename type="middle">N</forename><surname>Gomez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lukasz</forename><surname>Kaiser</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Illia</forename><surname>Polosukhin</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1706.03762</idno>
+		<title level="m">Attention is all you need</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Lukasz Kaiser, and Illia Polosukhin. Attention is all you need. arXiv preprint arXiv:1706.03762, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b41">
+	<monogr>
+		<title level="m" type="main">Graph attention networks</title>
+		<author>
+			<persName><forename type="first">Petar</forename><surname>Veličković</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guillem</forename><surname>Cucurull</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Arantxa</forename><surname>Casanova</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Adriana</forename><surname>Romero</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pietro</forename><surname>Lio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yoshua</forename><surname>Bengio</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1710.10903</idno>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Lio, and Yoshua Bengio. Graph attention networks. arXiv preprint arXiv:1710.10903, 2017.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b42">
+	<analytic>
+		<title level="a" type="main">Extracting and composing robust features with denoising autoencoders</title>
+		<author>
+			<persName><forename type="first">Pascal</forename><surname>Vincent</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hugo</forename><surname>Larochelle</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yoshua</forename><surname>Bengio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pierre-Antoine</forename><surname>Manzagol</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 25th international conference on Machine learning</title>
+		<meeting>the 25th international conference on Machine learning</meeting>
+		<imprint>
+			<date type="published" when="2008">2008</date>
+			<biblScope unit="page" from="1096" to="1103" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Pascal Vincent, Hugo Larochelle, Yoshua Bengio, and Pierre-Antoine Manzagol. Extracting and composing robust features with denoising autoencoders. In Proceedings of the 25th international conference on Machine learning, pages 1096-1103, 2008.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b43">
+	<monogr>
+		<title level="m" type="main">Applied linear regression</title>
+		<author>
+			<persName><forename type="first">Sanford</forename><surname>Weisberg</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2005">2005</date>
+			<publisher>John Wiley &amp; Sons</publisher>
+			<biblScope unit="volume">528</biblScope>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Sanford Weisberg. Applied linear regression, volume 528. John Wiley &amp; Sons, 2005.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b44">
+	<monogr>
+		<title level="m" type="main">Logistic regression</title>
+		<author>
+			<persName><forename type="first">Wright</forename><surname>Raymond</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="1995">1995</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Raymond E Wright. Logistic regression. 1995.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b45">
+	<analytic>
+		<title level="a" type="main">Unsupervised feature learning via nonparametric instance discrimination</title>
+		<author>
+			<persName><forename type="first">Zhirong</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuanjun</forename><surname>Xiong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stella</forename><forename type="middle">X</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dahua</forename><surname>Lin</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition</title>
+		<meeting>the IEEE Conference on Computer Vision and Pattern Recognition</meeting>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+			<biblScope unit="page" from="3733" to="3742" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Zhirong Wu, Yuanjun Xiong, Stella X Yu, and Dahua Lin. Unsupervised feature learning via non- parametric instance discrimination. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 3733-3742, 2018.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b46">
+	<analytic>
+		<title level="a" type="main">Hierarchical attention networks for document classification</title>
+		<author>
+			<persName><forename type="first">Zichao</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Diyi</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chris</forename><surname>Dyer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiaodong</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alex</forename><surname>Smola</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eduard</forename><surname>Hovy</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 2016 conference of the North American chapter of the association for computational linguistics: human language technologies</title>
+		<meeting>the 2016 conference of the North American chapter of the association for computational linguistics: human language technologies</meeting>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<biblScope unit="page" from="1480" to="1489" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Zichao Yang, Diyi Yang, Chris Dyer, Xiaodong He, Alex Smola, and Eduard Hovy. Hierarchical attention networks for document classification. In Proceedings of the 2016 conference of the North American chapter of the association for computational linguistics: human language technologies, pages 1480-1489, 2016.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b47">
+	<monogr>
+		<author>
+			<persName><forename type="first">Pengcheng</forename><surname>Yin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Graham</forename><surname>Neubig</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wen-Tau</forename><surname>Yih</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sebastian</forename><surname>Riedel</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Tabert</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2005.08314</idno>
+		<title level="m">Pretraining for joint understanding of textual and tabular data</title>
+		<imprint>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Pengcheng Yin, Graham Neubig, Wen-tau Yih, and Sebastian Riedel. Tabert: Pretraining for joint understanding of textual and tabular data. arXiv preprint arXiv:2005.08314, 2020.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b48">
+	<analytic>
+		<title level="a" type="main">Vime: Extending the success of self-and semi-supervised learning to tabular domain</title>
+		<author>
+			<persName><forename type="first">Jinsung</forename><surname>Yoon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yao</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">James</forename><surname>Jordon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mihaela</forename><surname>Van Der Schaar</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Advances in Neural Information Processing Systems</title>
+		<imprint>
+			<biblScope unit="volume">33</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Jinsung Yoon, Yao Zhang, James Jordon, and Mihaela van der Schaar. Vime: Extending the success of self-and semi-supervised learning to tabular domain. Advances in Neural Information Processing Systems, 33, 2020.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b49">
+	<analytic>
+		<title level="a" type="main">Cutmix: Regularization strategy to train strong classifiers with localizable features</title>
+		<author>
+			<persName><forename type="first">Sangdoo</forename><surname>Yun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dongyoon</forename><surname>Han</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Seong</forename><surname>Joon Oh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sanghyuk</forename><surname>Chun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junsuk</forename><surname>Choe</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Youngjoon</forename><surname>Yoo</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the IEEE/CVF International Conference on Computer Vision</title>
+		<meeting>the IEEE/CVF International Conference on Computer Vision</meeting>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+			<biblScope unit="page" from="6023" to="6032" />
+		</imprint>
+	</monogr>
+	<note type="raw_reference">Sangdoo Yun, Dongyoon Han, Seong Joon Oh, Sanghyuk Chun, Junsuk Choe, and Youngjoon Yoo. Cutmix: Regularization strategy to train strong classifiers with localizable features. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 6023-6032, 2019.</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b50">
+	<monogr>
+		<author>
+			<persName><forename type="first">Hongyi</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Moustapha</forename><surname>Cisse</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><surname>Yann N Dauphin</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Lopez-Paz</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1710.09412</idno>
+		<title level="m">mixup: Beyond empirical risk minimization</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+	<note type="raw_reference">Hongyi Zhang, Moustapha Cisse, Yann N Dauphin, and David Lopez-Paz. mixup: Beyond empirical risk minimization. arXiv preprint arXiv:1710.09412, 2017.</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

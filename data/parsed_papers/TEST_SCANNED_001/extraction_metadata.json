@@ -1,0 +1,45 @@
+{
+    "document_id": "TEST_SCANNED_001",
+    "source": {
+        "file_name": "scanned.pdf",
+        "file_path": "/Users/manasvisharma/FraudSearch/data/raw_papers/test_fixtures/scanned.pdf",
+        "file_size_bytes": 432160,
+        "page_count": 3,
+        "sha256": "d32a62e246778d856c85b03bfc6c91c36c9a071756b733f78daf46b4253de634"
+    },
+    "processing": {
+        "started_at": "2026-12-28T14:03:24.467832+00:00",
+        "completed_at": "2026-12-28T14:03:41.321957+00:00",
+        "overall_status": "partial_success"
+    },
+    "extractors": {
+        "grobid": {
+            "status": "failed",
+            "output_path": null,
+            "validation": null,
+            "error": "GROBID returned HTTP 500: [NO_BLOCKS] PDF parsing resulted in empty content",
+            "started_at": "2026-12-28T14:03:24.472269+00:00",
+            "completed_at": "2026-12-28T14:03:26.434240+00:00"
+        },
+        "docling": {
+            "status": "success",
+            "output_path": "docling/TEST_SCANNED_001.doclang.xml",
+            "validation": {
+                "is_valid": true,
+                "root_element": "doclang",
+                "character_count": 5878,
+                "warnings": [],
+                "errors": []
+            },
+            "error": null,
+            "started_at": "2026-12-28T14:03:26.434259+00:00",
+            "completed_at": "2026-12-28T14:03:41.321931+00:00"
+        }
+    },
+    "tool_versions": {
+        "grobid_service_url": "http://127.0.0.1:8070",
+        "docling": "2.159.2",
+        "pypdf": "7.4.2"
+    },
+    "updated_at": "2026-12-28T14:03:41.322018+00:00"
+}
