@@ -1,13 +1,19 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Union
 
-from backend.llm_extraction.chunker import Chunk, DEFAULT_MAX_CHUNK_CHARS, chunk_paper_inputs
-from backend.llm_extraction.groq_client import GroqClient, GroqClientError
-from backend.llm_extraction.prompts import build_paper_extraction_messages
+from backend.llm_extraction.chunker import (
+    Chunk,
+    DEFAULT_MAX_CHUNK_CHARS,
+    chunk_paper_inputs,
+    split_chunk_in_half,
+)
+from backend.llm_extraction.groq_client import GroqClient, GroqClientError, GroqTruncationError
+from backend.llm_extraction.prompts import PAPER_SYSTEM_PROMPT, build_paper_extraction_messages
 
 
 def _load_xml_input(value: Optional[Union[str, Path]], default_name: str) -> tuple[Optional[str], Optional[str]]:
@@ -48,6 +54,31 @@ def _extract_candidates_from_response(response: Dict[str, Any]) -> List[Dict[str
     if isinstance(raw, list):
         return [item for item in raw if isinstance(item, dict)]
     return []
+
+
+def _make_cache_key(model: Optional[str], prompt_text: str, raw_text: str) -> str:
+    payload = f"{model or ''}|{hashlib.sha256(prompt_text.encode('utf-8')).hexdigest()}|{raw_text}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _complete_paper_chunk_recursive(
+    chunk: Chunk,
+    client: GroqClient,
+    chunk_texts: Dict[str, str],
+) -> List[Dict[str, Any]]:
+    chunk_texts[chunk.chunk_id] = chunk.raw_text
+    messages = build_paper_extraction_messages(chunk)
+    try:
+        response = client.complete_json(messages)
+        return _attach_chunk_context(_extract_candidates_from_response(response), chunk)
+    except GroqTruncationError:
+        split_pair = split_chunk_in_half(chunk)
+        if split_pair is None:
+            raise
+        left_chunk, right_chunk = split_pair
+        left_items = _complete_paper_chunk_recursive(left_chunk, client, chunk_texts)
+        right_items = _complete_paper_chunk_recursive(right_chunk, client, chunk_texts)
+        return left_items + right_items
 
 
 def _attach_chunk_context(
@@ -113,11 +144,18 @@ def extract_paper(
     warnings: List[str] = []
 
     total = len(chunks)
+    model_name = getattr(client, "model", None)
     for idx, chunk in enumerate(chunks, start=1):
         chunk_texts[chunk.chunk_id] = chunk.raw_text
+        cache_key = _make_cache_key(model_name, PAPER_SYSTEM_PROMPT, chunk.raw_text)
         cached = chunk_state.get(chunk.chunk_id)
 
-        if resume and isinstance(cached, dict) and cached.get("status") == "ok":
+        if (
+            resume
+            and isinstance(cached, dict)
+            and cached.get("status") == "ok"
+            and cached.get("cache_key") == cache_key
+        ):
             items_processed += 1
             cached_candidates = cached.get("candidates") or []
             all_candidates.extend(_attach_chunk_context(cached_candidates, chunk))
@@ -125,17 +163,23 @@ def extract_paper(
                 on_progress(idx, total, chunk.chunk_id, "cached")
             continue
 
-        messages = build_paper_extraction_messages(chunk)
         try:
-            response = client.complete_json(messages)
-            candidates = _extract_candidates_from_response(response)
+            enriched_candidates = _complete_paper_chunk_recursive(chunk, client, chunk_texts)
+            # Store sub-chunk context on cached entries when split occurred, or raw candidates when not split.
+            raw_for_cache = [
+                {k: v for k, v in item.items() if not k.startswith("_")}
+                if item.get("_chunk_id") == chunk.chunk_id
+                else item
+                for item in enriched_candidates
+            ]
             chunk_state[chunk.chunk_id] = {
                 "status": "ok",
                 "source_ref": chunk.source_ref,
-                "candidates": candidates,
+                "cache_key": cache_key,
+                "candidates": raw_for_cache,
             }
             items_processed += 1
-            all_candidates.extend(_attach_chunk_context(candidates, chunk))
+            all_candidates.extend(enriched_candidates)
             if on_progress:
                 on_progress(idx, total, chunk.chunk_id, "ok")
         except (GroqClientError, Exception) as exc:
@@ -143,6 +187,7 @@ def extract_paper(
             chunk_state[chunk.chunk_id] = {
                 "status": "failed",
                 "source_ref": chunk.source_ref,
+                "cache_key": cache_key,
                 "error": str(exc),
                 "candidates": [],
             }

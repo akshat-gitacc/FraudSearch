@@ -4,3 +4,6 @@ lxml==6.2.1
 pypdf==7.4.2
 gitpython
 pyyaml
+jsonschema
+groq
+python-dotenv

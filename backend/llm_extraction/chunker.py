@@ -35,9 +35,50 @@ class Chunk:
         }
 
 
-def _make_chunk_id(source_type: str, source_ref: str, index: int) -> str:
-    digest = hashlib.sha256(f"{source_type}|{source_ref}|{index}".encode("utf-8")).hexdigest()[:12]
+def _make_chunk_id(source_type: str, source_ref: str, index: int, raw_text: str = "") -> str:
+    content_hash = hashlib.sha256((raw_text or "").encode("utf-8")).hexdigest()[:16]
+    digest = hashlib.sha256(f"{source_type}|{source_ref}|{index}|{content_hash}".encode("utf-8")).hexdigest()[:12]
     return f"chk_{source_type}_{digest}"
+
+
+def split_chunk_in_half(chunk: Chunk, min_chars: int = 800) -> Optional[Tuple[Chunk, Chunk]]:
+    """Split a chunk's raw_text into two smaller chunks on a line boundary."""
+    raw = (chunk.raw_text or "").strip()
+    if len(raw) <= min_chars:
+        return None
+
+    mid = len(raw) // 2
+    split_pos = raw.rfind("\n", 0, mid + 200)
+    if split_pos < len(raw) // 4:
+        split_pos = raw.find("\n", mid)
+    if split_pos == -1 or split_pos <= 0 or split_pos >= len(raw) - 1:
+        split_pos = raw.rfind(" ", 0, mid + 100)
+    if split_pos <= 0 or split_pos >= len(raw) - 1:
+        split_pos = mid
+
+    left_raw = raw[:split_pos].strip()
+    right_raw = raw[split_pos:].strip()
+    if not left_raw or not right_raw:
+        return None
+
+    header = chunk.text[: chunk.text.find(chunk.raw_text)].rstrip() if chunk.raw_text in chunk.text else ""
+    parts: List[Chunk] = []
+    for idx, part_raw in enumerate((left_raw, right_raw), start=1):
+        part_ref = f"{chunk.source_ref}#split{idx}"
+        part_text = f"{header}\n\n{part_raw}" if header else part_raw
+        parts.append(
+            Chunk(
+                chunk_id=_make_chunk_id(chunk.source_type, part_ref, idx, part_raw),
+                source_type=chunk.source_type,
+                unit_kind=chunk.unit_kind,
+                source_ref=part_ref,
+                location=dict(chunk.location),
+                text=part_text,
+                raw_text=part_raw,
+                metadata={**chunk.metadata, "split_part": idx, "parent_chunk_id": chunk.chunk_id},
+            )
+        )
+    return parts[0], parts[1]
 
 
 def _local_name(element: Any) -> str:
@@ -216,7 +257,7 @@ def _build_paper_chunks_from_blocks(
             formatted = f"{header}\n\n{group_text}"
             chunks.append(
                 Chunk(
-                    chunk_id=_make_chunk_id("paper", source_ref, idx * 100 + part_idx),
+                    chunk_id=_make_chunk_id("paper", source_ref, idx * 100 + part_idx, group_text),
                     source_type="paper",
                     unit_kind=item["unit_kind"],
                     source_ref=source_ref,
@@ -868,7 +909,7 @@ def chunk_git_json(
                     )
                     chunks.append(
                         Chunk(
-                            chunk_id=_make_chunk_id("code", source_ref, batch_idx * 100 + part_idx),
+                            chunk_id=_make_chunk_id("code", source_ref, batch_idx * 100 + part_idx, body_text),
                             source_type="code",
                             unit_kind=unit_kind,
                             source_ref=source_ref,
@@ -908,7 +949,7 @@ def chunk_git_json(
                 )
                 chunks.append(
                     Chunk(
-                        chunk_id=_make_chunk_id("code", source_ref, batch_idx),
+                        chunk_id=_make_chunk_id("code", source_ref, batch_idx, rendered),
                         source_type="code",
                         unit_kind=unit_kind,
                         source_ref=source_ref,
@@ -932,7 +973,7 @@ def chunk_git_json(
         file_type = (cfg_entry.get("file_type") or "").lower()
         unit_kind = _config_unit_kind(rel_path, file_type)
         extracted = cfg_entry.get("extracted_data") or {}
-        serialized = json.dumps(extracted, indent=2, ensure_ascii=False)
+        serialized = json.dumps(extracted, indent=2, ensure_ascii=False, default=str)
         groups = _split_long_blocks(serialized.splitlines(), max_chars)
         for part_idx, body_text in enumerate(groups):
             source_ref = rel_path if len(groups) == 1 else f"{rel_path}#part{part_idx + 1}"
@@ -946,7 +987,7 @@ def chunk_git_json(
             )
             chunks.append(
                 Chunk(
-                    chunk_id=_make_chunk_id("code", source_ref, part_idx),
+                    chunk_id=_make_chunk_id("code", source_ref, part_idx, body_text),
                     source_type="code",
                     unit_kind=unit_kind,
                     source_ref=source_ref,

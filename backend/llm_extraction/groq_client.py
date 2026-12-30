@@ -24,6 +24,10 @@ class GroqClientError(Exception):
     pass
 
 
+class GroqTruncationError(GroqClientError):
+    """Raised when the model response is truncated due to max_tokens."""
+
+
 def _strip_code_fences(text: str) -> str:
     stripped = text.strip()
     match = re.match(r"^```(?:json)?\s*\r?\n(.*?)\r?\n```\s*$", stripped, re.DOTALL | re.IGNORECASE)
@@ -191,19 +195,9 @@ class GroqClient:
             content = getattr(message, "content", None) or ""
 
             if finish_reason == "length":
-                last_error = GroqClientError(
+                raise GroqTruncationError(
                     "Groq response was truncated (finish_reason='length')."
                 )
-                if attempt < self.max_retries:
-                    attempt_messages.append({
-                        "role": "user",
-                        "content": (
-                            "Your previous JSON response was cut off before finishing. "
-                            "Return a shorter, complete, valid JSON object with the most important facts only."
-                        ),
-                    })
-                    continue
-                raise last_error
 
             try:
                 return extract_json_object(content)

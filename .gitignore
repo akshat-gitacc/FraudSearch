@@ -18,7 +18,6 @@ venv/
 
 # Generated PDF extraction data
 data/raw_papers/*
-data/parsed_papers/*
 
 # Preserve directory structure
 !data/raw_papers/.gitkeep

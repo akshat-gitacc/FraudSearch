@@ -74,11 +74,99 @@ def _stable_id(prefix: str, payload: str) -> str:
     return f"{prefix}_{digest}"
 
 
+def _contains_whole_tokens(needle: str, haystack: str, numeric_strict: bool = False) -> bool:
+    if not needle or not haystack:
+        return False
+    escaped = re.escape(needle)
+    left_is_word = needle[0].isalnum() or needle[0] == "_"
+    right_is_word = needle[-1].isalnum() or needle[-1] == "_"
+    if numeric_strict:
+        left_bound = r"(?<![\w.])" if left_is_word else ""
+        right_bound = r"(?![\w.])" if right_is_word else ""
+    else:
+        left_bound = r"(?<!\w)" if left_is_word else ""
+        right_bound = r"(?!\w)" if right_is_word else ""
+    return re.search(f"{left_bound}{escaped}{right_bound}", haystack) is not None
+
+
+def _numeric_surface_forms(value: float | int) -> List[str]:
+    forms: List[str] = []
+    if isinstance(value, int) and not isinstance(value, bool):
+        forms.append(str(value))
+        return forms
+
+    fval = float(value)
+    forms.append(str(fval))
+    if fval.is_integer():
+        forms.append(str(int(fval)))
+    # Include compact and scientific-notation representations (e.g. 0.001 <-> 1e-3 / 1e-03).
+    formatted_g = f"{fval:g}"
+    if formatted_g not in forms:
+        forms.append(formatted_g)
+    sci = f"{fval:.0e}".lower()
+    if sci not in forms:
+        forms.append(sci)
+    sci_compact = re.sub(r"e([+-])0+(\d+)", r"e\1\2", sci)
+    if sci_compact not in forms:
+        forms.append(sci_compact)
+    return forms
+
+
+def _value_appears_in_excerpt(
+    kind: str,
+    details: Dict[str, Any],
+    excerpt: str,
+) -> bool:
+    norm_excerpt = _normalize_for_match(excerpt)
+    if not norm_excerpt:
+        return False
+
+    if kind in {"hyperparameter", "metric_result"}:
+        val = details.get("value")
+        if isinstance(val, bool):
+            candidates = ["true", "1", "yes"] if val else ["false", "0", "no"]
+            return any(_contains_whole_tokens(c, norm_excerpt) for c in candidates)
+        if isinstance(val, (int, float)):
+            forms = _numeric_surface_forms(val)
+            matched_val = any(
+                _contains_whole_tokens(_normalize_for_match(f), norm_excerpt, numeric_strict=True)
+                for f in forms
+            )
+            if not matched_val:
+                return False
+            if kind == "hyperparameter" and details.get("comparator") == "range":
+                upper = details.get("value_upper")
+                if isinstance(upper, (int, float)):
+                    upper_forms = _numeric_surface_forms(upper)
+                    return any(
+                        _contains_whole_tokens(_normalize_for_match(f), norm_excerpt, numeric_strict=True)
+                        for f in upper_forms
+                    )
+            return True
+        if isinstance(val, str):
+            norm_val = _normalize_for_match(val)
+            if not norm_val:
+                return False
+            return _contains_whole_tokens(norm_val, norm_excerpt)
+        return False
+
+    if kind == "dependency":
+        pkg = _normalize_for_match(details.get("package") or "")
+        return bool(pkg) and _contains_whole_tokens(pkg, norm_excerpt)
+
+    if kind == "link":
+        url = _normalize_for_match(details.get("url") or "")
+        return bool(url) and url in norm_excerpt
+
+    return True
+
+
 def verify_evidence_excerpt(
     excerpt: str,
     chunk_text: str,
     full_corpus_texts: Optional[List[str]] = None,
 ) -> Tuple[bool, str]:
+    del full_corpus_texts  # Corpus-wide fallback disabled to prevent cross-chunk false positives.
     if not isinstance(excerpt, str) or not excerpt.strip():
         return False, "empty_excerpt"
 
@@ -87,20 +175,17 @@ def verify_evidence_excerpt(
         return False, "excerpt_too_short"
 
     haystack = _normalize_for_match(chunk_text)
-    if needle in haystack:
+    is_numeric = bool(re.fullmatch(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?", needle))
+    if _contains_whole_tokens(needle, haystack, numeric_strict=is_numeric):
         return True, "chunk"
 
     if "|" in chunk_text or "|" in excerpt:
         table_needle = _normalize_table_text(excerpt)
         table_haystack = _normalize_table_text(chunk_text)
-        if len(table_needle) >= 2 and table_needle in table_haystack:
+        if len(table_needle) >= 2 and _contains_whole_tokens(
+            table_needle, table_haystack, numeric_strict=is_numeric
+        ):
             return True, "chunk_table"
-
-    if full_corpus_texts:
-        for corpus in full_corpus_texts:
-            norm_corpus = _normalize_for_match(corpus)
-            if needle in norm_corpus:
-                return True, "corpus"
 
     return False, "not_found"
 
@@ -403,7 +488,6 @@ def normalize_extraction(extraction: Dict[str, Any]) -> Dict[str, Any]:
         verified, match_source = verify_evidence_excerpt(
             excerpt_clean,
             chunk_text=chunk_text,
-            full_corpus_texts=full_corpus_texts,
         )
         if not verified:
             rejected_unverified += 1
@@ -412,17 +496,33 @@ def normalize_extraction(extraction: Dict[str, Any]) -> Dict[str, Any]:
             )
             continue
 
-        ev_kind = candidate.get("evidence_kind") or candidate.get("_chunk_unit_kind")
-        if ev_kind not in allowed_ev_kinds:
-            fallback_kind = candidate.get("_chunk_unit_kind")
-            if fallback_kind in allowed_ev_kinds:
-                ev_kind = fallback_kind
-            else:
-                ev_kind = "section" if source_type == "paper" else "file"
+        if source_type == "code":
+            ev_kind = candidate.get("_chunk_unit_kind") or "file"
+            if ev_kind not in CODE_ALLOWED_EVIDENCE_KINDS:
+                ev_kind = "file"
+        else:
+            ev_kind = candidate.get("evidence_kind") or candidate.get("_chunk_unit_kind")
+            if ev_kind not in PAPER_ALLOWED_EVIDENCE_KINDS:
+                fallback_kind = candidate.get("_chunk_unit_kind")
+                ev_kind = fallback_kind if fallback_kind in PAPER_ALLOWED_EVIDENCE_KINDS else "section"
 
         location = _build_ground_location(candidate.get("_chunk_location") or {})
         ev_payload = f"{ev_kind}|{json.dumps(location, sort_keys=True)}|{_normalize_for_match(excerpt_clean)}"
         ev_id = _stable_id("ev", ev_payload)
+
+        details, coerced_inferred, details_err = _normalize_details(kind, candidate.get("details"))
+        if details_err or details is None:
+            rejected_invalid += 1
+            norm_warnings.append(f"Dropped invalid {kind} '{name.strip()}': {details_err}.")
+            continue
+
+        if not _value_appears_in_excerpt(kind, details, excerpt_clean):
+            rejected_unverified += 1
+            norm_warnings.append(
+                f"Rejected {kind} '{name.strip()}': extracted value not found in evidence excerpt."
+            )
+            continue
+
         if ev_id not in evidence_map:
             evidence_map[ev_id] = {
                 "id": ev_id,
@@ -430,12 +530,6 @@ def normalize_extraction(extraction: Dict[str, Any]) -> Dict[str, Any]:
                 "location": location,
                 "excerpt": excerpt_clean,
             }
-
-        details, coerced_inferred, details_err = _normalize_details(kind, candidate.get("details"))
-        if details_err or details is None:
-            rejected_invalid += 1
-            norm_warnings.append(f"Dropped invalid {kind} '{name.strip()}': {details_err}.")
-            continue
 
         extraction_mode = candidate.get("extraction_mode")
         if extraction_mode not in cf.EXTRACTION_MODES:
@@ -527,7 +621,7 @@ def normalize_extraction(extraction: Dict[str, Any]) -> Dict[str, Any]:
         "source": source,
         "coverage": coverage,
         "normalization": {
-            "llm_model": extraction.get("llm_model"),
+            "llm_model": extraction.get("llm_model") or None,
             "normalized_at": datetime.now(timezone.utc).isoformat(),
             "validation_status": "pending",
             "warnings": norm_warnings,

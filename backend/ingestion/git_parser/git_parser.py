@@ -738,9 +738,9 @@ def parse_intermediate_file(
 
     with temporary_file.open("w", encoding="utf-8") as file:
         if pretty:
-            json.dump(parsed_data, file, indent=2, ensure_ascii=False)
+            json.dump(parsed_data, file, indent=2, ensure_ascii=False, default=str)
         else:
-            json.dump(parsed_data, file, separators=(",", ":"), ensure_ascii=False)
+            json.dump(parsed_data, file, separators=(",", ":"), ensure_ascii=False, default=str)
 
     temporary_file.replace(output_file)
 
