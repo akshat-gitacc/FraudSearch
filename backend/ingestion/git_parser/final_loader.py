@@ -5,8 +5,8 @@ from pathlib import Path
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from ingestion.git_loader import load_github_repository
-from ingestion.git_parser import parse_intermediate_file
+from .git_loader import load_github_repository
+from .git_parser import parse_intermediate_file
 
 OUTPUT_DIRECTORY = Path(__file__).resolve().parents[1] / "data" / "git_parsed"
 
