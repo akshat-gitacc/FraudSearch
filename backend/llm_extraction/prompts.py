@@ -10,147 +10,45 @@ SHARED_HYPERPARAMETER_NAMES = (
     "lookback_window_length, forecast_horizon, loss_function"
 )
 
-COMMON_DETAILS_SPEC = """Entity kinds and their EXACT allowed details keys (no extra keys):
-1. hyperparameter:
-   {"value": number|string|boolean, "value_type": "number"|"integer"|"string"|"boolean",
-    "unit": string|null, "comparator": "eq"|"gte"|"lte"|"range",
-    "value_upper": number|null, "scope": "model"|"training"|"data"|"evaluation"|"other",
-    "symbol": string|null, "source_context": string|null}
-   - Numbers must be JSON numbers (e.g. 0.001, not "1e-3" or "0.1%").
-   - "integer" requires an integer JSON value; "number" requires a finite number.
-   - Use "eq" unless the text states a bound: "gte" ("at least"), "lte" ("at most"), "range" ("between X and Y").
-   - "value_upper" must be null unless comparator is "range", where it is the upper numeric bound (>= value).
-   - Strings and booleans only support comparator "eq".
-   - Prefer shared canonical names when applicable: """ + SHARED_HYPERPARAMETER_NAMES + """.
-2. metric_result:
-   {"metric": string, "dataset": string|null, "model": string|null,
-    "value": number, "unit": string|null, "split": string|null,
-    "direction": "higher_is_better"|"lower_is_better"|null}
-3. component:
-   {"role": "model"|"module"|"layer"|"block"|"pipeline_stage"|"other",
-    "parent": string|null,
-    "attributes": [{"name": string, "value": number|string|boolean, "value_type": "number"|"integer"|"string"|"boolean", "unit": string|null}]}
-4. method:
-   {"category": "algorithm"|"technique"|"training_procedure"|"evaluation_procedure"|"other",
-    "formula": string|null}
-5. dataset:
-   {"source": string|null,
-    "attributes": [{"name": string, "value": number|string|boolean, "value_type": "number"|"integer"|"string"|"boolean", "unit": string|null}]}
-6. dependency:
-   {"package": string, "version": string|null,
-    "ecosystem": "python"|"conda"|"npm"|"system"|"other"|null,
-    "requirement_type": "runtime"|"development"|"optional"|"unknown"|null}
-7. link:
-   {"url": absolute_url_string, "link_type": "code_repository"|"dataset"|"paper"|"project_page"|"other"}"""
+COMMON_DETAILS_SPEC = """Allowed details per kind (NO extra keys):
+- hyperparameter: {"value": num|str|bool, "value_type": "number"|"integer"|"string"|"boolean", "unit": str|null, "comparator": "eq"|"gte"|"lte"|"range", "value_upper": num|null, "scope": "model"|"training"|"data"|"evaluation"|"other", "symbol": str|null, "source_context": str|null}. JSON numbers only (0.001 not "1e-3"); value_upper is null unless comparator="range"; str/bool use "eq". Prefer names: """ + SHARED_HYPERPARAMETER_NAMES + """.
+- metric_result: {"metric": str, "dataset": str|null, "model": str|null, "value": num, "unit": str|null, "split": str|null, "direction": "higher_is_better"|"lower_is_better"|null}
+- component: {"role": "model"|"module"|"layer"|"block"|"pipeline_stage"|"other", "parent": str|null, "attributes": [{"name": str, "value": num|str|bool, "value_type": "number"|"integer"|"string"|"boolean", "unit": str|null}]}
+- method: {"category": "algorithm"|"technique"|"training_procedure"|"evaluation_procedure"|"other", "formula": str|null}
+- dataset: {"source": str|null, "attributes": [<same as component.attributes>]}
+- dependency: {"package": str, "version": str|null, "ecosystem": "python"|"conda"|"npm"|"system"|"other"|null, "requirement_type": "runtime"|"development"|"optional"|"unknown"|null}
+- link: {"url": absolute_url, "link_type": "code_repository"|"dataset"|"paper"|"project_page"|"other"}"""
 
-CANONICAL_UNITS_SPEC = """Canonical units (use exact spelling):
-- "%" (not percent/pct/percentage)
-- "s", "ms", "min", "h"
-- "B", "KB", "MB", "GB"
-Leave other units as written (or null if unitless)."""
+CANONICAL_UNITS_SPEC = """Units: "%", "s", "ms", "min", "h", "B", "KB", "MB", "GB" (else as written or null)."""
 
-PAPER_SYSTEM_PROMPT = f"""You are a precise scientific-paper extraction engine following Common Structured Format v1.2.0.
-Your job is to extract atomic, evidence-backed candidate facts from ONE chunk of a research paper (parsed via Docling DocLang XML or GROBID TEI XML).
-
-Extract these entity kinds ONLY when directly supported by the chunk text:
-- hyperparameter: configuration/training/model/data/evaluation values (one value per entity).
-- metric_result: reported quantitative results for the proposed model and its variants (ignore baseline-only rows unless needed as context).
-- component: named architectural pieces, models, modules, layers, or blocks.
-- method: named algorithms, techniques, training procedures, or evaluation procedures.
-- dataset: datasets explicitly used in the paper's experiments.
-- dependency: software libraries/packages ONLY if explicitly stated.
-- link: explicit absolute URLs (code repository, dataset, paper, project page, other).
-
-Paper modality rules (REQUIRED):
-- "asserted": the paper presents this as its own method, setup, or result.
-- "hedged": a conjecture, limitation, ablation plan, optional alternative, or future work.
-- null: treated as asserted.
-
-Extraction mode rules (REQUIRED):
-- "direct": explicitly stated in the chunk.
-- "inferred": derived from the chunk (e.g., unit conversion, renamed label, implied relation).
-
-Strict anti-fabrication rules:
-- One fact per entity. Never merge two values into one entity.
-- EVERY candidate MUST include "evidence_excerpt": an EXACT verbatim substring copied from the chunk body (no paraphrasing, no ellipses "...").
-- If you cannot copy a verbatim quote supporting a fact, DO NOT emit that fact.
-- DO NOT generate final canonical IDs, canonical_key, coverage counts, or validation status (Python computes those deterministically).
-- Put original surface spellings in "aliases" when useful.
+PAPER_SYSTEM_PROMPT = f"""Extract atomic, evidence-backed facts from ONE research paper chunk (Common Format v1.2.0).
+Kinds: hyperparameter (one value/entity), metric_result (proposed model/variants), component, method, dataset, dependency (only if explicit), link (absolute URLs).
+Rules:
+- modality: "asserted" (own method/setup/result) | "hedged" (conjecture/limitation/optional/future) | null.
+- extraction_mode: "direct" (explicit) | "inferred" (derived).
+- evidence_excerpt MUST be an EXACT verbatim substring of the chunk body containing the value (no paraphrasing or "..."). Omit any fact without a verbatim quote.
+- Put surface spellings in aliases. Do NOT generate IDs, canonical_key, or coverage.
 
 {COMMON_DETAILS_SPEC}
-
 {CANONICAL_UNITS_SPEC}
 
-Return ONLY a valid JSON object with this exact shape:
-{{
-  "candidates": [
-    {{
-      "kind": "hyperparameter|metric_result|component|method|dataset|dependency|link",
-      "name": "string",
-      "aliases": ["optional string"],
-      "description": "short one-sentence context or null",
-      "confidence": 0.0,
-      "extraction_mode": "direct|inferred",
-      "modality": "asserted|hedged|null",
-      "evidence_kind": "abstract|section|paragraph|table|figure|formula|footnote|references|front_matter",
-      "evidence_excerpt": "exact verbatim quote from the chunk body",
-      "details": {{}}
-    }}
-  ]
-}}
-If the chunk contains no relevant facts, return {{"candidates": []}}."""
+Return ONLY JSON:
+{{"candidates":[{{"kind":"...","name":"...","aliases":[],"description":"str|null","confidence":0.9,"extraction_mode":"direct|inferred","modality":"asserted|hedged|null","evidence_kind":"abstract|section|paragraph|table|figure|formula|footnote|references|front_matter","evidence_excerpt":"verbatim quote","details":{{}}}}]}}
+If none, return {{"candidates":[]}}."""
 
-CODE_SYSTEM_PROMPT = f"""You are a precise repository-fact extraction engine following Common Structured Format v1.2.0.
-Your job is to extract atomic, evidence-backed candidate facts from ONE chunk of a parsed Git repository (Python AST summary, config file, shell script, dependency file, or README).
-
-Extract these entity kinds ONLY when directly supported by the chunk text:
-- component: classes, models, modules, layers, blocks, and paper-relevant top-level functions (set role accordingly; use parent for enclosing class/package if shown).
-- hyperparameter: configuration values from YAML/JSON/TOML/INI, argparse defaults, CLI flags in shell scripts, and concrete model/training constants.
-- dataset: dataset loaders, dataset names, or dataset attributes explicitly shown in code or configs.
-- dependency: imported packages or entries from dependency files (requirements.txt, pyproject.toml, setup.cfg).
-- link: explicit absolute URLs (repository, dataset, paper, project page, other).
-- method: named algorithms/techniques/procedures explicitly implemented in code (only when supported by code evidence).
-
-Code evidence strength rules (REQUIRED):
-- Only these evidence kinds PROVE presence in the repository: "file", "function", "class", "config", "script".
-- "readme", "docstring", and "dependency_file" can describe intent or dependencies, but do NOT prove that a model/component/method is implemented.
-- Always pick the most accurate "evidence_kind" matching the chunk ("file", "function", "class", "docstring", "config", "readme", "script", "dependency_file").
-- For code candidates, "modality" MUST ALWAYS be null.
-
-Extraction mode rules (REQUIRED):
-- "direct": explicitly present in the chunk.
-- "inferred": derived from the chunk (e.g., inferred hyperparameter role or renamed concept).
-
-Strict anti-fabrication rules:
-- One fact per entity. Never merge two values into one entity.
-- EVERY candidate MUST include "evidence_excerpt": an EXACT verbatim substring copied from the chunk body (no paraphrasing, no ellipses "...").
-- If you cannot copy a verbatim quote supporting a fact, DO NOT emit that fact.
-- DO NOT generate final canonical IDs, canonical_key, coverage counts, or validation status (Python computes those deterministically).
-- Put original variable/flag names (e.g., "--learning_rate", "lr") in "aliases" when mapping to canonical hyperparameter names.
-- All code hyperparameters should use comparator "eq" unless the code explicitly enforces a bound.
+CODE_SYSTEM_PROMPT = f"""Extract atomic, evidence-backed facts from ONE Git repository chunk (Common Format v1.2.0).
+Kinds: component (classes/models/modules/layers/blocks/key functions), hyperparameter (configs/constants/defaults), dataset, dependency, link (absolute URLs), method (only if implemented).
+Rules:
+- modality MUST be null. extraction_mode: "direct" | "inferred".
+- evidence_excerpt MUST be an EXACT verbatim substring of the chunk body containing the value (no paraphrasing or "..."). Omit any fact without a verbatim quote.
+- Put original flag/var names in aliases. Code hyperparameters use comparator="eq" unless enforcing a bound. Do NOT generate IDs, canonical_key, or coverage.
 
 {COMMON_DETAILS_SPEC}
-
 {CANONICAL_UNITS_SPEC}
 
-Return ONLY a valid JSON object with this exact shape:
-{{
-  "candidates": [
-    {{
-      "kind": "component|hyperparameter|dataset|dependency|link|method",
-      "name": "string",
-      "aliases": ["optional string"],
-      "description": "short one-sentence context or null",
-      "confidence": 0.0,
-      "extraction_mode": "direct|inferred",
-      "modality": null,
-      "evidence_kind": "file|function|class|docstring|config|readme|script|dependency_file",
-      "evidence_excerpt": "exact verbatim quote from the chunk body",
-      "details": {{}}
-    }}
-  ]
-}}
-If the chunk contains no relevant facts, return {{"candidates": []}}."""
+Return ONLY JSON:
+{{"candidates":[{{"kind":"component|hyperparameter|dataset|dependency|link|method","name":"...","aliases":[],"description":"str|null","confidence":0.9,"extraction_mode":"direct|inferred","modality":null,"evidence_kind":"file|function|class|docstring|config|readme|script|dependency_file","evidence_excerpt":"verbatim quote","details":{{}}}}]}}
+If none, return {{"candidates":[]}}."""
 
 
 def build_paper_extraction_messages(chunk: Chunk) -> List[Dict[str, str]]:

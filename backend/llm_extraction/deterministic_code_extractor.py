@@ -144,6 +144,45 @@ def _find_matching_excerpt(candidates: List[str], chunk_text: str) -> str:
     for item in candidates:
         if item and item in chunk_text:
             return item
+    return candidates
+
+
+def extract_requirements_chunk_candidates(
+    chunk: Chunk,
+    extracted_data: Dict[str, Any],
+) -> List[Dict[str, Any]]:
+    """Deterministically extract dependency candidates from requirements.txt."""
+    deps = extracted_data.get("dependencies") or []
+    rel_path = (chunk.location or {}).get("file") or chunk.source_ref
+    candidates: List[Dict[str, Any]] = []
+    for raw_dep in deps:
+        if not isinstance(raw_dep, str):
+            continue
+        spec = raw_dep.strip()
+        if not spec or spec.startswith("#") or spec.startswith("-"):
+            continue
+        match = re.match(r"^([A-Za-z0-9_.\-]+)(?:\[[^\]]+\])?\s*([<>=!~].+)?$", spec)
+        if not match:
+            continue
+        package = match.group(1)
+        version = match.group(2).strip() if match.group(2) else None
+        candidates.append({
+            "kind": "dependency",
+            "name": package,
+            "aliases": [],
+            "description": f"Dependency declared in {rel_path}.",
+            "confidence": 1.0,
+            "extraction_mode": "direct",
+            "modality": None,
+            "evidence_kind": "dependency_file",
+            "evidence_excerpt": spec if spec in chunk.raw_text else package,
+            "details": {
+                "package": package,
+                "version": version,
+                "ecosystem": "python",
+                "requirement_type": "runtime",
+            },
+        })
     return candidates[0] if candidates else ""
 
 
@@ -210,6 +249,45 @@ def extract_sh_chunk_candidates(
                 },
             })
 
+    return candidates
+
+
+def extract_requirements_chunk_candidates(
+    chunk: Chunk,
+    extracted_data: Dict[str, Any],
+) -> List[Dict[str, Any]]:
+    """Deterministically extract dependency candidates from requirements.txt."""
+    deps = extracted_data.get("dependencies") or []
+    rel_path = (chunk.location or {}).get("file") or chunk.source_ref
+    candidates: List[Dict[str, Any]] = []
+    for raw_dep in deps:
+        if not isinstance(raw_dep, str):
+            continue
+        spec = raw_dep.strip()
+        if not spec or spec.startswith("#") or spec.startswith("-"):
+            continue
+        match = re.match(r"^([A-Za-z0-9_.\-]+)(?:\[[^\]]+\])?\s*([<>=!~].+)?$", spec)
+        if not match:
+            continue
+        package = match.group(1)
+        version = match.group(2).strip() if match.group(2) else None
+        candidates.append({
+            "kind": "dependency",
+            "name": package,
+            "aliases": [],
+            "description": f"Dependency declared in {rel_path}.",
+            "confidence": 1.0,
+            "extraction_mode": "direct",
+            "modality": None,
+            "evidence_kind": "dependency_file",
+            "evidence_excerpt": spec if spec in chunk.raw_text else package,
+            "details": {
+                "package": package,
+                "version": version,
+                "ecosystem": "python",
+                "requirement_type": "runtime",
+            },
+        })
     return candidates
 
 
@@ -313,4 +391,43 @@ def extract_argparse_chunk_candidates(
             },
         })
 
+    return candidates
+
+
+def extract_requirements_chunk_candidates(
+    chunk: Chunk,
+    extracted_data: Dict[str, Any],
+) -> List[Dict[str, Any]]:
+    """Deterministically extract dependency candidates from requirements.txt."""
+    deps = extracted_data.get("dependencies") or []
+    rel_path = (chunk.location or {}).get("file") or chunk.source_ref
+    candidates: List[Dict[str, Any]] = []
+    for raw_dep in deps:
+        if not isinstance(raw_dep, str):
+            continue
+        spec = raw_dep.strip()
+        if not spec or spec.startswith("#") or spec.startswith("-"):
+            continue
+        match = re.match(r"^([A-Za-z0-9_.\-]+)(?:\[[^\]]+\])?\s*([<>=!~].+)?$", spec)
+        if not match:
+            continue
+        package = match.group(1)
+        version = match.group(2).strip() if match.group(2) else None
+        candidates.append({
+            "kind": "dependency",
+            "name": package,
+            "aliases": [],
+            "description": f"Dependency declared in {rel_path}.",
+            "confidence": 1.0,
+            "extraction_mode": "direct",
+            "modality": None,
+            "evidence_kind": "dependency_file",
+            "evidence_excerpt": spec if spec in chunk.raw_text else package,
+            "details": {
+                "package": package,
+                "version": version,
+                "ecosystem": "python",
+                "requirement_type": "runtime",
+            },
+        })
     return candidates

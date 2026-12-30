@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 import time
 from typing import Any, Dict, List, Optional
 
@@ -117,6 +118,8 @@ class GroqClient:
         self.retry_backoff_seconds = max(0.0, float(retry_backoff_seconds))
         self.min_request_interval_seconds = max(0.0, float(min_request_interval_seconds))
         self._last_request_ts = 0.0
+        self._cooldown_until_ts = 0.0
+        self._pace_lock = threading.Lock()
         self.timeout = timeout
         self.use_json_mode = use_json_mode
         self._client = client if client is not None else Groq(
@@ -149,12 +152,14 @@ class GroqClient:
         last_error: Optional[Exception] = None
 
         for attempt in range(1, self.max_retries + 1):
-            if self.min_request_interval_seconds > 0 and self._last_request_ts > 0:
-                elapsed = time.monotonic() - self._last_request_ts
-                remaining = self.min_request_interval_seconds - elapsed
-                if remaining > 0:
-                    time.sleep(remaining)
-            self._last_request_ts = time.monotonic()
+            with self._pace_lock:
+                now = time.monotonic()
+                wait_until = self._cooldown_until_ts
+                if self.min_request_interval_seconds > 0 and self._last_request_ts > 0:
+                    wait_until = max(wait_until, self._last_request_ts + self.min_request_interval_seconds)
+                if wait_until > now:
+                    time.sleep(wait_until - now)
+                self._last_request_ts = time.monotonic()
 
             try:
                 response = self._create_completion(
@@ -176,6 +181,11 @@ class GroqClient:
                         else self.retry_backoff_seconds * (2 ** (attempt - 1))
                     )
                     if wait_seconds > 0:
+                        with self._pace_lock:
+                            self._cooldown_until_ts = max(
+                                self._cooldown_until_ts,
+                                time.monotonic() + wait_seconds,
+                            )
                         time.sleep(wait_seconds)
                     continue
                 raise GroqClientError(

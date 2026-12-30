@@ -717,6 +717,7 @@ def run_extraction_pipeline(
     groq_client: Optional[GroqClient] = None,
     max_chunk_chars: int = 6000,
     resume: bool = True,
+    max_concurrency: int = 3,
     on_progress: Optional[Callable[[int, int, str, str], None]] = None,
 ) -> Dict[str, Any]:
     resolved_type = identify_source_type(
@@ -753,6 +754,7 @@ def run_extraction_pipeline(
             max_chunk_chars=max_chunk_chars,
             checkpoint_path=resolved_ckpt,
             resume=resume,
+            max_concurrency=max_concurrency,
             on_progress=on_progress,
         )
         resolved_output = Path(output_path) if output_path else DEFAULT_OUTPUT_DIR / "output1.json"
@@ -772,6 +774,7 @@ def run_extraction_pipeline(
             max_chunk_chars=max_chunk_chars,
             checkpoint_path=resolved_ckpt,
             resume=resume,
+            max_concurrency=max_concurrency,
             on_progress=on_progress,
         )
         resolved_output = Path(output_path) if output_path else DEFAULT_OUTPUT_DIR / "output2.json"
@@ -807,6 +810,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--url", default=None)
     parser.add_argument("--model", default=None)
     parser.add_argument("--max-chunk-chars", type=int, default=6000)
+    parser.add_argument("--max-concurrency", type=int, default=3)
     parser.add_argument("--no-resume", action="store_true")
     args = parser.parse_args(argv)
 
@@ -823,6 +827,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         model=args.model,
         max_chunk_chars=args.max_chunk_chars,
         resume=not args.no_resume,
+        max_concurrency=args.max_concurrency,
     )
     print(json.dumps(result, indent=2))
     return 0 if result["validation_status"] == "valid" else 1

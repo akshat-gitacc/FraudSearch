@@ -235,16 +235,76 @@ def _build_paper_chunks_from_blocks(
     items: List[Dict[str, Any]],
     max_chars: int,
 ) -> List[Chunk]:
-    chunks: List[Chunk] = []
+    """Build paper chunks, packing small consecutive items up to max_chars."""
+    expanded: List[Dict[str, Any]] = []
     for idx, item in enumerate(items):
-        blocks = item["blocks"]
-        groups = _split_long_blocks(blocks, max_chars)
+        groups = _split_long_blocks(item["blocks"], max_chars)
         for part_idx, group_text in enumerate(groups):
             base_ref = item["source_ref"]
             source_ref = base_ref if len(groups) == 1 else f"{base_ref}#part{part_idx + 1}"
             location = _empty_location()
             location.update(item["location"])
-            header_parts = [f"Source parser: {item['origin_parser']}"]
+            expanded.append({
+                "unit_kind": item["unit_kind"],
+                "origin_parser": item["origin_parser"],
+                "source_ref": source_ref,
+                "location": location,
+                "text": group_text,
+                "part": part_idx + 1,
+                "total_parts": len(groups),
+            })
+
+    if not expanded:
+        return []
+
+    batches: List[List[Dict[str, Any]]] = []
+    current_batch: List[Dict[str, Any]] = []
+    current_len = 0
+
+    for entry in expanded:
+        entry_len = len(entry["text"])
+        # Keep large tables isolated; pack smaller consecutive items up to max_chars.
+        is_large_table = entry["unit_kind"] == "table" and entry_len > max_chars // 2
+        if is_large_table:
+            if current_batch:
+                batches.append(current_batch)
+                current_batch = []
+                current_len = 0
+            batches.append([entry])
+            continue
+
+        marker_overhead = 80
+        added = entry_len + marker_overhead + (2 if current_batch else 0)
+        if current_batch and (
+            current_len + added > max_chars
+            or current_batch[0]["origin_parser"] != entry["origin_parser"]
+        ):
+            batches.append(current_batch)
+            current_batch = [entry]
+            current_len = entry_len + marker_overhead
+        else:
+            current_batch.append(entry)
+            current_len += added
+
+    if current_batch:
+        batches.append(current_batch)
+
+    kind_priority = {
+        "abstract": 0,
+        "table": 1,
+        "section": 2,
+        "figure": 3,
+        "formula": 4,
+        "footnote": 5,
+        "front_matter": 6,
+    }
+
+    chunks: List[Chunk] = []
+    for idx, batch in enumerate(batches):
+        if len(batch) == 1:
+            entry = batch[0]
+            location = entry["location"]
+            header_parts = [f"Source parser: {entry['origin_parser']}"]
             if location.get("section"):
                 header_parts.append(f"Section: {location['section']}")
             if location.get("page") is not None:
@@ -254,23 +314,70 @@ def _build_paper_chunks_from_blocks(
             if location.get("figure"):
                 header_parts.append(f"Figure: {location['figure']}")
             header = "\n".join(header_parts)
-            formatted = f"{header}\n\n{group_text}"
+            raw_text = entry["text"]
+            source_ref = entry["source_ref"]
             chunks.append(
                 Chunk(
-                    chunk_id=_make_chunk_id("paper", source_ref, idx * 100 + part_idx, group_text),
+                    chunk_id=_make_chunk_id("paper", source_ref, idx, raw_text),
                     source_type="paper",
-                    unit_kind=item["unit_kind"],
+                    unit_kind=entry["unit_kind"],
                     source_ref=source_ref,
                     location=location,
-                    text=formatted,
-                    raw_text=group_text,
+                    text=f"{header}\n\n{raw_text}",
+                    raw_text=raw_text,
                     metadata={
-                        "origin_parser": item["origin_parser"],
-                        "part": part_idx + 1,
-                        "total_parts": len(groups),
+                        "origin_parser": entry["origin_parser"],
+                        "part": entry["part"],
+                        "total_parts": entry["total_parts"],
                     },
                 )
             )
+            continue
+
+        primary = min(batch, key=lambda e: kind_priority.get(e["unit_kind"], 99))
+        location = dict(primary["location"])
+        sections = []
+        for e in batch:
+            sec = e["location"].get("section")
+            if sec and sec not in sections:
+                sections.append(sec)
+        rendered_parts: List[str] = []
+        for e in batch:
+            loc = e["location"]
+            tag_parts = [e["unit_kind"]]
+            if loc.get("section"):
+                tag_parts.append(loc["section"])
+            if loc.get("page") is not None:
+                tag_parts.append(f"p.{loc['page']}")
+            if loc.get("table"):
+                tag_parts.append(str(loc["table"]))
+            if loc.get("figure"):
+                tag_parts.append(str(loc["figure"]))
+            rendered_parts.append(f"[{' | '.join(tag_parts)}]\n{e['text']}")
+
+        raw_text = "\n\n".join(rendered_parts)
+        source_ref = f"{batch[0]['source_ref']}..+{len(batch)-1}"
+        header_parts = [f"Source parser: {primary['origin_parser']}"]
+        if sections:
+            header_parts.append(f"Sections: {' ; '.join(sections[:4])}")
+        if location.get("page") is not None:
+            header_parts.append(f"Page: {location['page']}")
+        header = "\n".join(header_parts)
+        chunks.append(
+            Chunk(
+                chunk_id=_make_chunk_id("paper", source_ref, idx, raw_text),
+                source_type="paper",
+                unit_kind=primary["unit_kind"],
+                source_ref=source_ref,
+                location=location,
+                text=f"{header}\n\n{raw_text}",
+                raw_text=raw_text,
+                metadata={
+                    "origin_parser": primary["origin_parser"],
+                    "packed_count": len(batch),
+                },
+            )
+        )
     return chunks
 
 
@@ -794,9 +901,21 @@ def _group_scope_records(
         "assertions",
         "control_structures",
     )
+    lines_with_expr: Dict[Tuple[str, ...], set] = {}
+    for category in ("assignments", "function_calls"):
+        for record in extracted_data.get(category) or []:
+            scope = tuple(record.get("scope") or [])
+            line_no = (record.get("location") or {}).get("start_line")
+            if line_no is not None:
+                lines_with_expr.setdefault(scope, set()).add(line_no)
+
     for category in selected_categories:
         for record in extracted_data.get(category) or []:
             scope = tuple(record.get("scope") or [])
+            if category == "numerical_literals":
+                line_no = (record.get("location") or {}).get("start_line")
+                if line_no is not None and line_no in lines_with_expr.get(scope, set()):
+                    continue
             if category in {"classes", "functions"} and record.get("name"):
                 owner_scope = scope + (record["name"],)
             else:

@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
+import threading
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Union
 
@@ -32,8 +34,6 @@ def _atomic_write_json(path: Path, data: Dict[str, Any]) -> None:
     tmp_path = path.with_suffix(path.suffix + ".tmp")
     with tmp_path.open("w", encoding="utf-8") as handle:
         json.dump(data, handle, indent=2, ensure_ascii=False)
-        handle.flush()
-        os.fsync(handle.fileno())
     os.replace(tmp_path, path)
 
 
@@ -106,6 +106,7 @@ def extract_paper(
     max_chunk_chars: int = DEFAULT_MAX_CHUNK_CHARS,
     checkpoint_path: Optional[Union[str, Path]] = None,
     resume: bool = True,
+    max_concurrency: int = 3,
     on_progress: Optional[Callable[[int, int, str, str], None]] = None,
 ) -> Dict[str, Any]:
     docling_content, docling_name = _load_xml_input(docling_xml, "docling.xml")
@@ -145,6 +146,9 @@ def extract_paper(
 
     total = len(chunks)
     model_name = getattr(client, "model", None)
+    pending: List[tuple[int, Chunk, str]] = []
+    state_lock = threading.Lock()
+
     for idx, chunk in enumerate(chunks, start=1):
         chunk_texts[chunk.chunk_id] = chunk.raw_text
         cache_key = _make_cache_key(model_name, PAPER_SYSTEM_PROMPT, chunk.raw_text)
@@ -161,43 +165,64 @@ def extract_paper(
             all_candidates.extend(_attach_chunk_context(cached_candidates, chunk))
             if on_progress:
                 on_progress(idx, total, chunk.chunk_id, "cached")
-            continue
+        else:
+            pending.append((idx, chunk, cache_key))
 
+    def _process_one(item: tuple[int, Chunk, str]) -> tuple[int, Chunk, str, List[Dict[str, Any]], Optional[str]]:
+        idx_val, ch, ckey = item
+        local_texts: Dict[str, str] = {}
         try:
-            enriched_candidates = _complete_paper_chunk_recursive(chunk, client, chunk_texts)
-            # Store sub-chunk context on cached entries when split occurred, or raw candidates when not split.
-            raw_for_cache = [
-                {k: v for k, v in item.items() if not k.startswith("_")}
-                if item.get("_chunk_id") == chunk.chunk_id
-                else item
-                for item in enriched_candidates
-            ]
-            chunk_state[chunk.chunk_id] = {
-                "status": "ok",
-                "source_ref": chunk.source_ref,
-                "cache_key": cache_key,
-                "candidates": raw_for_cache,
-            }
-            items_processed += 1
-            all_candidates.extend(enriched_candidates)
-            if on_progress:
-                on_progress(idx, total, chunk.chunk_id, "ok")
+            enriched = _complete_paper_chunk_recursive(ch, client, local_texts)
+            with state_lock:
+                chunk_texts.update(local_texts)
+            return idx_val, ch, ckey, enriched, None
         except (GroqClientError, Exception) as exc:
-            error_msg = f"Failed chunk '{chunk.source_ref}': {exc}"
-            chunk_state[chunk.chunk_id] = {
-                "status": "failed",
-                "source_ref": chunk.source_ref,
-                "cache_key": cache_key,
-                "error": str(exc),
-                "candidates": [],
-            }
-            items_failed += 1
-            uninspected_scope.append(chunk.source_ref)
-            warnings.append(error_msg)
-            if on_progress:
-                on_progress(idx, total, chunk.chunk_id, "failed")
+            return idx_val, ch, ckey, [], str(exc)
 
-        if ckpt_file is not None:
+    workers = max(1, min(int(max_concurrency), len(pending))) if pending else 1
+    completed_since_save = 0
+    if pending:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_process_one, item) for item in pending]
+            for fut in as_completed(futures):
+                idx_val, chunk, cache_key, enriched_candidates, err = fut.result()
+                if err is None:
+                    raw_for_cache = [
+                        {k: v for k, v in item.items() if not k.startswith("_")}
+                        if item.get("_chunk_id") == chunk.chunk_id
+                        else item
+                        for item in enriched_candidates
+                    ]
+                    chunk_state[chunk.chunk_id] = {
+                        "status": "ok",
+                        "source_ref": chunk.source_ref,
+                        "cache_key": cache_key,
+                        "candidates": raw_for_cache,
+                    }
+                    items_processed += 1
+                    all_candidates.extend(enriched_candidates)
+                    if on_progress:
+                        on_progress(idx_val, total, chunk.chunk_id, "ok")
+                else:
+                    chunk_state[chunk.chunk_id] = {
+                        "status": "failed",
+                        "source_ref": chunk.source_ref,
+                        "cache_key": cache_key,
+                        "error": err,
+                        "candidates": [],
+                    }
+                    items_failed += 1
+                    uninspected_scope.append(chunk.source_ref)
+                    warnings.append(f"Failed chunk '{chunk.source_ref}': {err}")
+                    if on_progress:
+                        on_progress(idx_val, total, chunk.chunk_id, "failed")
+
+                completed_since_save += 1
+                if ckpt_file is not None and completed_since_save >= 4:
+                    _atomic_write_json(ckpt_file, checkpoint)
+                    completed_since_save = 0
+
+        if ckpt_file is not None and completed_since_save > 0:
             _atomic_write_json(ckpt_file, checkpoint)
 
     if not chunks:
