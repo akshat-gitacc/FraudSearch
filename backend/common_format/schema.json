@@ -1,0 +1,927 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://common-format.local/schema-1.2.0.json",
+  "title": "Common Structured Format v1.2.0",
+  "description": "One representation for structured document (paper) output and structured repository (code) output, so a discrepancy engine can compare them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "coverage",
+    "evidence",
+    "entities"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    },
+    "normalization": {
+      "$ref": "#/$defs/normalization"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "id",
+        "parser",
+        "source_files"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "paper",
+            "code"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parser": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "source_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "commit_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extraction_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "items_discovered",
+        "items_processed",
+        "items_failed",
+        "uninspected_scope",
+        "warnings"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "files",
+            "sections",
+            "mixed"
+          ]
+        },
+        "items_discovered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items_processed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items_failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uninspected_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "normalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "llm_model",
+        "normalized_at",
+        "validation_status",
+        "warnings"
+      ],
+      "properties": {
+        "llm_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "normalized_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "validation_status": {
+          "enum": [
+            "pending",
+            "valid",
+            "invalid"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "location",
+        "excerpt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "abstract",
+            "section",
+            "paragraph",
+            "table",
+            "figure",
+            "formula",
+            "footnote",
+            "references",
+            "front_matter",
+            "file",
+            "function",
+            "class",
+            "docstring",
+            "config",
+            "readme",
+            "script",
+            "dependency_file"
+          ]
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "symbol": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "section": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "page": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "line_start": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "line_end": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "table": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "figure": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "required": [
+                "section"
+              ],
+              "properties": {
+                "section": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "required": [
+                "page"
+              ],
+              "properties": {
+                "page": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "required": [
+                "line_start"
+              ],
+              "properties": {
+                "line_start": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "required": [
+                "table"
+              ],
+              "properties": {
+                "table": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "required": [
+                "figure"
+              ],
+              "properties": {
+                "figure": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "attribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "canonical_key",
+        "value",
+        "value_type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        "value_type": {
+          "enum": [
+            "number",
+            "integer",
+            "string",
+            "boolean"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "entity": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hyperparameter_entity"
+        },
+        {
+          "$ref": "#/$defs/metric_result_entity"
+        },
+        {
+          "$ref": "#/$defs/component_entity"
+        },
+        {
+          "$ref": "#/$defs/method_entity"
+        },
+        {
+          "$ref": "#/$defs/dataset_entity"
+        },
+        {
+          "$ref": "#/$defs/dependency_entity"
+        },
+        {
+          "$ref": "#/$defs/link_entity"
+        }
+      ]
+    },
+    "entity_base": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "canonical_key",
+        "evidence_ids",
+        "extraction_mode",
+        "details"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "hyperparameter",
+            "metric_result",
+            "component",
+            "method",
+            "dataset",
+            "dependency",
+            "link"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "extraction_mode": {
+          "enum": [
+            "direct",
+            "inferred"
+          ]
+        },
+        "modality": {
+          "enum": [
+            "asserted",
+            "hedged",
+            null
+          ]
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "hyperparameter_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "value_type",
+        "comparator",
+        "scope"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        "value_type": {
+          "enum": [
+            "number",
+            "integer",
+            "string",
+            "boolean"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comparator": {
+          "enum": [
+            "eq",
+            "gte",
+            "lte",
+            "range"
+          ]
+        },
+        "value_upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "model",
+            "training",
+            "data",
+            "evaluation",
+            "other"
+          ]
+        },
+        "symbol": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_context": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "hyperparameter_entity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/entity_base"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "hyperparameter"
+            },
+            "details": {
+              "$ref": "#/$defs/hyperparameter_details"
+            }
+          },
+          "required": [
+            "kind",
+            "details"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "metric_result_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "dataset",
+        "model",
+        "value"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "split": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "higher_is_better",
+            "lower_is_better",
+            null
+          ]
+        }
+      }
+    },
+    "metric_result_entity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/entity_base"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "metric_result"
+            },
+            "details": {
+              "$ref": "#/$defs/metric_result_details"
+            }
+          },
+          "required": [
+            "kind",
+            "details"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "component_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "model",
+            "module",
+            "layer",
+            "block",
+            "pipeline_stage",
+            "other"
+          ]
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        }
+      }
+    },
+    "component_entity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/entity_base"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "component"
+            },
+            "details": {
+              "$ref": "#/$defs/component_details"
+            }
+          },
+          "required": [
+            "kind",
+            "details"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "method_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "algorithm",
+            "technique",
+            "training_procedure",
+            "evaluation_procedure",
+            "other"
+          ]
+        },
+        "formula": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "method_entity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/entity_base"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "method"
+            },
+            "details": {
+              "$ref": "#/$defs/method_details"
+            }
+          },
+          "required": [
+            "kind",
+            "details"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "dataset_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        }
+      }
+    },
+    "dataset_entity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/entity_base"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "dataset"
+            },
+            "details": {
+              "$ref": "#/$defs/dataset_details"
+            }
+          },
+          "required": [
+            "kind",
+            "details"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "dependency_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "version"
+      ],
+      "properties": {
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ecosystem": {
+          "enum": [
+            "python",
+            "conda",
+            "npm",
+            "system",
+            "other",
+            null
+          ]
+        },
+        "requirement_type": {
+          "enum": [
+            "runtime",
+            "development",
+            "optional",
+            "unknown",
+            null
+          ]
+        }
+      }
+    },
+    "dependency_entity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/entity_base"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "dependency"
+            },
+            "details": {
+              "$ref": "#/$defs/dependency_details"
+            }
+          },
+          "required": [
+            "kind",
+            "details"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "link_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "link_type"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "link_type": {
+          "enum": [
+            "code_repository",
+            "dataset",
+            "paper",
+            "project_page",
+            "other"
+          ]
+        }
+      }
+    },
+    "link_entity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/entity_base"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "link"
+            },
+            "details": {
+              "$ref": "#/$defs/link_details"
+            }
+          },
+          "required": [
+            "kind",
+            "details"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}
