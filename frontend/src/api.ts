@@ -1,6 +1,8 @@
-import type { Report, RunResponse } from "./types";
+import type { Report, RunState, RunResponse } from "./types";
 
-export type AnalyzeResponse = { run_id: string; state: string; stage: string };
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+
+export type AnalyzeResponse = Partial<RunResponse> & { run_id: string; state: RunState; stage: string };
 
 async function readError(response: Response): Promise<string> {
   try {
@@ -19,19 +21,19 @@ export async function startAnalysis(pdf: File, repoUrl: string): Promise<Analyze
   const form = new FormData();
   form.append("pdf", pdf, pdf.name);
   form.append("repo_url", repoUrl.trim());
-  const response = await fetch("/api/analyze", { method: "POST", body: form });
+  const response = await fetch(`${API_BASE_URL}/api/analyze`, { method: "POST", body: form });
   if (!response.ok) throw new Error(await readError(response));
   return response.json();
 }
 
 export async function fetchRun(runId: string): Promise<RunResponse> {
-  const response = await fetch(`/api/runs/${runId}`);
+  const response = await fetch(`${API_BASE_URL}/api/runs/${runId}`);
   if (!response.ok) throw new Error(await readError(response));
   return response.json();
 }
 
 export async function fetchReport(runId: string): Promise<Report> {
-  const response = await fetch(`/api/runs/${runId}/report`);
+  const response = await fetch(`${API_BASE_URL}/api/runs/${runId}/report`);
   if (!response.ok) throw new Error(await readError(response));
   return response.json();
 }
