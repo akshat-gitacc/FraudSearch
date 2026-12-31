@@ -397,21 +397,78 @@ def normalize_unit(unit: str) -> str:
     return UNIT_ALIASES.get(raw.lower(), raw)
 
 
+# Canonical entity aliases. Keys are normalize_name outputs. Values are the
+# canonical key used on both paper and code sides so surface spelling noise
+# (NumPy vs numpy, sklearn vs scikit-learn) cannot produce contradictory
+# "missing in code" and "missing in paper" findings for the same entity.
+ENTITY_ALIASES: Dict[str, Dict[str, str]] = {
+    "dependency": {
+        "num_py": "numpy",
+        "numpy": "numpy",
+        "np": "numpy",
+        "sci_py": "scipy",
+        "scipy": "scipy",
+        "py_torch": "torch",
+        "pytorch": "torch",
+        "scikit_learn": "scikit_learn",
+        "scikitlearn": "scikit_learn",
+        "sklearn": "scikit_learn",
+        "opencv": "opencv_python",
+        "cv2": "opencv_python",
+        "open_cv": "opencv_python",
+        "py_yaml": "pyyaml",
+        "pyyaml": "pyyaml",
+        "pil": "pillow",
+        "python_imaging_library": "pillow",
+    },
+}
+
+# Canonical metric names. Aliases that mean the same metric join to one key.
+METRIC_ALIASES: Dict[str, str] = {
+    "acc": "accuracy",
+    "top1_accuracy": "accuracy",
+    "top_1_accuracy": "accuracy",
+    "roc_auc": "auroc",
+    "roc_auc_score": "auroc",
+    "au_roc": "auroc",
+    "area_under_roc_curve": "auroc",
+    "mean_squared_error": "mse",
+    "root_mean_squared_error": "rmse",
+    "mean_absolute_error": "mae",
+    "mean_absolute_percentage_error": "mape",
+    "f1_score": "f1",
+}
+
+
+def canonicalize_name(kind: str, text: str) -> str:
+    """Return the canonical key for an entity name of a given kind."""
+    base = normalize_name(text)
+    return ENTITY_ALIASES.get(kind, {}).get(base, base)
+
+
+def canonical_metric_name(text: str) -> str:
+    """Return the canonical metric name, folding known aliases."""
+    base = normalize_name(text)
+    return METRIC_ALIASES.get(base, base)
+
+
 def canonical_key_for_entity(entity: Dict[str, Any]) -> str:
     """Compute the join key for an entity. The engine matches on this key."""
     kind = entity.get("kind")
     details = entity.get("details") or {}
     if kind in ("hyperparameter", "component", "method", "dataset"):
-        return normalize_name(entity.get("name", ""))
+        return canonicalize_name(kind, entity.get("name", ""))
     if kind == "dependency":
-        return normalize_name(details.get("package") or entity.get("name", ""))
+        return canonicalize_name(
+            "dependency", details.get("package") or entity.get("name", "")
+        )
     if kind == "link":
         return canonical_url(details.get("url") or "")
     if kind == "metric_result":
         parts = [
-            normalize_name(details.get("metric") or ""),
-            normalize_name(details.get("dataset") or ""),
-            normalize_name(details.get("model") or ""),
+            canonical_metric_name(details.get("metric") or ""),
+            canonicalize_name("dataset", details.get("dataset") or ""),
+            canonicalize_name("component", details.get("model") or ""),
         ]
         return "::".join(part for part in parts if part)
     return ""

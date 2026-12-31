@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 import math
+import re
 from pathlib import Path
 import sys
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -170,6 +171,13 @@ def _base_confidence(
     return round(max(0.0, min(1.0, score)), 3)
 
 
+def _normalize_version_spec(version: Optional[str]) -> Optional[str]:
+    if not isinstance(version, str) or not version.strip():
+        return None
+    cleaned = re.sub(r"^\s*(?:===|==|~=|>=|<=|!=|>|<|=)\s*", "", version.strip())
+    return cleaned.strip().lower() or None
+
+
 def _compare_hyperparameter_pair(
     p_ent: Dict[str, Any],
     c_ent: Dict[str, Any],
@@ -234,6 +242,130 @@ def _compare_hyperparameter_pair(
     if normalize_ml_string(p_val) == normalize_ml_string(c_val):
         return ("CONFIGURATION", "MATCH", f"Paper ('{p_val}') matches code ('{c_val}').")
     return ("CONFIGURATION", "POTENTIAL_MISMATCH", f"Paper specifies '{p_val}', whereas code uses '{c_val}'.")
+
+
+_SPLIT_ALIASES = {
+    "test": "test",
+    "testing": "test",
+    "test_set": "test",
+    "validation": "validation",
+    "valid": "validation",
+    "val": "validation",
+    "dev": "validation",
+    "development": "validation",
+    "train": "train",
+    "training": "train",
+    "train_set": "train",
+}
+
+
+def _normalize_split(value: Optional[str]) -> Optional[str]:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    normalized = cf.normalize_name(value)
+    return _SPLIT_ALIASES.get(normalized, normalized)
+
+
+def _compare_metric_pair(
+    p_ent: Dict[str, Any],
+    c_ent: Dict[str, Any],
+    rel_tol: float,
+    abs_tol: float,
+) -> Tuple[str, str, str, float]:
+    """Compare two metric_result entities including value, unit, split, dataset and context.
+
+    Equal numeric values are not enough for MATCH. Split, dataset, model and
+    unit context must agree too, otherwise the result is PARTIAL_MATCH.
+    """
+    p_det = p_ent.get("details") or {}
+    c_det = c_ent.get("details") or {}
+    p_val, c_val = p_det.get("value"), c_det.get("value")
+    if not isinstance(p_val, (int, float)) or not isinstance(c_val, (int, float)):
+        return ("UNVERIFIABLE", "LOW", "Metric values are not numeric and cannot be compared.", 0.6)
+
+    p_metric = cf.canonical_metric_name(p_det.get("metric") or "")
+    c_metric = cf.canonical_metric_name(c_det.get("metric") or "")
+    p_dataset = cf.canonicalize_name("dataset", p_det.get("dataset") or "") or None
+    c_dataset = cf.canonicalize_name("dataset", c_det.get("dataset") or "") or None
+    p_model = cf.canonicalize_name("component", p_det.get("model") or "") or None
+    c_model = cf.canonicalize_name("component", c_det.get("model") or "") or None
+    p_split = _normalize_split(p_det.get("split"))
+    c_split = _normalize_split(c_det.get("split"))
+    p_unit = cf.normalize_unit(p_det.get("unit") or "") or None
+    c_unit = cf.normalize_unit(c_det.get("unit") or "") or None
+
+    context_diffs: List[str] = []
+    if p_metric and c_metric and p_metric != c_metric:
+        context_diffs.append(f"metric name ('{p_det.get('metric')}' vs '{c_det.get('metric')}')")
+    if p_dataset and c_dataset and p_dataset != c_dataset:
+        context_diffs.append(f"dataset ('{p_det.get('dataset')}' vs '{c_det.get('dataset')}')")
+    if p_model and c_model and p_model != c_model:
+        context_diffs.append(f"model ('{p_det.get('model')}' vs '{c_det.get('model')}')")
+    if p_split and c_split and p_split != c_split:
+        context_diffs.append(f"evaluation split ('{p_det.get('split')}' vs '{c_det.get('split')}')")
+
+    soft_notes: List[str] = []
+    if p_split and not c_split:
+        soft_notes.append(f"code does not state the evaluation split (paper: '{p_det.get('split')}')")
+    if c_split and not p_split:
+        soft_notes.append(f"paper does not state the evaluation split (code: '{c_det.get('split')}')")
+    if p_dataset and not c_dataset:
+        soft_notes.append(f"code does not state the dataset (paper: '{p_det.get('dataset')}')")
+    if c_dataset and not p_dataset:
+        soft_notes.append(f"paper does not state the dataset (code: '{c_det.get('dataset')}')")
+    if p_model and not c_model:
+        soft_notes.append(f"code does not state the model (paper: '{p_det.get('model')}')")
+    if c_model and not p_model:
+        soft_notes.append(f"paper does not state the model (code: '{c_det.get('model')}')")
+
+    conv_prefix = ""
+    unit_confirmed = True
+    if p_unit != c_unit:
+        if p_unit is None or c_unit is None:
+            missing_side = "code" if c_unit is None else "paper"
+            present_unit = p_unit or c_unit
+            soft_notes.append(f"{missing_side} does not state the unit (other side: '{present_unit}')")
+            unit_confirmed = False
+        else:
+            compatible, converted_p, converted_c, conv_note = convert_to_compatible_units(
+                p_val, p_unit, c_val, c_unit
+            )
+            if not compatible:
+                return (
+                    "UNVERIFIABLE",
+                    "LOW",
+                    f"Metric unit mismatch: paper='{p_unit}', code='{c_unit}'. Values cannot be compared without a unit rule.",
+                    0.6,
+                )
+            conv_prefix = f"{conv_note} " if conv_note else ""
+            p_val, c_val = converted_p, converted_c
+
+    values_equal = _numbers_equal(p_val, c_val, rel_tol, abs_tol)
+    metric_label = p_det.get("metric") or c_det.get("metric") or "metric"
+    if not values_equal:
+        context_text = f" Context differs: {'; '.join(context_diffs)}." if context_diffs else ""
+        explanation = (
+            f"{conv_prefix}Paper reports {metric_label}={p_det.get('value')}, "
+            f"whereas code has {c_det.get('value')}.{context_text}"
+        )
+        return ("POTENTIAL_MISMATCH", "HIGH" if context_diffs else "MEDIUM", explanation, 1.0)
+
+    if context_diffs:
+        explanation = (
+            f"{conv_prefix}Values agree ({p_det.get('value')}), but the evaluation context differs: "
+            f"{' ; '.join(context_diffs)}. Equal numbers are not treated as equivalent results."
+        )
+        return ("PARTIAL_MATCH", "MEDIUM", explanation, 0.9)
+
+    if soft_notes or not unit_confirmed:
+        explanation = (
+            f"{conv_prefix}Values agree ({p_det.get('value')}), but the result context is incomplete: "
+            f"{' ; '.join(soft_notes)}."
+        )
+        return ("PARTIAL_MATCH", "LOW", explanation, 0.85)
+
+    explanation = f"{conv_prefix}Metric {metric_label}={p_det.get('value')} matches value, unit and evaluation context."
+    return ("MATCH", "INFO", explanation, 1.0)
 
 
 def _compare_attributes(
@@ -410,7 +542,7 @@ def _evaluate_group(
         category = "CONFIGURATION" if "CONFIGURATION" in categories else "NUMERICAL"
 
         if all(s == "MATCH" for s in statuses):
-            status = "MATCH" if group.match_reason in {"exact", "synonym"} else "PARTIAL_MATCH"
+            status = "MATCH" if group.match_reason in {"exact", "synonym", "scope_aligned"} else "PARTIAL_MATCH"
             severity = "INFO"
             explanation = f"{note_prefix}{pair_results[0][2]}"
         elif any(s == "MATCH" for s in statuses):
@@ -445,22 +577,31 @@ def _evaluate_group(
         }
 
     if kind == "metric_result":
-        p_det, c_det = p_ents[0]["details"], present_c_ents[0]["details"]
-        p_unit = cf.normalize_unit(p_det.get("unit") or "") or None
-        c_unit = cf.normalize_unit(c_det.get("unit") or "") or None
-        compatible, p_num, c_num, conv_note = convert_to_compatible_units(
-            p_det["value"], p_unit, c_det["value"], c_unit
-        )
-        conv_prefix = f"{conv_note} " if conv_note else ""
-        if not compatible:
-            status, severity = "UNVERIFIABLE", "LOW"
-            explanation = f"{note_prefix}Metric unit mismatch: paper='{p_unit}', code='{c_unit}'."
-        elif _numbers_equal(p_num, c_num, rel_tol, abs_tol):
+        p_det = p_ents[0]["details"]
+        pair_results = [
+            _compare_metric_pair(pe, ce, rel_tol, abs_tol)
+            for pe in p_ents
+            for ce in present_c_ents
+        ]
+        statuses = [r[0] for r in pair_results]
+        if all(s == "MATCH" for s in statuses):
             status, severity = "MATCH", "INFO"
-            explanation = f"{note_prefix}{conv_prefix}Reported metric {p_det['metric']} ({p_det['value']}) matches code ({c_det['value']})."
-        else:
+        elif any(s == "POTENTIAL_MISMATCH" for s in statuses):
             status, severity = "POTENTIAL_MISMATCH", "MEDIUM"
-            explanation = f"{note_prefix}{conv_prefix}Paper reports {p_det['metric']}={p_det['value']}, whereas code has {c_det['value']}."
+        elif any(s == "PARTIAL_MATCH" for s in statuses):
+            status, severity = "PARTIAL_MATCH", "LOW"
+        elif all(s == "UNVERIFIABLE" for s in statuses):
+            status, severity = "UNVERIFIABLE", "LOW"
+        elif any(s == "UNVERIFIABLE" for s in statuses):
+            status, severity = "PARTIAL_MATCH", "LOW"
+        else:
+            status, severity = statuses[0], "LOW"
+        worst = next(
+            (r for r in pair_results if r[0] == status),
+            next((r for r in pair_results if r[0] != "MATCH"), pair_results[0]),
+        )
+        explanation = f"{note_prefix}{worst[2]}"
+        confidence = round(max(0.0, min(1.0, confidence * worst[3])), 3)
         return {
             "category": "METRIC",
             "status": status,
@@ -478,7 +619,9 @@ def _evaluate_group(
     if kind == "dependency":
         p_ver = (p_ents[0].get("details") or {}).get("version")
         c_ver = (present_c_ents[0].get("details") or {}).get("version")
-        if p_ver and c_ver and p_ver.strip() != c_ver.strip():
+        p_ver_norm = _normalize_version_spec(p_ver)
+        c_ver_norm = _normalize_version_spec(c_ver)
+        if p_ver_norm and c_ver_norm and p_ver_norm != c_ver_norm:
             status, severity = "PARTIAL_MATCH", "LOW"
             explanation = f"{note_prefix}Package '{p_ents[0]['details']['package']}' present on both sides with different versions (paper={p_ver}, code={c_ver})."
         else:

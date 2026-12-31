@@ -7,11 +7,44 @@ from pathlib import Path
 from typing import List, Optional
 
 from backend.comparison.comparator import compare_files
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="FraudSearch Backend Orchestrator")
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    run_parser = subparsers.add_parser(
+        "run",
+        help="Run the complete FraudSearch workflow on a PDF and a versioned GitHub repository.",
+    )
+    run_parser.add_argument("--pdf", required=True, help="Path to the research paper PDF.")
+    run_parser.add_argument(
+        "--repo",
+        required=True,
+        help="Versioned GitHub URL: https://github.com/<owner>/<repo>/tree/<commit>",
+    )
+    run_parser.add_argument("-o", "--output-dir", default=None, help="Directory for all pipeline outputs.")
+    run_parser.add_argument("--source-id", default=None, help="Paper document id (for example PAPER_001).")
+    run_parser.add_argument("--repo-source-id", default=None, help="Repository document id.")
+    run_parser.add_argument("--model", default=None, help="Groq model override.")
+    run_parser.add_argument("--max-tokens", type=int, default=4096, help="Max tokens per Groq response.")
+    run_parser.add_argument("--max-concurrency", type=int, default=3)
+    run_parser.add_argument("--max-chunk-chars", type=int, default=6000)
+    run_parser.add_argument("--no-resume", action="store_true", help="Ignore extraction checkpoints.")
+    run_parser.add_argument("--include-hedged", action="store_true", help="Include hedged paper claims.")
+    run_parser.add_argument("--rel-tol", type=float, default=1e-4)
+    run_parser.add_argument("--abs-tol", type=float, default=1e-6)
+    run_parser.add_argument("--parsed-paper-dir", default=None, help="Reuse an existing parsed paper directory.")
+    run_parser.add_argument("--repo-json", default=None, help="Reuse an existing parsed repository JSON.")
+    run_parser.add_argument("--paper-checkpoint", default=None, help="Seed checkpoint for paper extraction.")
+    run_parser.add_argument("--code-checkpoint", default=None, help="Seed checkpoint for code extraction.")
+    run_parser.add_argument("--force-parse-pdf", action="store_true", help="Ignore parsed PDF cache.")
+    run_parser.add_argument("--force-parse-repo", action="store_true", help="Ignore parsed repository cache.")
+    run_parser.add_argument("--no-parsed-cache", action="store_true", help="Do not reuse parsed caches.")
+    run_parser.add_argument("--grobid-url", default="http://localhost:8070")
 
     cmp_parser = subparsers.add_parser(
         "compare",
@@ -40,6 +73,35 @@ def main(argv: Optional[List[str]] = None) -> int:
     ext_parser.add_argument("--no-resume", action="store_true")
 
     args = parser.parse_args(argv)
+
+    if args.command == "run":
+        from backend.orchestrator.orchestrator import run_pipeline
+
+        result = run_pipeline(
+            pdf_path=args.pdf,
+            repo_url=args.repo,
+            output_dir=args.output_dir,
+            source_id=args.source_id,
+            repo_source_id=args.repo_source_id,
+            model=args.model,
+            max_tokens=args.max_tokens,
+            resume=not args.no_resume,
+            max_concurrency=args.max_concurrency,
+            max_chunk_chars=args.max_chunk_chars,
+            include_hedged=args.include_hedged,
+            rel_tol=args.rel_tol,
+            abs_tol=args.abs_tol,
+            parsed_paper_dir=args.parsed_paper_dir,
+            repo_json_path=args.repo_json,
+            paper_checkpoint=args.paper_checkpoint,
+            code_checkpoint=args.code_checkpoint,
+            force_parse_pdf=args.force_parse_pdf,
+            force_parse_repo=args.force_parse_repo,
+            reuse_parsed_cache=not args.no_parsed_cache,
+            grobid_url=args.grobid_url,
+        )
+        print(json.dumps(result, indent=2))
+        return 0 if result["status"] in {"COMPLETED", "PARTIAL"} else 1
 
     if args.command == "compare":
         report = compare_files(

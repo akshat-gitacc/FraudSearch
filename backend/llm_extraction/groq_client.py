@@ -18,6 +18,8 @@ JSON_MODE_UNSUPPORTED_HINTS = (
     "json_object",
     "json mode",
     "not supported",
+    "failed to validate json",
+    "json_validate_failed",
 )
 
 
@@ -69,6 +71,17 @@ def _is_retryable_api_error(exc: Exception) -> bool:
     return any(token in name for token in ("ratelimit", "timeout", "connection", "internalserver"))
 
 
+def is_rate_limit_error_text(exc: Exception) -> bool:
+    status_code = getattr(exc, "status_code", None)
+    if isinstance(status_code, int) and status_code == 429:
+        return True
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(
+        token in text
+        for token in ("rate limit", "ratelimit", "rate_limit", "too many requests", "error code: 429")
+    )
+
+
 def _extract_retry_after_seconds(exc: Exception) -> Optional[float]:
     response = getattr(exc, "response", None)
     headers = getattr(response, "headers", None) if response is not None else None
@@ -97,7 +110,7 @@ class GroqClient:
         model: Optional[str] = None,
         temperature: float = 0.0,
         max_tokens: int = 4096,
-        max_retries: int = 3,
+        max_retries: int = 4,
         retry_backoff_seconds: float = 1.0,
         min_request_interval_seconds: float = 0.0,
         timeout: float = 120.0,
@@ -175,11 +188,13 @@ class GroqClient:
                 last_error = exc
                 if attempt < self.max_retries and _is_retryable_api_error(exc):
                     retry_after = _extract_retry_after_seconds(exc)
-                    wait_seconds = (
-                        retry_after
-                        if retry_after is not None
-                        else self.retry_backoff_seconds * (2 ** (attempt - 1))
-                    )
+                    if retry_after is not None:
+                        # Add a small buffer so the tokens-per-minute window clears.
+                        wait_seconds = min(60.0, retry_after + 5.0)
+                    else:
+                        wait_seconds = self.retry_backoff_seconds * (2 ** (attempt - 1))
+                        if getattr(exc, "status_code", None) == 429 or is_rate_limit_error_text(exc):
+                            wait_seconds = max(wait_seconds, min(60.0, 20.0 * attempt))
                     if wait_seconds > 0:
                         with self._pace_lock:
                             self._cooldown_until_ts = max(
