@@ -11,7 +11,9 @@ Run with:  python -m uvicorn backend.server:app --port 8000
 from __future__ import annotations
 
 import json
+import os
 import re
+import tempfile
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -27,13 +29,23 @@ from starlette.concurrency import run_in_threadpool
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_DIST = ROOT / "frontend" / "dist"
-RUNS_ROOT = ROOT / "backend" / "data" / "web_runs"
+IS_SERVERLESS = bool(os.getenv("VERCEL"))
+RUNTIME_ROOT = Path(
+    os.getenv("FRAUDSEARCH_DATA_ROOT")
+    or (Path(tempfile.gettempdir()) / "fraudsearch" if IS_SERVERLESS else ROOT / "backend" / "data")
+)
+RUNS_ROOT = RUNTIME_ROOT / "web_runs"
 MAX_PDF_BYTES = 60 * 1024 * 1024
+CORS_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"] + [
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+]
 
 app = FastAPI(title="FraudSearch API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origins=CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -85,6 +97,73 @@ def _read_report(output_dir: Path) -> Optional[Dict[str, Any]]:
         return None
 
 
+def _run_pipeline_sync(pdf_path: Path, repo_url: str, output_dir: Path, on_stage: Any = None) -> Dict[str, Any]:
+    from backend.orchestrator.orchestrator import run_pipeline
+
+    return run_pipeline(
+        pdf_path=pdf_path,
+        repo_url=repo_url,
+        output_dir=output_dir,
+        grobid_url=os.getenv("GROBID_URL", "http://localhost:8070"),
+        on_stage=on_stage,
+    )
+
+
+def _record_result(run_id: str, result: Dict[str, Any]) -> None:
+    final_state = "failed" if result.get("status") == "FAILED" else str(result.get("state") or "completed").lower()
+    with _lock:
+        entry = _runs.get(run_id)
+        if entry is not None:
+            entry["result"] = result
+            entry["state"] = final_state
+            entry["stage"] = (result.get("status") or "FAILED").upper()
+            entry["finished_at"] = _now()
+
+
+def _record_crash(run_id: str, exc: Exception) -> None:
+    with _lock:
+        entry = _runs.get(run_id)
+        if entry is not None:
+            entry["state"] = "failed"
+            entry["stage"] = "FAILED"
+            entry["error"] = {"message": f"Pipeline crashed: {exc}"}
+            entry["finished_at"] = _now()
+
+
+def _build_payload(run_id: str, snapshot: Dict[str, Any]) -> Dict[str, Any]:
+    output_dir = Path(snapshot["output_dir"])
+    if snapshot["state"] == "running":
+        status_doc = _read_status(output_dir)
+        stage = snapshot.get("stage") or status_doc.get("current_stage") or "QUEUED"
+        return {
+            "run_id": run_id,
+            "state": "running",
+            "stage": stage,
+            "created_at": snapshot.get("created_at"),
+            "pdf_name": snapshot.get("pdf_name"),
+            "repo_url": snapshot.get("repo_url"),
+        }
+
+    result = snapshot.get("result") or {}
+    report = _read_report(output_dir) if snapshot["state"] != "failed" else None
+    error = snapshot.get("error") or result.get("error")
+    return {
+        "run_id": run_id,
+        "state": snapshot["state"],
+        "stage": snapshot.get("stage"),
+        "created_at": snapshot.get("created_at"),
+        "finished_at": snapshot.get("finished_at"),
+        "pdf_name": snapshot.get("pdf_name"),
+        "repo_url": snapshot.get("repo_url"),
+        "report": report,
+        "warnings": result.get("warnings") or [],
+        "partial_reasons": result.get("partial_reasons") or [],
+        "error": error,
+        "paper": result.get("paper"),
+        "code": result.get("code"),
+    }
+
+
 def _run_worker(run_id: str, pdf_path: Path, repo_url: str, output_dir: Path) -> None:
     def on_stage(stage: Any) -> None:
         name = getattr(stage, "value", None) or str(stage)
@@ -94,30 +173,10 @@ def _run_worker(run_id: str, pdf_path: Path, repo_url: str, output_dir: Path) ->
                 entry["stage"] = name
 
     try:
-        from backend.orchestrator.orchestrator import run_pipeline
-
-        result = run_pipeline(
-            pdf_path=pdf_path,
-            repo_url=repo_url,
-            output_dir=output_dir,
-            on_stage=on_stage,
-        )
-        final_state = "failed" if result.get("status") == "FAILED" else str(result.get("state") or "completed").lower()
-        with _lock:
-            entry = _runs.get(run_id)
-            if entry is not None:
-                entry["result"] = result
-                entry["state"] = final_state
-                entry["stage"] = (result.get("status") or "FAILED").upper()
-                entry["finished_at"] = _now()
+        result = _run_pipeline_sync(pdf_path, repo_url, output_dir, on_stage)
+        _record_result(run_id, result)
     except Exception as exc:  # pragma: no cover - defensive guard
-        with _lock:
-            entry = _runs.get(run_id)
-            if entry is not None:
-                entry["state"] = "failed"
-                entry["stage"] = "FAILED"
-                entry["error"] = {"message": f"Pipeline crashed: {exc}"}
-                entry["finished_at"] = _now()
+        _record_crash(run_id, exc)
 
 
 @app.get("/api/health")
@@ -167,6 +226,16 @@ async def analyze(
             "error": None,
         }
 
+    if IS_SERVERLESS:
+        try:
+            result = await run_in_threadpool(_run_pipeline_sync, pdf_path, repo_url, output_dir)
+            _record_result(run_id, result)
+        except Exception as exc:  # pragma: no cover - defensive guard
+            _record_crash(run_id, exc)
+        with _lock:
+            snapshot = dict(_runs[run_id])
+        return _build_payload(run_id, snapshot)
+
     thread = threading.Thread(
         target=_run_worker,
         args=(run_id, pdf_path, repo_url, output_dir),
@@ -185,38 +254,7 @@ async def run_status(run_id: str) -> Dict[str, Any]:
         if entry is None:
             raise HTTPException(status_code=404, detail="Run not found.")
         snapshot = dict(entry)
-
-    output_dir = Path(snapshot["output_dir"])
-    status_doc = _read_status(output_dir)
-    if snapshot["state"] == "running":
-        stage = snapshot.get("stage") or status_doc.get("current_stage") or "QUEUED"
-        return {
-            "run_id": run_id,
-            "state": "running",
-            "stage": stage,
-            "created_at": snapshot.get("created_at"),
-            "pdf_name": snapshot.get("pdf_name"),
-            "repo_url": snapshot.get("repo_url"),
-        }
-
-    result = snapshot.get("result") or {}
-    report = _read_report(output_dir) if snapshot["state"] != "failed" else None
-    error = snapshot.get("error") or result.get("error")
-    return {
-        "run_id": run_id,
-        "state": snapshot["state"],
-        "stage": snapshot.get("stage"),
-        "created_at": snapshot.get("created_at"),
-        "finished_at": snapshot.get("finished_at"),
-        "pdf_name": snapshot.get("pdf_name"),
-        "repo_url": snapshot.get("repo_url"),
-        "report": report,
-        "warnings": result.get("warnings") or [],
-        "partial_reasons": result.get("partial_reasons") or [],
-        "error": error,
-        "paper": result.get("paper"),
-        "code": result.get("code"),
-    }
+    return _build_payload(run_id, snapshot)
 
 
 @app.get("/api/runs/{run_id}/report")

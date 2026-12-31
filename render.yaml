@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: fraudsearch-api
+    runtime: docker
+    region: oregon
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROBID_URL
+        value: http://grobid:8070
+      - key: FRAUDSEARCH_DATA_ROOT
+        value: /tmp/fraudsearch
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: FRONTEND_ORIGINS
+        value: https://fraudsearch-api.onrender.com
+
+  - type: pserv
+    name: grobid
+    runtime: image
+    image:
+      url: grobid/grobid:0.9.1-crf
+    region: oregon
+    plan: standard

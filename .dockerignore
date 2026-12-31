@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+__pycache__
+*.pyc
+.pytest_cache
+.venv
+venv
+node_modules
+frontend/src
+frontend/node_modules
+backend/data
+data/raw_papers/*
+data/parsed_papers/*
+demo
+tests
