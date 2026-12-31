@@ -155,8 +155,13 @@ def _value_appears_in_excerpt(
         return bool(pkg) and _contains_whole_tokens(pkg, norm_excerpt)
 
     if kind == "link":
-        url = _normalize_for_match(details.get("url") or "")
-        return bool(url) and url in norm_excerpt
+        raw_url = details.get("url") or ""
+        url = cf.canonical_url(raw_url) if isinstance(raw_url, str) else ""
+        norm_url = _normalize_for_match(url)
+        if norm_url and norm_url in norm_excerpt:
+            return True
+        raw_norm_url = _normalize_for_match(raw_url)
+        return bool(raw_norm_url) and raw_norm_url in norm_excerpt
 
     return True
 
