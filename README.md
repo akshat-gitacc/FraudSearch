@@ -2,17 +2,11 @@
 
 **FraudSearch compares a research paper PDF with a pinned GitHub repository and shows where the paper and the code disagree.**
 
-Live Link : https://fraudsearch-research.vercel.app/ 
-
-Demo Video : 
-
 > FraudSearch is a reading aid. It finds numeric and structural discrepancies and attaches evidence to each one. It does not prove misconduct or intent.
-
----
 
 ## Live Demo
 
-**Deployed application:** `TODO: add deployment link here`
+**Deployed application:** `https://fraudsearch-research.vercel.app/`
 
 **Demo walkthrough:** `TODO: add demo video or link here`
 
