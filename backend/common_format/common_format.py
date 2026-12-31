@@ -1439,6 +1439,9 @@ def validate_report(report: Any) -> List[str]:
     if "summary" in report:
         _check_report_summary(report["summary"], counts, total, errors)
 
+    errors.extend(
+        validate_against_json_schema(report, REPORT_SCHEMA_PATH)
+    )
     return errors
 
 

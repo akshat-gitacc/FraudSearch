@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://common-format.local/comparison_report.schema-1.2.0.json",
+  "title": "FraudSearch Comparison Report v1.2.0",
+  "description": "Deterministic discrepancy report produced by comparing Common Structured Format v1.2.0 paper and code documents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "comparison_id",
+    "paper",
+    "code",
+    "findings",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "comparison_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "engine_version": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "paper": {
+      "$ref": "#/$defs/report_input"
+    },
+    "code": {
+      "$ref": "#/$defs/report_input"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "maxLength": 2000
+    }
+  },
+  "$defs": {
+    "report_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "source_files",
+        "commit_hash",
+        "coverage_complete"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "commit_hash": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "coverage_complete": {
+          "type": "boolean"
+        }
+      }
+    },
+    "report_side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_ids",
+        "name",
+        "display",
+        "value",
+        "unit",
+        "source_refs"
+      ],
+      "properties": {
+        "entity_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "value": {
+          "type": ["number", "string", "boolean", "null"]
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "report_key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "canonical_key",
+        "scope"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "hyperparameter",
+            "metric_result",
+            "component",
+            "method",
+            "dataset",
+            "dependency",
+            "link"
+          ]
+        },
+        "canonical_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "model",
+            "training",
+            "data",
+            "evaluation",
+            "other",
+            null
+          ]
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "side",
+        "evidence_id",
+        "kind",
+        "location",
+        "excerpt"
+      ],
+      "properties": {
+        "side": {
+          "enum": ["paper", "code"]
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "abstract",
+            "section",
+            "paragraph",
+            "table",
+            "figure",
+            "formula",
+            "footnote",
+            "references",
+            "front_matter",
+            "file",
+            "function",
+            "class",
+            "docstring",
+            "config",
+            "readme",
+            "script",
+            "dependency_file"
+          ]
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "file": { "type": ["string", "null"] },
+            "symbol": { "type": ["string", "null"] },
+            "section": { "type": ["string", "null"] },
+            "page": { "type": ["integer", "null"], "minimum": 1 },
+            "line_start": { "type": ["integer", "null"], "minimum": 1 },
+            "line_end": { "type": ["integer", "null"], "minimum": 1 },
+            "table": { "type": ["string", "null"] },
+            "figure": { "type": ["string", "null"] }
+          },
+          "anyOf": [
+            { "required": ["file"], "properties": { "file": { "type": "string" } } },
+            { "required": ["section"], "properties": { "section": { "type": "string" } } },
+            { "required": ["page"], "properties": { "page": { "type": "integer" } } },
+            { "required": ["line_start"], "properties": { "line_start": { "type": "integer" } } },
+            { "required": ["table"], "properties": { "table": { "type": "string" } } },
+            { "required": ["figure"], "properties": { "figure": { "type": "string" } } }
+          ]
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "status",
+        "severity",
+        "confidence",
+        "key",
+        "title",
+        "explanation",
+        "paper",
+        "code",
+        "evidence",
+        "coverage_note"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "NUMERICAL",
+            "CONFIGURATION",
+            "STRUCTURAL",
+            "METHOD",
+            "DATASET",
+            "METRIC",
+            "DEPENDENCY",
+            "LINK"
+          ]
+        },
+        "status": {
+          "enum": [
+            "MATCH",
+            "PARTIAL_MATCH",
+            "POTENTIAL_MISMATCH",
+            "MISSING_IN_CODE",
+            "MISSING_IN_PAPER",
+            "UNVERIFIABLE",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "severity": {
+          "enum": ["INFO", "LOW", "MEDIUM", "HIGH"]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "key": {
+          "$ref": "#/$defs/report_key"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paper": {
+          "oneOf": [
+            { "$ref": "#/$defs/report_side" },
+            { "type": "null" }
+          ]
+        },
+        "code": {
+          "oneOf": [
+            { "$ref": "#/$defs/report_side" },
+            { "type": "null" }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          }
+        },
+        "coverage_note": {
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_findings",
+        "matches",
+        "partial_matches",
+        "potential_mismatches",
+        "missing_in_code",
+        "missing_in_paper",
+        "unverifiable",
+        "not_applicable"
+      ],
+      "properties": {
+        "total_findings": { "type": "integer", "minimum": 0 },
+        "matches": { "type": "integer", "minimum": 0 },
+        "partial_matches": { "type": "integer", "minimum": 0 },
+        "potential_mismatches": { "type": "integer", "minimum": 0 },
+        "missing_in_code": { "type": "integer", "minimum": 0 },
+        "missing_in_paper": { "type": "integer", "minimum": 0 },
+        "unverifiable": { "type": "integer", "minimum": 0 },
+        "not_applicable": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

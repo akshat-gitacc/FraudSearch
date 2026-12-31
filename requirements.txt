@@ -1,9 +1,12 @@
 docling==2.159.2
-requests==2.34.2
+GitPython>=3.1,<4
+groq>=0.9,<1
+jsonschema>=4.23,<5
 lxml==6.2.1
-pypdf==7.4.2
-gitpython
-pyyaml
-jsonschema
-groq
-python-dotenv
+pypdf>=6.11,<8
+PyYAML>=6.0,<7
+python-dotenv>=1.0,<2
+requests>=2.32,<3
+
+# Test
+pytest>=9.1,<10

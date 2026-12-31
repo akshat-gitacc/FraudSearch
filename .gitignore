@@ -18,10 +18,16 @@ venv/
 
 # Generated PDF extraction data
 data/raw_papers/*
+data/parsed_papers/*
 
 # Preserve directory structure
 !data/raw_papers/.gitkeep
 !data/parsed_papers/.gitkeep
+
+# Generated ingestion and LLM output
+backend/data/*
+backend/ingestion/data/git_intermediate/*
+backend/ingestion/data/git_parsed/*
 
 # Temporary files
 *.tmp

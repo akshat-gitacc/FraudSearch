@@ -10,6 +10,11 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 
 from backend.common_format import common_format as cf
 from backend.comparison.matcher import MatchGroup, align_entities
+from backend.comparison.normalizer import (
+    convert_to_compatible_units,
+    normalize_ml_string,
+    select_effective_code_entities,
+)
 
 ENGINE_VERSION = "1.0.0"
 
@@ -182,41 +187,51 @@ def _compare_hyperparameter_pair(
     p_unit = cf.normalize_unit(p_det.get("unit") or "") or None
     c_unit = cf.normalize_unit(c_det.get("unit") or "") or None
 
-    if p_unit != c_unit and (p_unit is not None or c_unit is not None):
-        return (
-            "CONFIGURATION",
-            "UNVERIFIABLE",
-            f"Unit mismatch between paper ('{p_unit}') and code ('{c_unit}'); cannot compare without silent conversion.",
-        )
-
     p_is_num = p_type in cf.NUMERIC_VALUE_TYPES and isinstance(p_val, (int, float))
     c_is_num = c_type in cf.NUMERIC_VALUE_TYPES and isinstance(c_val, (int, float))
 
     if p_is_num and c_is_num:
+        compatible, p_num, c_num, conv_note = convert_to_compatible_units(p_val, p_unit, c_val, c_unit)
+        if not compatible:
+            return (
+                "CONFIGURATION",
+                "UNVERIFIABLE",
+                f"Unit mismatch between paper ('{p_unit}') and code ('{c_unit}'); cannot compare without conversion.",
+            )
+        conv_prefix = f"{conv_note} " if conv_note else ""
         if p_comp == "eq":
-            if _numbers_equal(p_val, c_val, rel_tol, abs_tol):
-                return ("NUMERICAL", "MATCH", f"Paper value ({p_val}) matches code value ({c_val}).")
-            return ("NUMERICAL", "POTENTIAL_MISMATCH", f"Paper specifies {p_val}, whereas code uses {c_val}.")
+            if _numbers_equal(p_num, c_num, rel_tol, abs_tol):
+                return ("NUMERICAL", "MATCH", f"{conv_prefix}Paper value ({p_val}) matches code value ({c_val}).")
+            return ("NUMERICAL", "POTENTIAL_MISMATCH", f"{conv_prefix}Paper specifies {p_val}, whereas code uses {c_val}.")
         if p_comp == "gte":
-            if float(c_val) >= float(p_val) - abs_tol:
-                return ("NUMERICAL", "MATCH", f"Code value ({c_val}) satisfies paper lower bound (>= {p_val}).")
-            return ("NUMERICAL", "POTENTIAL_MISMATCH", f"Code value ({c_val}) is below paper lower bound (>= {p_val}).")
+            if c_num >= p_num - abs_tol:
+                return ("NUMERICAL", "MATCH", f"{conv_prefix}Code value ({c_val}) satisfies paper lower bound (>= {p_val}).")
+            return ("NUMERICAL", "POTENTIAL_MISMATCH", f"{conv_prefix}Code value ({c_val}) is below paper lower bound (>= {p_val}).")
         if p_comp == "lte":
-            if float(c_val) <= float(p_val) + abs_tol:
-                return ("NUMERICAL", "MATCH", f"Code value ({c_val}) satisfies paper upper bound (<= {p_val}).")
-            return ("NUMERICAL", "POTENTIAL_MISMATCH", f"Code value ({c_val}) exceeds paper upper bound (<= {p_val}).")
+            if c_num <= p_num + abs_tol:
+                return ("NUMERICAL", "MATCH", f"{conv_prefix}Code value ({c_val}) satisfies paper upper bound (<= {p_val}).")
+            return ("NUMERICAL", "POTENTIAL_MISMATCH", f"{conv_prefix}Code value ({c_val}) exceeds paper upper bound (<= {p_val}).")
         if p_comp == "range":
             upper = p_det.get("value_upper")
-            if upper is not None and float(p_val) - abs_tol <= float(c_val) <= float(upper) + abs_tol:
-                return ("NUMERICAL", "MATCH", f"Code value ({c_val}) is within paper range [{p_val}, {upper}].")
-            return ("NUMERICAL", "POTENTIAL_MISMATCH", f"Code value ({c_val}) is outside paper range [{p_val}, {upper}].")
+            if upper is not None:
+                _, upper_num, _, _ = convert_to_compatible_units(upper, p_unit, c_val, c_unit)
+                if p_num - abs_tol <= c_num <= upper_num + abs_tol:
+                    return ("NUMERICAL", "MATCH", f"{conv_prefix}Code value ({c_val}) is within paper range [{p_val}, {upper}].")
+            return ("NUMERICAL", "POTENTIAL_MISMATCH", f"{conv_prefix}Code value ({c_val}) is outside paper range [{p_val}, {upper}].")
+
+    if p_unit != c_unit and (p_unit is not None or c_unit is not None):
+        return (
+            "CONFIGURATION",
+            "UNVERIFIABLE",
+            f"Unit mismatch between paper ('{p_unit}') and code ('{c_unit}'); cannot compare.",
+        )
 
     if p_type == "boolean" and c_type == "boolean":
         if bool(p_val) == bool(c_val):
             return ("CONFIGURATION", "MATCH", f"Both paper and code set {p_ent['name']} = {p_val}.")
         return ("CONFIGURATION", "POTENTIAL_MISMATCH", f"Paper sets {p_val}, whereas code sets {c_val}.")
 
-    if str(p_val).strip().lower() == str(c_val).strip().lower():
+    if normalize_ml_string(p_val) == normalize_ml_string(c_val):
         return ("CONFIGURATION", "MATCH", f"Paper ('{p_val}') matches code ('{c_val}').")
     return ("CONFIGURATION", "POTENTIAL_MISMATCH", f"Paper specifies '{p_val}', whereas code uses '{c_val}'.")
 
@@ -381,10 +396,14 @@ def _evaluate_group(
         }
 
     if kind == "hyperparameter":
+        effective_c_ents, scope_note = select_effective_code_entities(p_ents, present_c_ents, code_ev_map)
+        code_side = _build_side_summary(effective_c_ents)
+        if scope_note:
+            note_prefix = f"{note_prefix}{scope_note} "
         pair_results = [
             _compare_hyperparameter_pair(pe, ce, rel_tol, abs_tol)
             for pe in p_ents
-            for ce in present_c_ents
+            for ce in effective_c_ents
         ]
         statuses = [r[1] for r in pair_results]
         categories = [r[0] for r in pair_results]
@@ -429,15 +448,19 @@ def _evaluate_group(
         p_det, c_det = p_ents[0]["details"], present_c_ents[0]["details"]
         p_unit = cf.normalize_unit(p_det.get("unit") or "") or None
         c_unit = cf.normalize_unit(c_det.get("unit") or "") or None
-        if p_unit != c_unit and (p_unit is not None or c_unit is not None):
+        compatible, p_num, c_num, conv_note = convert_to_compatible_units(
+            p_det["value"], p_unit, c_det["value"], c_unit
+        )
+        conv_prefix = f"{conv_note} " if conv_note else ""
+        if not compatible:
             status, severity = "UNVERIFIABLE", "LOW"
             explanation = f"{note_prefix}Metric unit mismatch: paper='{p_unit}', code='{c_unit}'."
-        elif _numbers_equal(p_det["value"], c_det["value"], rel_tol, abs_tol):
+        elif _numbers_equal(p_num, c_num, rel_tol, abs_tol):
             status, severity = "MATCH", "INFO"
-            explanation = f"{note_prefix}Reported metric {p_det['metric']} ({p_det['value']}) matches code ({c_det['value']})."
+            explanation = f"{note_prefix}{conv_prefix}Reported metric {p_det['metric']} ({p_det['value']}) matches code ({c_det['value']})."
         else:
             status, severity = "POTENTIAL_MISMATCH", "MEDIUM"
-            explanation = f"{note_prefix}Paper reports {p_det['metric']}={p_det['value']}, whereas code has {c_det['value']}."
+            explanation = f"{note_prefix}{conv_prefix}Paper reports {p_det['metric']}={p_det['value']}, whereas code has {c_det['value']}."
         return {
             "category": "METRIC",
             "status": status,
