@@ -28,6 +28,7 @@
 - [Output Format](#output-format)
 - [Testing](#testing)
 - [Demo Assets](#demo-assets)
+- [Deployment](#deployment)
 - [Limitations and Notes](#limitations-and-notes)
 
 ---
@@ -309,6 +310,8 @@ Failures also write a manifest with the same input shape and an error record con
 
 ```text
 FraudSearch/
+├── api/
+│   └── index.py
 ├── backend/
 │   ├── main.py
 │   ├── server.py
@@ -344,6 +347,9 @@ FraudSearch/
 ├── test_pdf_parser.py
 ├── app.py
 ├── requirements.txt
+├── requirements-local.txt
+├── vercel.json
+├── .vercelignore
 ├── .gitignore
 └── README.md
 ```
@@ -352,7 +358,11 @@ FraudSearch/
 
 | File | Purpose |
 |---|---|
-| `requirements.txt` | Python dependencies: Docling, GitPython, Groq SDK, jsonschema, lxml, pypdf, PyYAML, python-dotenv, requests, FastAPI, uvicorn, python-multipart, and pytest. |
+| `requirements.txt` | Lightweight Python dependencies used by Vercel and the core serverless path: GitPython, Groq SDK, jsonschema, lxml, pypdf, PyYAML, python-dotenv, requests, FastAPI, uvicorn, and python-multipart. |
+| `requirements-local.txt` | Full local development dependencies. Includes `requirements.txt`, Docling for high-quality PDF layout extraction, and pytest. |
+| `vercel.json` | Vercel build and routing configuration. Builds the Vite frontend, exposes the FastAPI app through `api/index.py`, and enables SPA fallback routing. |
+| `.vercelignore` | Keeps local environments, caches, generated data, demos, and tests out of Vercel CLI uploads. |
+| `api/index.py` | Vercel Python function entry point. Adds the repository root to `sys.path` and exports the FastAPI `app` from `backend/server.py`. |
 | `test_pdf_parser.py` | Small manual runner for the PDF parser. It accepts a PDF path, optional `--document-id`, and optional `--grobid-url`. |
 | `app.py` | Empty placeholder file. The real application entry points are `backend/main.py` for CLI and `backend/server.py` for HTTP. |
 | `.gitignore` | Ignores environment files, virtual environments, caches, generated parsed PDF/repo artifacts, backend run data, generated demo outputs, and macOS files. |
@@ -363,7 +373,7 @@ FraudSearch/
 | File | Purpose |
 |---|---|
 | `backend/main.py` | CLI entry point with three commands: `run`, `extract`, and `compare`. Loads `.env`, prints JSON results, and returns non-zero exit codes for failed runs or invalid extraction output. |
-| `backend/server.py` | FastAPI bridge for the UI. Validates uploads and repository URLs, starts a background pipeline thread, lets the browser poll run state, serves the report, and serves the built frontend from `frontend/dist`. |
+| `backend/server.py` | FastAPI bridge for the UI. Validates uploads and repository URLs, starts a background pipeline thread locally, runs the pipeline synchronously on Vercel serverless, returns reports, and serves the built frontend from `frontend/dist`. |
 
 ### Common format
 
@@ -382,7 +392,8 @@ FraudSearch/
 | `backend/ingestion/pdf_parser/pdf_loader.py` | Validates and loads PDFs. Produces SHA-256, page count, and metadata. Raises `PDFLoadError` for invalid input. |
 | `backend/ingestion/pdf_parser/document_classifier.py` | Classifies PDFs as digital, scanned, or mixed using extractable text on sampled pages. |
 | `backend/ingestion/pdf_parser/grobid_extractor.py` | Sends the PDF to GROBID and returns TEI XML. Handles HTTP errors and timeouts with `GrobidExtractionError`. |
-| `backend/ingestion/pdf_parser/docling_extractor.py` | Runs Docling's local conversion pipeline and returns DocLang XML. |
+| `backend/ingestion/pdf_parser/docling_extractor.py` | Runs Docling's local conversion pipeline and returns DocLang XML. Loads Docling lazily so the serverless bundle stays small. |
+| `backend/ingestion/pdf_parser/text_extractor.py` | Lightweight pypdf fallback. Converts extractable PDF text into TEI XML when Docling and GROBID are both unavailable, which keeps the Vercel deployment functional for digital PDFs. |
 | `backend/ingestion/pdf_parser/extraction_validator.py` | Checks XML well-formedness, expected root elements, and basic content validity. |
 | `backend/ingestion/pdf_parser/storage_manager.py` | Creates document directories and saves XML outputs and `extraction_metadata.json`. |
 | `backend/ingestion/pdf_parser/README.md` | Component-level documentation and setup notes for the PDF parser. |
@@ -470,7 +481,7 @@ cd FraudSearch
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-local.txt
 ```
 
 On Windows PowerShell, activate with:
@@ -720,6 +731,279 @@ The live pipeline tests in the demo require a valid `GROQ_API_KEY` and network a
 
 ---
 
+## Deployment
+
+### 1. Current deployment architecture
+
+FraudSearch uses a **hybrid deployment** for its free demo.
+
+| Component | Hosting | Responsibility |
+|---|---|---|
+| Frontend | Vercel | Public React + Vite interface |
+| Backend | Local machine | FastAPI, orchestration and comparison |
+| PDF parsing | Local machine | Docling |
+| Scholarly parsing | Local Docker | GROBID |
+| LLM extraction | Groq API | Structured fact extraction |
+| Public connectivity | Cloudflare Tunnel | HTTPS access to local FastAPI |
+
+**Live frontend:** https://fraudsearch-research.vercel.app/
+
+The frontend is publicly accessible, but the processing pipeline runs on the developer's computer. Cloudflare Tunnel provides a temporary public HTTPS endpoint through which the frontend communicates with the local backend.
+
+This allows us to retain the complete Docling + GROBID pipeline without paying for cloud compute.
+
+### 2. Why we cannot fully deploy for free
+
+A complete deployment is possible, but running the entire pipeline reliably on free hosting is impractical.
+
+- **Docling:** Requires substantial Python dependencies, native libraries and memory for document conversion and layout analysis.
+- **GROBID:** Runs as a separate Java service and has significant memory requirements.
+- **Combined resource requirements:** Running FastAPI, Docling and GROBID together exceeds what typical free-tier instances can reliably support.
+- **Serverless limitations:** Vercel is not suitable for this long-running, resource-intensive processing workflow. Function execution limits, temporary storage and memory constraints can interrupt analysis.
+- **Render:** The existing `render.yaml` provisions Standard instances for both the FastAPI backend and GROBID. This requires paid resources.
+
+Consequently, we use Vercel for the frontend and retain the complete processing stack locally.
+
+### 3. Request flow
+
+```text
+User's Browser
+      |
+      v
+Public Vercel Frontend
+fraudsearch-research.vercel.app
+      |
+      | HTTPS API requests
+      v
+Cloudflare Tunnel
+      |
+      v
+Local FastAPI Backend
+localhost:8000
+      |
+      +------> Docling (local Python)
+      |
+      +------> GROBID (Docker :8070)
+      |
+      +------> GitHub Repository Parser
+      |
+      +------> Groq API
+      |
+      v
+Comparison Engine
+      |
+      v
+Generated Report
+      |
+      v
+Frontend displays results
+```
+
+### 4. Local backend setup
+
+The following steps must be completed on the machine hosting the backend.
+
+#### Prerequisites
+
+- Python 3.11+
+- Docker Desktop
+- Git
+- Cloudflare Tunnel (`cloudflared`)
+- A valid Groq API key
+
+#### Step 1: Install backend dependencies
+
+From the project root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+#### Step 2: Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-120b
+GROBID_URL=http://localhost:8070
+FRONTEND_ORIGINS=https://fraudsearch-research.vercel.app
+```
+
+Replace the API key with your actual Groq key.
+
+Never commit `.env` or expose the API key in frontend code.
+
+#### Step 3: Start GROBID
+
+Run from the project root:
+
+```bash
+docker compose -f docker/grobid/docker-compose.yml up -d
+```
+
+Verify that GROBID is running:
+
+```bash
+curl http://localhost:8070/api/isalive
+```
+
+Expected response:
+
+```text
+true
+```
+
+Check the container if necessary:
+
+```bash
+docker ps
+docker logs fraudsearch-grobid
+```
+
+#### Step 4: Start FastAPI
+
+Activate the virtual environment and run:
+
+```bash
+set -a
+source .env
+set +a
+
+python -m uvicorn backend.server:app --host 0.0.0.0 --port 8000
+```
+
+For Windows PowerShell, set the environment variables from `.env` before starting Uvicorn.
+
+Verify the backend:
+
+```bash
+curl http://localhost:8000/api/health
+```
+
+Expected response:
+
+```json
+{"ok":true,"service":"fraudsearch"}
+```
+
+The backend is now accessible locally at:
+
+```text
+http://localhost:8000
+```
+
+#### Step 5: Expose FastAPI using Cloudflare Tunnel
+
+Open a separate terminal and execute:
+
+```bash
+cloudflared tunnel --url http://localhost:8000
+```
+
+Cloudflare generates a temporary public HTTPS URL, for example:
+
+```text
+https://example-name.trycloudflare.com
+```
+
+Copy the generated URL.
+
+Keep the tunnel terminal running throughout the demo.
+
+#### Step 6: Connect the Vercel frontend
+
+Open the Vercel dashboard:
+
+1. Select the FraudSearch frontend project.
+2. Navigate to Settings → Environment Variables.
+3. Add the following variable:
+
+| Variable | Value |
+|---|---|
+| `VITE_API_BASE_URL` | Your Cloudflare HTTPS tunnel URL |
+
+Example:
+
+```env
+VITE_API_BASE_URL=https://example-name.trycloudflare.com
+```
+
+Select the **Production** environment and save.
+
+Redeploy the frontend so Vite incorporates the new environment variable into the production build.
+
+The frontend's API client (`frontend/src/api.ts`) automatically uses this variable for analysis requests, status polling and report retrieval.
+
+### 5. Testing the deployment
+
+Once all services are running:
+
+**Backend health check**
+
+Open:
+
+```text
+https://your-tunnel-url.trycloudflare.com/api/health
+```
+
+Expected response:
+
+```json
+{"ok":true,"service":"fraudsearch"}
+```
+
+**GROBID health check**
+
+On the developer machine:
+
+```bash
+curl http://localhost:8070/api/isalive
+```
+
+Expected response: `true`.
+
+**End-to-end test**
+
+1. Open https://fraudsearch-research.vercel.app/.
+2. Upload a research paper PDF.
+3. Enter a versioned GitHub repository URL pointing to a specific commit.
+4. Click **Start discrepancy check**.
+5. Verify that the processing stages advance.
+6. Wait for the comparison report.
+7. Check that findings, evidence and report details are displayed.
+
+### 6. Requirements while using
+
+The following processes must remain active:
+
+| Process | Requirement |
+|---|---|
+| Docker Desktop | Running |
+| GROBID container | Running |
+| FastAPI/Uvicorn | Running on port 8000 |
+| Cloudflare Tunnel | Running |
+| Internet connection | Available |
+| Groq API | Accessible with a valid API key |
+
+If the local machine shuts down, FastAPI stops, GROBID becomes unavailable or the tunnel disconnects, the public frontend will no longer be able to complete analysis.
+
+**Important:** Quick Tunnels generate temporary URLs. If the tunnel URL changes, update `VITE_API_BASE_URL` in Vercel and redeploy the frontend.
+
+### 7. Render deployment configuration
+
+The repository also contains:
+
+- `Dockerfile`: Builds the Dockerized FastAPI backend with Docling.
+- `render.yaml`: Defines the FastAPI web service and private GROBID service.
+
+These files provide the configuration for a full cloud deployment. Both services currently use paid Standard plans because of their resource requirements.
+
+The Render configuration is retained for future deployment when sufficient hosting resources are available.
+
 ## Limitations and Notes
 
 - **FraudSearch is not a verdict.** A mismatch can come from a typo, a rounded paper value, a later code change, a different experiment run, or a missing detail in the paper. Each finding should be read with its evidence.
@@ -730,4 +1014,5 @@ The live pipeline tests in the demo require a valid `GROQ_API_KEY` and network a
 - **Coverage matters.** The engine will not report an item as missing when the relevant side has incomplete coverage. It reports `UNVERIFIABLE` with a coverage note instead.
 - **Web state is in memory for active runs.** Run files are written to disk, but the FastAPI server keeps live run state in a process-local dictionary. Restarting the server clears polling state for active runs.
 - **CORS is configured for local frontend development.** The server allows `http://127.0.0.1:5173` and `http://localhost:5173`. If you deploy a separate frontend origin, update the allowed origins in `backend/server.py`.
-- **Deployment placeholder.** Add the public deployment URL in the [Live Demo](#live-demo) section when ready.
+- **Hybrid deployment.** The public frontend is at `https://fraudsearch-research.vercel.app/`. The backend runs locally with Docling and GROBID and is exposed through a tunnel. See [Deployment](#deployment).
+- **Vercel serverless mode.** On Vercel, the app serves the static frontend and runs the API through `api/index.py`. The serverless mode uses only lightweight dependencies, stores temporary files under `/tmp/fraudsearch`, runs the pipeline synchronously, and falls back to pypdf text extraction plus GitHub archive download when Docling, GROBID, or the git binary are unavailable. The default Vercel function limit is 60 seconds, so large papers and repositories may time out on the free plan.
