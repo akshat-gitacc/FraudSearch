@@ -8,11 +8,7 @@
 
 **Deployed application (Frontend, for further information read [Deployment](#deployment)):** https://fraudsearch-research.vercel.app/
 
-**Demo walkthrough:** https://drive.google.com/file/d/1TbyYx_nyow-IISE3LRUcHsnVHtw3k2q6/view?usp=sharing
-
-
-
-**Code walkthrough:** https://drive.google.com/file/d/1zc2r75W94dZgXyxEdySbyHb9kAVDHW-d/view?usp=sharing
+**Demo walkthrough:** https://drive.google.com/file/d/1VY9lFh_yppd_Jk1gBNLKmz-7jOD-z85_/view?usp=sharing
 
 **Presentation:** [FraudSearchPPT.pdf](FraudSearchPPT.pdf)
 
