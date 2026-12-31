@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from backend.common_format import common_format as cf
+from backend.ingestion.git_parser.config_parser import parse_config_file
 from backend.llm_extraction import (
     GroqClient,
     GroqClientError,
@@ -161,6 +162,43 @@ class TestChunker(unittest.TestCase):
 
 
 class TestPipelines(unittest.TestCase):
+    def test_results_json_config_is_preserved_when_it_is_json_lines_or_nonstandard(self):
+        valid = parse_config_file({
+            "relative_path": "results.json",
+            "file_type": "json",
+            "read_successfully": True,
+            "content": '{"accuracy": 91.5, "loss": 0.42}',
+        })
+        self.assertTrue(valid["extraction_successfully"])
+        self.assertEqual(valid["extracted_data"]["parsed"]["accuracy"], 91.5)
+
+        json_lines = parse_config_file({
+            "relative_path": "results.json",
+            "file_type": "json",
+            "read_successfully": True,
+            "content": '{"step": 1, "loss": 0.42}\n{"step": 2, "loss": 0.38}',
+        })
+        self.assertTrue(json_lines["extraction_successfully"])
+        self.assertEqual(len(json_lines["extracted_data"]["parsed"]), 2)
+
+        text_fallback = parse_config_file({
+            "relative_path": "results.json",
+            "file_type": "json",
+            "read_successfully": True,
+            "content": "epoch=1 accuracy=91.5",
+        })
+        self.assertTrue(text_fallback["extraction_successfully"])
+        self.assertEqual(text_fallback["extracted_data"]["parsed"], ["epoch=1 accuracy=91.5"])
+
+        empty = parse_config_file({
+            "relative_path": "results.json",
+            "file_type": "json",
+            "read_successfully": True,
+            "content": "",
+        })
+        self.assertTrue(empty["extraction_successfully"])
+        self.assertEqual(empty["extracted_data"]["parsed"], [])
+
     def test_empty_verified_evidence_normalizes_as_valid_partial_document(self):
         extraction = {
             "source": {

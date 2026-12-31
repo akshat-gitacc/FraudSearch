@@ -9,8 +9,27 @@ import yaml
 
 
 def parse_json_config(content: str) -> dict:
-    data = json.loads(content)
-    return {"parsed": data}
+    if not content.strip():
+        return {"parsed": []}
+    try:
+        data = json.loads(content)
+        return {"parsed": data}
+    except json.JSONDecodeError:
+        # Repository result and metrics files are sometimes JSON Lines or
+        # contain trailing output. Preserve the text so they remain available
+        # to extraction instead of marking the entire repository parse failed.
+        lines = []
+        for line in content.splitlines():
+            stripped = line.strip()
+            if not stripped:
+                continue
+            try:
+                lines.append(json.loads(stripped))
+            except json.JSONDecodeError:
+                lines.append(stripped)
+        if lines:
+            return {"parsed": lines}
+        raise
 
 
 def parse_toml_config(content: str) -> dict:
