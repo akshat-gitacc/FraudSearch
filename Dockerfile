@@ -13,8 +13,7 @@ RUN apt-get update \
 
 COPY requirements.txt ./
 RUN pip install --upgrade pip \
-    && pip install -r requirements.txt \
-    && pip install 'docling>=2,<3'
+    && pip install -r requirements.txt
 
 COPY backend ./backend
 COPY frontend/dist ./frontend/dist
