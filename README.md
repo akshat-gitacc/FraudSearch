@@ -611,21 +611,6 @@ FraudSearch/
 | `frontend/tsconfig.json` | Strict TypeScript configuration. |
 | `frontend/dist/` | Built frontend files served by FastAPI at `/`. |
 
-### Tests, demos, and data
-
-| Path | Purpose |
-|---|---|
-| `tests/comparison/test_comparison_engine.py` | Unit tests for canonicalization, aliases, scope alignment, metric context, unit conversion, dependency versions, and comparison outcomes. |
-| `tests/orchestrator/test_orchestrator.py` | End-to-end pipeline tests with fake extraction clients, status tracking, traceability, error cases, stale-output cleanup, partial deduplication, and failure manifests. |
-| `tests/llm_extraction/test_deterministic_code_extractor.py` | Tests for deterministic code extraction, requirements parsing, shell snippets, and excerpt fallback behavior. |
-| `tests/pdf_parser/` | PDF parser quality tests and a helper for creating mixed PDFs. |
-| `tests/test_llm_extraction.py` | Extraction helper tests. |
-| `demo/synthetic/` | Small deterministic demo with a synthetic paper, a tiny repository, parsed repository JSON, and helper runner. |
-| `demo/synthetic_suite/` | Larger synthetic suite with sample repository, paper text/PDF, asset builder, and live extraction example. Generated outputs are ignored by Git. |
-| `data/raw_papers/` | Local input PDFs. PDFs are ignored by Git except `.gitkeep`. |
-| `data/parsed_papers/` | Generated parsed paper outputs. Ignored by Git except `.gitkeep`. |
-| `backend/data/` | Generated run outputs, checkpoints, and web runs. Ignored by Git. |
-
 ---
 
 ## Setup Guide
@@ -898,47 +883,6 @@ The suite covers:
 - Status tracking, traceability, partial reasons, stale output cleanup, and failure manifests.
 
 The live pipeline tests in the demo require a valid `GROQ_API_KEY` and network access for the Groq API and GitHub cloning.
-
----
-
-## Demo Assets
-
-### Synthetic TinyNet demo
-
-`demo/synthetic/` contains a one-page synthetic paper, a tiny repository, parsed repository JSON, and helper scripts. Its README describes the full sequence. A short version:
-
-```bash
-python test_pdf_parser.py demo/synthetic/paper/SYNTHETIC_PAPER.pdf --document-id SYNTHETIC_PAPER
-python -m demo.synthetic.run_pipeline
-python -m backend.main compare \
-  demo/synthetic/paper_format.json \
-  demo/synthetic/code_format.json \
-  -o demo/synthetic/comparison_report.json
-```
-
-### Synthetic suite demo
-
-`demo/synthetic_suite/` contains a larger sample with repository files, paper text/PDF, build helpers, and a live extraction example. Generated run outputs under `demo/synthetic_suite/output/` and parsed caches are ignored by Git. To run a live pipeline with existing synthetic inputs:
-
-```bash
-python -m backend.main run \
-  --pdf demo/synthetic_suite/parsed_paper/TINYSUITE_PAPER/TINYSUITE_PAPER.pdf \
-  --repo "https://github.com/synthetic-demo/TinySuite/tree/abcdef1234567890abcdef1234567890abcdef12" \
-  --source-id TINYSUITE_PAPER \
-  --repo-source-id TINYSUITE \
-  --parsed-paper-dir demo/synthetic_suite/parsed_paper/TINYSUITE_PAPER \
-  --repo-json demo/synthetic_suite/parsed_repo.json \
-  --output-dir demo/synthetic_suite/output \
-  --model "openai/gpt-oss-20b" \
-  --max-tokens 4096 \
-  --max-concurrency 1
-```
-
-The synthetic repository URL is a placeholder for cache-backed runs. For a real clone, use a real GitHub repository URL pinned to a commit.
-
-### Sample data
-
-`data/raw_papers/` and `data/parsed_papers/` are ignored by Git. Place local sample PDFs in `data/raw_papers/` and run the parser or the pipeline. Parsed outputs are written under `data/parsed_papers/` and run outputs under the selected output directory.
 
 ---
 
