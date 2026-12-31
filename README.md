@@ -6,7 +6,7 @@
 
 ## Live Demo
 
-**Deployed application:** https://fraudsearch-research.vercel.app/
+**Deployed application (Frontend, for further information read [Deployment][## Deployment]):** https://fraudsearch-research.vercel.app/
 
 **Demo walkthrough:** `TODO: add demo video or link here`
 
