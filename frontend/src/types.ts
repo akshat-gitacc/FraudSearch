@@ -103,7 +103,12 @@ export type RunResponse = {
   report?: Report | null;
   warnings?: string[];
   partial_reasons?: string[];
-  error?: { message?: string; code?: string; stage?: string } | null;
+  error?: {
+    message?: string;
+    code?: string;
+    stage?: string;
+    details?: Record<string, unknown>;
+  } | null;
   paper?: { document_id: string; coverage_complete: boolean; entity_count: number } | null;
   code?: { document_id: string; coverage_complete: boolean; entity_count: number } | null;
 };

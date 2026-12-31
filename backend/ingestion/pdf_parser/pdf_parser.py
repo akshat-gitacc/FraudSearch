@@ -16,6 +16,7 @@ from .docling_extractor import (
     DoclingExtractor,
     DoclingExtractionError,
 )
+from .text_extractor import PypdfExtractor, TextExtractionError
 from .extraction_validator import ExtractionValidator
 from .storage_manager import StorageManager, StorageError
 from .document_classifier import (
@@ -45,6 +46,7 @@ class PDFParser:
         )
 
         self.docling = DoclingExtractor()
+        self.pypdf = PypdfExtractor()
 
         self.validator = ExtractionValidator()
 
@@ -224,6 +226,7 @@ class PDFParser:
             "extractors": {
                 "grobid": self._new_extractor_status(),
                 "docling": self._new_extractor_status(),
+                "pypdf": self._new_extractor_status(),
             },
             "tool_versions": {
                 "grobid_service_url": self.grobid.base_url,
@@ -267,10 +270,23 @@ class PDFParser:
             == "success"
         )
 
+        pypdf_success = False
+        if not grobid_success and not docling_success:
+            metadata["extractors"]["pypdf"] = self._run_extractor(
+                extractor_name="pypdf",
+                extractor=self.pypdf,
+                pdf_path=loaded_pdf.file_path,
+                document_id=document_id,
+            )
+            pypdf_success = (
+                metadata["extractors"]["pypdf"]["status"]
+                == "success"
+            )
+
         if grobid_success and docling_success:
             overall_status = "success"
 
-        elif grobid_success or docling_success:
+        elif grobid_success or docling_success or pypdf_success:
             overall_status = "partial_success"
 
         else:

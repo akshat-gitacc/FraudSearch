@@ -1,7 +1,4 @@
-
 from pathlib import Path
-
-from docling.document_converter import DocumentConverter
 
 
 class DoclingExtractionError(Exception):
@@ -10,7 +7,19 @@ class DoclingExtractionError(Exception):
 
 class DoclingExtractor:
     def __init__(self):
+        self.converter = None
+
+    def _get_converter(self):
+        if self.converter is not None:
+            return self.converter
+        try:
+            from docling.document_converter import DocumentConverter
+        except Exception as exc:
+            raise DoclingExtractionError(
+                "Docling is not installed in this environment."
+            ) from exc
         self.converter = DocumentConverter()
+        return self.converter
 
     def extract(self, pdf_path: str | Path) -> str:
         """
@@ -30,7 +39,8 @@ class DoclingExtractor:
             )
 
         try:
-            conversion_result = self.converter.convert(
+            converter = self._get_converter()
+            conversion_result = converter.convert(
                 str(path)
             )
 

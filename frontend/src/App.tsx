@@ -100,6 +100,22 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function formatRunError(error: RunResponse["error"]): string {
+  if (!error) return "The pipeline stopped before it could finish.";
+  const base = error.message || "The pipeline stopped before it could finish.";
+  const details = error.details;
+  if (!details) return base;
+  const errors = details.errors;
+  if (Array.isArray(errors) && errors.length) {
+    return `${base}\n${errors.slice(0, 5).map((item) => `- ${String(item)}`).join("\n")}`;
+  }
+  const warnings = details.warnings;
+  if (Array.isArray(warnings) && warnings.length) {
+    return `${base}\n${warnings.slice(0, 5).map((item) => `- ${String(item)}`).join("\n")}`;
+  }
+  return base;
+}
+
 /** Adds the .in class when an element scrolls into view, once. */
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
@@ -234,6 +250,13 @@ export default function App() {
       const res = await startAnalysis(pdfFile, repoUrl);
       setRunId(res.run_id);
       setStage(res.stage || "QUEUED");
+      if (res.state !== "running") {
+        setRunData(res as RunResponse);
+        setPhase(res.state === "failed" ? "error" : "done");
+        if (res.state === "failed") {
+          setSubmitError(formatRunError(res.error));
+        }
+      }
     } catch (err) {
       setPhase("error");
       setSubmitError(err instanceof Error ? err.message : "The request could not be sent.");
@@ -252,7 +275,7 @@ export default function App() {
           setRunData(data);
           setPhase(data.state === "failed" ? "error" : "done");
           if (data.state === "failed") {
-            setSubmitError(data.error?.message || "The pipeline stopped before it could finish.");
+            setSubmitError(formatRunError(data.error));
           }
         }
       } catch (err) {

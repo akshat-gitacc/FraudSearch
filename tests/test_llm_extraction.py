@@ -13,6 +13,7 @@ from backend.llm_extraction import (
     chunk_git_json,
     chunk_paper_inputs,
     extract_json_object,
+    normalize_extraction,
     run_extraction_pipeline,
     verify_evidence_excerpt,
 )
@@ -161,6 +162,38 @@ class TestChunker(unittest.TestCase):
 
 
 class TestPipelines(unittest.TestCase):
+    def test_empty_verified_evidence_normalizes_as_valid_partial_document(self):
+        extraction = {
+            "source": {
+                "source_type": "paper",
+                "id": "EMPTY_PAPER",
+                "title": None,
+                "url": None,
+                "parser": {"name": "docling+grobid", "version": None},
+                "source_files": ["EMPTY_PAPER.doclang.xml"],
+                "commit_hash": None,
+                "extraction_date": None,
+            },
+            "coverage": {
+                "unit": "sections",
+                "items_discovered": 1,
+                "items_processed": 1,
+                "items_failed": 0,
+                "uninspected_scope": [],
+                "warnings": [],
+            },
+            "chunk_texts": {},
+            "full_corpus_texts": [],
+            "candidates": [],
+        }
+        normalized = normalize_extraction(extraction)
+        document = normalized["document"]
+        self.assertEqual(document["evidence"], [])
+        self.assertEqual(document["entities"], [])
+        self.assertEqual(document["normalization"]["validation_status"], "valid")
+        self.assertIn("No verified evidence items", document["normalization"]["warnings"][0])
+        self.assertEqual(cf.validate_document(document), [])
+
     def test_verify_evidence_excerpt(self):
         ok, src = verify_evidence_excerpt("learning rate is 0.001", "The learning   rate is 0.001 in Adam.")
         self.assertTrue(ok)

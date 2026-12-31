@@ -30,9 +30,9 @@ class ExtractionValidator:
 
         extractor = extractor.lower().strip()
 
-        if extractor not in {"grobid", "docling"}:
+        if extractor not in {"grobid", "docling", "pypdf"}:
             raise ValueError(
-                "Extractor must be 'grobid' or 'docling'."
+                "Extractor must be 'grobid', 'docling', or 'pypdf'."
             )
 
         result = ValidationResult(
@@ -76,7 +76,7 @@ class ExtractionValidator:
         result.root_element = root_name
         result.character_count = len(content)
 
-        if extractor == "grobid":
+        if extractor in {"grobid", "pypdf"}:
             if root_name.lower() != "tei":
                 result.errors.append(
                     f"Expected TEI root element, got '{root_name}'."

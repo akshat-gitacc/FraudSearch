@@ -1015,8 +1015,8 @@ def validate_document(document: Any) -> List[str]:
     # -- evidence ----------------------------------------------------------
     evidence = document.get("evidence")
     evidence_ids = set()
-    if not isinstance(evidence, list) or not evidence:
-        errors.append("evidence: must be a non-empty array")
+    if not isinstance(evidence, list):
+        errors.append("evidence: must be an array")
     else:
         for index, item in enumerate(evidence):
             path = f"evidence[{index}]"

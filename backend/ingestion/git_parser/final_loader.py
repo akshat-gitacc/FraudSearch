@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -10,7 +11,7 @@ else:
     from .git_loader import load_github_repository
     from .git_parser import parse_intermediate_file
 
-OUTPUT_DIRECTORY = Path(__file__).resolve().parents[1] / "data" / "git_parsed"
+OUTPUT_DIRECTORY = Path(os.getenv("FRAUDSEARCH_DATA_ROOT") or Path(__file__).resolve().parents[1] / "data") / "git_parsed"
 
 
 def run_pipeline(versioned_url: str) -> dict:

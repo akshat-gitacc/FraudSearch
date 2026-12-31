@@ -39,7 +39,7 @@ output1.json + output2.json        --engine--> comparison_report.json
 | `source` | object | yes | What was parsed. |
 | `coverage` | object | yes | What was inspected and what was not. |
 | `normalization` | object | no | How the LLM produced this file. |
-| `evidence` | array | yes | Raw quotes with locations. Each entity points to them. |
+| `evidence` | array | yes | Raw quotes with locations. It may be empty when no verified fact was extracted; each entity points to evidence it has. |
 | `entities` | array | yes | Normalized facts the engine compares. |
 | `notes` | string or null | no | Anything useful that does not fit the entities. |
 

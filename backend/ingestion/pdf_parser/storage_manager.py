@@ -103,9 +103,13 @@ class StorageManager:
             subdirectory = document_dir / "docling"
             filename = f"{document_id}.doclang.xml"
 
+        elif extractor == "pypdf":
+            subdirectory = document_dir / "text"
+            filename = f"{document_id}.tei.xml"
+
         else:
             raise StorageError(
-                "Extractor must be 'grobid' or 'docling'."
+                "Extractor must be 'grobid', 'docling', or 'pypdf'."
             )
 
         if not isinstance(content, str) or not content.strip():

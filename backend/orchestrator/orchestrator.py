@@ -94,7 +94,7 @@ def _extract_xml_paths(parsed_dir: Path, document_id: str, metadata: Dict[str, A
             continue
         if key == "docling":
             docling = candidate
-        elif key == "grobid":
+        elif key in {"grobid", "pypdf"}:
             grobid = candidate
     if not docling.is_file():
         docling_candidates = sorted((parsed_dir / "docling").glob("*.doclang.xml"))

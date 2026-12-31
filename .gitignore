@@ -10,6 +10,9 @@ venv/
 .env.*
 !.env.example
 
+# Vercel local metadata
+.vercel/
+
 # Test/cache artifacts
 .pytest_cache/
 .mypy_cache/
@@ -44,3 +47,5 @@ sample.tei.xml
 
 # macOS
 .DS_Store
+.vercel
+.env*

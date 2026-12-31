@@ -1,12 +1,16 @@
-import os
+import io
 import json
-import uuid
+import os
+import shutil
+import tarfile
 import tempfile
+import uuid
 
 from pathlib import Path
 from urllib.parse import urlparse
 from datetime import datetime, timezone
 
+import requests
 from git import Repo
 
 EXCLUDED_DIRECTORIES = {
@@ -51,11 +55,16 @@ CONFIG_FILENAMES = {
 MAX_FILE_SIZE_MB = 100
 MAX_CONFIG_FILE_SIZE_MB = 5
 
-OUTPUT_DIRECTORY = (
-    Path(__file__).resolve().parents[1]
-    / "data"
-    / "git_intermediate"
-)
+def _runtime_data_root() -> Path:
+    configured = os.getenv("FRAUDSEARCH_DATA_ROOT")
+    if configured:
+        return Path(configured)
+    if os.getenv("VERCEL"):
+        return Path(tempfile.gettempdir()) / "fraudsearch"
+    return Path(__file__).resolve().parents[1] / "data"
+
+
+OUTPUT_DIRECTORY = _runtime_data_root() / "git_intermediate"
 
 def parse_versioned_url(url: str) -> tuple[str, str]:
     parsed = urlparse(url)
@@ -84,6 +93,47 @@ def parse_versioned_url(url: str) -> tuple[str, str]:
 def clone_repository(repository_url: str, destination: str) -> str:
     repo = Repo.clone_from(repository_url, destination)
     repo.close()
+    return destination
+
+
+def download_repository_archive(
+    repository_url: str,
+    commit: str,
+    destination: str,
+) -> str:
+    parsed = urlparse(repository_url)
+    parts = [part for part in parsed.path.strip("/").split("/") if part]
+    if len(parts) < 2:
+        raise ValueError("Repository URL does not contain owner and repository.")
+    owner = parts[0]
+    repository = parts[1].removesuffix(".git")
+    archive_url = f"https://codeload.github.com/{owner}/{repository}/tar.gz/{commit}"
+    response = requests.get(archive_url, timeout=120)
+    response.raise_for_status()
+
+    target_root = Path(destination)
+    if target_root.exists():
+        shutil.rmtree(target_root, ignore_errors=True)
+    target_root.mkdir(parents=True, exist_ok=True)
+    resolved_root = target_root.resolve()
+
+    with tarfile.open(fileobj=io.BytesIO(response.content), mode="r:gz") as archive:
+        for member in archive.getmembers():
+            member_target = (target_root / member.name).resolve()
+            if member_target != resolved_root and resolved_root not in member_target.parents:
+                raise ValueError("Archive contains an unsafe path.")
+            if member.isdir() or member.isfile():
+                archive.extract(member, path=target_root)
+
+    entries = [entry for entry in target_root.iterdir() if entry.name != "__MACOSX"]
+    if len(entries) == 1 and entries[0].is_dir():
+        wrapper = entries[0]
+        unpacked = target_root.parent / f"{target_root.name}_unpacked"
+        if unpacked.exists():
+            shutil.rmtree(unpacked, ignore_errors=True)
+        shutil.move(str(wrapper), str(unpacked))
+        shutil.rmtree(target_root, ignore_errors=True)
+        shutil.move(str(unpacked), str(target_root))
     return destination
 
 def get_repository_metadata(repository_path: str, repository_url: str,) -> dict:
@@ -294,18 +344,33 @@ def load_github_repository(versioned_url: str,) -> dict:
             Path(temporary_directory) / "repository"
         )
 
-        clone_repository(
-            repository_url=repository_url,
-            destination=repository_path,
-        )
-
-        with Repo(repository_path) as repo:
-            repo.git.checkout(commit)
-
-        metadata = get_repository_metadata(
-            repository_path,
-            repository_url,
-        )
+        try:
+            clone_repository(
+                repository_url=repository_url,
+                destination=repository_path,
+            )
+            with Repo(repository_path) as repo:
+                repo.git.checkout(commit)
+            metadata = get_repository_metadata(
+                repository_path,
+                repository_url,
+            )
+        except Exception:
+            download_repository_archive(
+                repository_url=repository_url,
+                commit=commit,
+                destination=repository_path,
+            )
+            parsed = urlparse(repository_url)
+            metadata = {
+                "repository_url": repository_url,
+                "repository_name": Path(parsed.path).name.removesuffix(".git"),
+                "branch": None,
+                "commit_hash": commit,
+                "commit_message": None,
+                "commit_date": None,
+                "extraction_date": datetime.now(timezone.utc).isoformat(),
+            }
 
         python_files, config_files = scan_repository(
             repository_path
