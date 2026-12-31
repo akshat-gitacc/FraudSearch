@@ -10,7 +10,7 @@
 
 **Demo walkthrough:** `TODO: add demo video or link here`
 
-**Presentation:** [View File](FraudSearchPPT.pdf)
+**Presentation:** [FraudSearchPPT.pdf](FraudSearchPPT.pdf)
 
 ---
 
